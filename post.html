@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writing — Chisanucha Plumejai</title>
+    <meta name="theme-color" content="#F7F6F2" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a id="brand-link" class="brand" href="index.html">← Chisanucha Plumejai</a>
+        <a class="topbar-cv" href="writing.html">Writing</a>
+      </div>
+    </header>
+
+    <main id="article" class="article-wrap">
+      <p class="article-meta">Loading…</p>
+    </main>
+
+    <script src="data/content.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script>
+      (() => {
+        const data = window.PORTFOLIO_DATA;
+        const siteName = data?.meta?.name || "";
+        if (siteName) {
+          document.getElementById("brand-link").textContent = `← ${siteName}`;
+        }
+
+        const root = document.getElementById("article");
+
+        function showMessage(text) {
+          const p = document.createElement("p");
+          p.className = "article-meta";
+          p.append(document.createTextNode(`${text} `));
+          const back = document.createElement("a");
+          back.className = "footer-link";
+          back.href = "writing.html";
+          back.textContent = "Back to Writing";
+          p.append(back);
+          root.replaceChildren(p);
+        }
+
+        const slug = new URLSearchParams(location.search).get("slug");
+        const post = (data?.posts || []).find((p) => p.slug === slug);
+        if (!post) {
+          showMessage("Post not found.");
+          return;
+        }
+
+        document.title = siteName ? `${post.title} — ${siteName}` : post.title;
+
+        function renderMarkdownWithMath(raw) {
+          let md = raw.replace(/^---[\s\S]*?---\s*/, "");
+          const codeBlocks = [];
+          const mathBlocks = [];
+
+          // Swap out code and LaTeX so marked does not touch underscores or backslashes.
+          md = md.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
+            const idx = codeBlocks.length;
+            codeBlocks.push(match);
+            return `@@CODE_${idx}@@`;
+          });
+          md = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+            const idx = mathBlocks.length;
+            mathBlocks.push({ tex, display: true });
+            return `@@MATH_${idx}@@`;
+          });
+          md = md.replace(/\$([^$\n]+?)\$/g, (_, tex) => {
+            const idx = mathBlocks.length;
+            mathBlocks.push({ tex, display: false });
+            return `@@MATH_${idx}@@`;
+          });
+
+          md = md.replace(/@@CODE_(\d+)@@/g, (_, idx) => codeBlocks[Number(idx)]);
+
+          const html = marked.parse(md);
+          return html.replace(/@@MATH_(\d+)@@/g, (_, idx) => {
+            const item = mathBlocks[Number(idx)];
+            return katex.renderToString(item.tex.trim(), {
+              displayMode: item.display,
+              throwOnError: false,
+            });
+          });
+        }
+
+        fetch(`posts/${encodeURIComponent(post.slug)}.md`)
+          .then((res) => {
+            if (!res.ok) throw new Error(res.status);
+            return res.text();
+          })
+          .then((raw) => {
+            const metaP = document.createElement("p");
+            metaP.className = "article-meta";
+            metaP.textContent = `${post.date} · ${post.readingTime}`;
+
+            const h1 = document.createElement("h1");
+            h1.className = "article-title";
+            h1.textContent = post.title;
+
+            const head = document.createElement("header");
+            head.className = "article-head";
+            head.append(metaP, h1);
+
+            const body = document.createElement("div");
+            body.className = "prose";
+            body.innerHTML = renderMarkdownWithMath(raw);
+
+            const article = document.createElement("article");
+            article.append(head, body);
+            root.replaceChildren(article);
+          })
+          .catch(() => {
+            showMessage("Failed to load post.");
+          });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writing — Chisanucha Plumejai</title>
+    <meta name="theme-color" content="#F7F6F2" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a id="brand-link" class="brand" href="index.html">← Chisanucha Plumejai</a>
+      </div>
+    </header>
+
+    <main class="article-wrap">
+      <header class="article-head">
+        <h1 class="article-title">Writing</h1>
+      </header>
+      <ul id="post-list" class="post-list"></ul>
+    </main>
+
+    <script src="data/content.js"></script>
+    <script>
+      const data = window.PORTFOLIO_DATA;
+      if (data?.meta) {
+        document.title = `Writing — ${data.meta.name}`;
+        document.getElementById("brand-link").textContent = `← ${data.meta.name}`;
+      }
+
+      const list = document.getElementById("post-list");
+      for (const post of data?.posts || []) {
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "post-date mono";
+        dateSpan.textContent = post.date;
+
+        const link = document.createElement("a");
+        link.className = "post-link";
+        link.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
+        link.textContent = post.title;
+
+        const readSpan = document.createElement("span");
+        readSpan.className = "post-read mono";
+        readSpan.textContent = post.readingTime;
+
+        const li = document.createElement("li");
+        li.className = "post-item";
+        li.append(dateSpan, link, readSpan);
+        list.appendChild(li);
+      }
+    </script>
+  </body>
+</html>
