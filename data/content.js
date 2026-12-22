@@ -121,13 +121,13 @@ window.PORTFOLIO_DATA = {
           slides: [
             {
               title: "POS PoC · Demo Video",
-              src: "assets/media/pos-demo.mp4",
+              src: "assets/media/pluop/pos-demo.mp4",
               video: true,
               caption: { en: "65 cm · 720p · 15–25 FPS test case", th: "ทดสอบ 65 cm · 720p · 15–25 FPS" },
             },
             {
               title: "POS PoC · Solutions Flow",
-              src: "assets/media/pos-flow.png",
+              src: "assets/media/pluop/pos-flow.png",
               caption: { en: "Camera vs POS scan count compare & verify", th: "เทียบจำนวนสินค้าจากกล้องกับยอดสแกน POS" },
             },
           ],
@@ -135,17 +135,17 @@ window.PORTFOLIO_DATA = {
         {
           for: "SeoPlu",
           title: "SeoPlu",
-          src: "assets/media/seoplu-ui.png",
+          src: "assets/media/pluop/seoplu-ui.png",
           cover: true,
           link: {
-            href: "assets/media/seoplu-audit-sample.pdf",
+            href: "assets/media/pluop/seoplu-audit-sample.pdf",
             label: { en: "Sample PDF ↗", th: "ตัวอย่าง PDF ↗" },
           },
         },
         {
           for: "Callsiam",
           title: "Callsiam · Architecture",
-          src: "assets/media/callsiam-arch.png",
+          src: "assets/media/pluop/callsiam-arch.png",
           caption: {
             en: "Gemini 3.8 Live WebSocket stream & async emotion scoring",
             th: "สตรีม Gemini 3.8 Live ผ่าน WebSocket และวิเคราะห์อารมณ์แบบ async",
@@ -200,12 +200,12 @@ window.PORTFOLIO_DATA = {
           slides: [
             {
               title: "NeXCRM · Skill & Queue",
-              src: "assets/media/nexcrm.jpg",
+              src: "assets/media/officemate/nexcrm.jpg",
               caption: { en: "Agent Skill & Queue architecture", th: "สถาปัตยกรรม Agent Skill & Queue" },
             },
             {
               title: "NeXCRM · Handoff Flow",
-              src: "assets/media/nexchat.jpg",
+              src: "assets/media/officemate/nexchat.jpg",
               caption: { en: "Customer / AI / Agent handoff flow", th: "โฟลว์ Customer / AI / Agent" },
             },
           ],
@@ -217,12 +217,12 @@ window.PORTFOLIO_DATA = {
           slides: [
             {
               title: "NeXCHAT · Architecture",
-              src: "assets/media/ofm-arch.png",
+              src: "assets/media/officemate/ofm-arch.png",
               caption: { en: "Dify RAG, FastAPI MCP, n8n & OFM Product API", th: "Dify RAG, FastAPI MCP, n8n และ OFM Product API" },
             },
             {
               title: "NeXCHAT · SQL Agents (MCP)",
-              src: "assets/media/ofm-sql-mcp.png",
+              src: "assets/media/officemate/ofm-sql-mcp.png",
               caption: { en: "WrenAI SQL Agent & FastAPI MCP Server", th: "WrenAI SQL Agent และ FastAPI MCP Server" },
             },
           ],
@@ -269,17 +269,17 @@ window.PORTFOLIO_DATA = {
               cover: true,
               pos: "center 72%",
               title: "UAV Maintenance",
-              src: "assets/media/rv-uav.jpg",
+              src: "assets/media/rvconnex/rv-uav.jpg",
               caption: { en: "Sky Scout & Pathum UAS hangar", th: "โรงซ่อมบำรุง UAV (Sky Scout & Pathum)" },
             },
             {
               title: "SMT Line",
-              src: "assets/media/rv-smt.jpg",
+              src: "assets/media/rvconnex/rv-smt.jpg",
               caption: { en: "Surface Mount Technology PCB assembly", th: "สายการผลิต SMT ประกอบแผ่น PCB" },
             },
             {
               title: "AOI Inspection",
-              src: "assets/media/rv-aoi.jpg",
+              src: "assets/media/rvconnex/rv-aoi.jpg",
               caption: { en: "Mirtec MV-3L solder-joint inspection", th: "ตรวจจุดบัดกรีด้วยเครื่อง Mirtec MV-3L" },
             },
           ],
@@ -291,32 +291,32 @@ window.PORTFOLIO_DATA = {
           slides: [
             {
               title: "OCR App · Overview",
-              src: "assets/media/ocr-1.jpg",
+              src: "assets/media/rvconnex/ocr-1.jpg",
               caption: { en: "Mobile & Web OCR (RVCheck)", th: "แอปมือถือและเว็บ OCR (RVCheck)" },
             },
             {
               title: "Mobile App · Controls",
-              src: "assets/media/ocr-2.jpg",
+              src: "assets/media/rvconnex/ocr-2.jpg",
               caption: { en: "Language, DB, IP & camera capture", th: "เลือกภาษา, ฐานข้อมูล, IP และถ่ายภาพ" },
             },
             {
               title: "Mobile App · Results",
-              src: "assets/media/ocr-3.jpg",
+              src: "assets/media/rvconnex/ocr-3.jpg",
               caption: { en: "Thai OCR & extracted invoice fields", th: "ผล OCR ภาษาไทยและข้อมูลใบแจ้งหนี้" },
             },
             {
               title: "Web App · Upload Queue",
-              src: "assets/media/ocr-4.jpg",
+              src: "assets/media/rvconnex/ocr-4.jpg",
               caption: { en: "Upload & document status table", th: "อัปโหลดและตารางตรวจสอบเอกสาร" },
             },
             {
               title: "Web App · Tax Invoice Review",
-              src: "assets/media/ocr-5.jpg",
+              src: "assets/media/rvconnex/ocr-5.jpg",
               caption: { en: "Side-by-side extracted accounting fields", th: "เทียบใบแจ้งหนี้กับฟิลด์บัญชีที่ดึงได้" },
             },
             {
               title: "Web App · Excel Export",
-              src: "assets/media/ocr-6.jpg",
+              src: "assets/media/rvconnex/ocr-6.jpg",
               caption: { en: "Structured spreadsheet output", th: "ส่งออกเป็นไฟล์ Excel พร้อมใช้" },
             },
           ],
@@ -377,25 +377,25 @@ window.PORTFOLIO_DATA = {
             cover: true,
             pos: "center 68%",
             title: "ICARCV 2026 · Main Hall",
-            src: "assets/media/icarcv-stage.jpg",
+            src: "assets/media/publication/icarcv-stage.jpg",
             caption: { en: "Ha Long Bay, Vietnam", th: "อ่าวฮาลอง ประเทศเวียดนาม" },
           },
           {
             cover: true,
             title: "ICARCV 2026 · Room C",
-            src: "assets/media/icarcv-board.jpg",
+            src: "assets/media/publication/icarcv-board.jpg",
             caption: { en: "Paper #244 · Sunday 15 Nov 2026", th: "เปเปอร์ #244 · 15 พ.ย. 2026" },
           },
           {
             cover: true,
             title: "Presentation",
-            src: "assets/media/icarcv-talk.jpg",
+            src: "assets/media/publication/icarcv-talk.jpg",
             caption: { en: "Methodology · Session-based split", th: "นำเสนอวิธีวิจัย · Session-based split" },
           },
           {
             cover: true,
             title: "Q&A Session",
-            src: "assets/media/icarcv-qa.jpg",
+            src: "assets/media/publication/icarcv-qa.jpg",
             caption: { en: "Ha Long Bay, Vietnam", th: "อ่าวฮาลอง ประเทศเวียดนาม" },
           },
         ],
@@ -406,22 +406,22 @@ window.PORTFOLIO_DATA = {
         items: [
           {
             title: "Table 4 · Quantization Benchmark",
-            src: "assets/media/table-quantization.png",
+            src: "assets/media/publication/table-quantization.png",
             caption: { en: "TensorRT INT8 167.9 FPS (3.6× vs FP32 · +58.7% vs FP16)", th: "TensorRT INT8 167.9 FPS (3.6× เทียบ FP32 · +58.7% เทียบ FP16)" },
           },
           {
             title: "Table 2 · Model Comparison",
-            src: "assets/media/table-models.png",
+            src: "assets/media/publication/table-models.png",
             caption: { en: "YOLOv8M, YOLOv11M vs YOLO26M on test set", th: "เทียบ YOLOv8M, YOLOv11M กับ YOLO26M บนชุดทดสอบ" },
           },
           {
             title: "Table 3 · Per-Class Metrics",
-            src: "assets/media/table-perclass.png",
+            src: "assets/media/publication/table-perclass.png",
             caption: { en: "Helmet off / on / overall (IoU = 0.50)", th: "แยกคลาส Helmet off / on / overall (IoU = 0.50)" },
           },
           {
             title: "Table 1 · COCO Reference [8]",
-            src: "assets/media/table-coco.png",
+            src: "assets/media/publication/table-coco.png",
             caption: { en: "YOLOv8 vs YOLO26 scales & parameter count", th: "เทียบสเกลและจำนวนพารามิเตอร์ YOLOv8 กับ YOLO26" },
           },
         ],
@@ -432,27 +432,27 @@ window.PORTFOLIO_DATA = {
         items: [
           {
             title: "Fig. 1 · System Pipeline",
-            src: "assets/media/icarcv-pipeline.jpg",
+            src: "assets/media/publication/icarcv-pipeline.jpg",
             caption: { en: "RTSP 1080p, TensorRT/OpenVINO, ByteTrack & 5-frame fusion", th: "RTSP 1080p, TensorRT/OpenVINO, ByteTrack และ 5-frame fusion" },
           },
           {
             title: "Fig. 2 · Data Preparation",
-            src: "assets/media/paper-data-prep.jpg",
+            src: "assets/media/publication/paper-data-prep.jpg",
             caption: { en: "2 sessions, Grounding DINO, MobileSAM, HITL & 80/10/10 split", th: "2 ช่วงเวลา, Grounding DINO, MobileSAM, HITL และแบ่งชุด 80/10/10" },
           },
           {
             title: "Figs. 3–4 · Training Curves",
-            src: "assets/media/paper-training.jpg",
+            src: "assets/media/publication/paper-training.jpg",
             caption: { en: "Loss, precision, recall & mAP over 250 epochs", th: "Loss, precision, recall และ mAP ตลอด 250 epochs" },
           },
           {
             title: "Fig. 5 · Confusion Matrix",
-            src: "assets/media/paper-confusion.jpg",
+            src: "assets/media/publication/paper-confusion.jpg",
             caption: { en: "YOLO26m test set (conf = 0.25, IoU = 0.50)", th: "YOLO26m ชุดทดสอบ (conf = 0.25, IoU = 0.50)" },
           },
           {
             title: "Fig. 6 · Test-Set Detections",
-            src: "assets/media/paper-detections.jpg",
+            src: "assets/media/publication/paper-detections.jpg",
             caption: { en: "Multi-rider helmet & overload CCTV results", th: "ผลตรวจจับผู้ซ้อนหลายคนบนภาพ CCTV" },
           },
         ],

@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <header class="topbar">
@@ -29,33 +29,6 @@
     </main>
 
     <script src="data/content.js"></script>
-    <script>
-      const data = window.PORTFOLIO_DATA;
-      if (data?.meta) {
-        document.title = `Writing — ${data.meta.name}`;
-        document.getElementById("brand-link").textContent = `← ${data.meta.name}`;
-      }
-
-      const list = document.getElementById("post-list");
-      for (const post of data?.posts || []) {
-        const dateSpan = document.createElement("span");
-        dateSpan.className = "post-date mono";
-        dateSpan.textContent = post.date;
-
-        const link = document.createElement("a");
-        link.className = "post-link";
-        link.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
-        link.textContent = post.title;
-
-        const readSpan = document.createElement("span");
-        readSpan.className = "post-read mono";
-        readSpan.textContent = post.readingTime;
-
-        const li = document.createElement("li");
-        li.className = "post-item";
-        li.append(dateSpan, link, readSpan);
-        list.appendChild(li);
-      }
-    </script>
+    <script src="js/writing.js"></script>
   </body>
 </html>
