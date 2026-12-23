@@ -1,0 +1,90 @@
+(window.I18N = window.I18N || {}).zh = {
+  "meta.title": "Chisanucha Plumejai",
+
+  "ui.skipToContent": "跳至正文",
+  "ui.langLabel": "语言",
+  "ui.sectionPublication": "学术发表",
+  "ui.sectionExperience": "工作与实习经历",
+  "ui.sectionEducation": "教育背景",
+  "ui.sectionActivities": "校园与教学活动",
+  "ui.sectionSkills": "技术栈",
+  "ui.sectionCertifications": "专业认证",
+  "ui.sectionWriting": "文章",
+  "ui.sectionContact": "联系方式",
+  "ui.datasetLabel": "数据集",
+  "ui.firstAuthorLabel": "第一作者",
+  "ui.gpaxLabel": "GPAX",
+  "ui.footerNote": "泰国曼谷",
+  "ui.portraitAlt": "Chisanucha Plumejai 个人照片",
+  "ui.modalClose": "关闭预览",
+  "ui.zoomHint": "点击放大",
+  "ui.prevSlide": "上一张",
+  "ui.nextSlide": "下一张",
+
+  "hero.tagline":
+    "专注于将 AI 系统落地生产环境，优化 LLM 智能体与边缘视觉模型以降低延迟与成本。乐于快速学习新技术并直接应用到实际项目中，拥有 SMT/AOI 电子装配经验，并为 ICARCV 2026 第一作者。",
+
+  "exp.pluop.roddi":
+    "开发 OBD-II 故障码诊断应用，通过 Bluetooth Classic 连接 ELM327 读取器，并对 9,533+ 条 DTC 代码进行风险分级。",
+  "exp.pluop.pos":
+    "基于 SAM2 和 YOLO-seg 构建实物与 POS 销售记录比对原型，应对不同 SKU 外形差异大的挑战，减少收银台人工核对。",
+  "exp.pluop.callsiam":
+    "开发泰语客服语音智能体，实时追踪来电者情绪与情感倾向，及时标记紧急来电。",
+  "exp.pluop.seoplu":
+    "开发技术审查工具，执行 80+ 项 SEO、AEO 与 GEO 检测，生成泰英双语 PDF 报告，并提供 REST API、MCP server 及 IPv4/IPv6 SSRF 防护。",
+  "exp.pluop.pos.video": "测试条件：65 cm · 720p · 15–25 FPS",
+  "exp.pluop.pos.flow": "摄像头识别与 POS 扫码数量比对校验",
+  "exp.pluop.seoplu.pdf": "示例 PDF ↗",
+  "exp.pluop.callsiam.arch": "Gemini 3.8 Live WebSocket 语音流与异步情绪评分",
+
+  "exp.ofm.delivery":
+    "交付生产级功能，配备单元测试、SonarQube 质量门禁，并覆盖 Dev、SIT、UAT 与 Prod 的 CI/CD 流水线。",
+  "exp.ofm.nexcrm":
+    "参与构建 ofm.co.th 全渠道客户平台，由 AI 智能体处理 LINE、Facebook、e-Procurement 与 LiveChat 对话，让电销团队专注于成交。",
+  "exp.ofm.nexchat":
+    "参与构建客服产品问答 AI 助手，涵盖文档接入、分块、回复护栏、用于语义与混合商品检索的 MCP server、SQL 智能体以及 ETL/ELT 数据管道。",
+  "exp.ofm.nexcrm.queue": "Agent Skill 与队列架构",
+  "exp.ofm.nexcrm.handoff": "客户 / AI / 人工客服转接流程",
+  "exp.ofm.nexchat.arch": "Dify RAG、FastAPI MCP、n8n 与 OFM 商品 API",
+  "exp.ofm.nexchat.sql": "WrenAI SQL 智能体与 FastAPI MCP Server",
+
+  "exp.rv.hw":
+    "监控 SMT 贴片产线并执行 AOI 检测，检查元器件引脚连接与 PCB 焊点；同时维护无人机（UAV），检修电机与线束。",
+  "exp.rv.ocr":
+    "在 Raspberry Pi 4 上基于 Python、OpenCV、PyTesseract、BERT 与 NER 构建 Web 应用，提取发票信息用于财务记账。",
+  "exp.rv.uav": "Sky Scout 与 Pathum 无人机机库",
+  "exp.rv.smt": "SMT 表面贴装 PCB 装配线",
+  "exp.rv.aoi": "Mirtec MV-3L 焊点光学检测",
+  "exp.rv.ocr.1": "移动端与网页端 OCR（RVCheck）",
+  "exp.rv.ocr.2": "语言、数据库、IP 设置与拍照采集",
+  "exp.rv.ocr.3": "泰语 OCR 与发票字段提取结果",
+  "exp.rv.ocr.4": "上传队列与文档状态表",
+  "exp.rv.ocr.5": "发票原图与财务字段对照审核",
+  "exp.rv.ocr.6": "结构化 Excel 导出",
+
+  "edu.degree":
+    "工业教育与技术学士（电气工程，计算机工程方向）",
+
+  "act.smo": "与学生会团队协作统筹校园活动与日常运营。",
+  "act.robotics":
+    "为 11 个高中班级（每班约 40 人，总计约 440 人）教授两个学期的机器人、AI 及 Python 与 C 语言基础课程。",
+
+  "pub.dataset":
+    "构建包含 15,000+ 帧的 CCTV 数据集用于头盔佩戴与超载检测，使用 Grounding DINO 与 MobileSAM 自动标注，并采用按时段（session-based）划分数据集以防止数据泄漏。",
+  "pub.group.conference": "会议现场 (4)",
+  "pub.group.benchmarks": "基准测试与表格 (4)",
+  "pub.group.figures": "论文图表 (5)",
+  "pub.conf.stage": "越南下龙湾",
+  "pub.conf.board": "论文 #244 · 2026年11月15日",
+  "pub.conf.talk": "研究方法 · Session-based 划分",
+  "pub.conf.qa": "越南下龙湾",
+  "pub.bench.quant": "TensorRT INT8 167.9 FPS（较 FP32 提速 3.6× · 较 FP16 +58.7%）",
+  "pub.bench.models": "测试集上对比 YOLOv8M、YOLOv11M 与 YOLO26M",
+  "pub.bench.perclass": "Helmet off / on / overall 分类指标（IoU = 0.50）",
+  "pub.bench.coco": "YOLOv8 与 YOLO26 模型规模与参数量对比",
+  "pub.fig.pipeline": "1080p RTSP、TensorRT/OpenVINO、ByteTrack 与 5 帧融合",
+  "pub.fig.prep": "2 个时段、Grounding DINO、MobileSAM、人工复核与 80/10/10 划分",
+  "pub.fig.training": "250 个 epoch 的损失、精确率、召回率与 mAP 曲线",
+  "pub.fig.confusion": "YOLO26m 测试集混淆矩阵（conf = 0.25, IoU = 0.50）",
+  "pub.fig.detections": "多人骑行头盔与超载 CCTV 检测结果",
+};

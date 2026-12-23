@@ -1,0 +1,90 @@
+(window.I18N = window.I18N || {}).th = {
+  "meta.title": "ชิษณุชา ปลื้มใจ",
+
+  "ui.skipToContent": "ข้ามไปยังเนื้อหาหลัก",
+  "ui.langLabel": "ภาษา",
+  "ui.sectionPublication": "ผลงานวิจัย",
+  "ui.sectionExperience": "ประสบการณ์",
+  "ui.sectionEducation": "การศึกษา",
+  "ui.sectionActivities": "กิจกรรม",
+  "ui.sectionSkills": "ทักษะทางเทคนิค",
+  "ui.sectionCertifications": "ใบรับรอง",
+  "ui.sectionWriting": "บทความ",
+  "ui.sectionContact": "ติดต่อ",
+  "ui.datasetLabel": "ชุดข้อมูล",
+  "ui.firstAuthorLabel": "ผู้แต่งหลัก",
+  "ui.gpaxLabel": "GPAX",
+  "ui.footerNote": "กรุงเทพฯ, ประเทศไทย",
+  "ui.portraitAlt": "รูปโปรไฟล์ของ ชิษณุชา ปลื้มใจ",
+  "ui.modalClose": "ปิดภาพ",
+  "ui.zoomHint": "กดเพื่อขยาย",
+  "ui.prevSlide": "ภาพก่อนหน้า",
+  "ui.nextSlide": "ภาพถัดไป",
+
+  "hero.tagline":
+    "พัฒนาระบบ AI ใช้งานจริงบน production ทั้ง LLM agents และโมเดล edge vision เน้นลด latency และ cost ชอบเรียนรู้ tech ใหม่ๆ แล้วเอามาลองใช้กับงานจริง มีประสบการณ์สายการผลิต SMT/AOI และเป็น first author งาน ICARCV 2026",
+
+  "exp.pluop.roddi":
+    "กำลังพัฒนาแอปอ่านรหัสข้อผิดพลาด OBD-II เชื่อมต่อเครื่องอ่าน ELM327 ผ่าน Bluetooth Classic จัดระดับความเสี่ยงรหัส DTC กว่า 9,533+ รหัส",
+  "exp.pluop.pos":
+    "สร้างต้นแบบจับคู่สินค้าจริงกับรายการขาย POS ด้วย SAM2 และ YOLO-seg รองรับความท้าทายจากรูปทรงสินค้าแต่ละ SKU ที่ไม่เหมือนกัน เพื่อลดการตรวจสอบหน้าเคาน์เตอร์ด้วยมือ",
+  "exp.pluop.callsiam":
+    "สร้าง voice agent ภาษาไทยสำหรับบริการลูกค้า ติดตามอารมณ์และความรู้สึกผู้โทรแบบเรียลไทม์ เพื่อแจ้งเตือนสายด่วนได้เร็วขึ้น",
+  "exp.pluop.seoplu":
+    "สร้างเครื่องมือตรวจสอบเชิงเทคนิค รันการตรวจ SEO, AEO และ GEO กว่า 80+ รายการ ออกรายงาน PDF ไทย/อังกฤษ พร้อม REST API, MCP server และป้องกัน SSRF แบบ IPv4/IPv6",
+  "exp.pluop.pos.video": "ทดสอบ 65 cm · 720p · 15–25 FPS",
+  "exp.pluop.pos.flow": "เทียบจำนวนสินค้าจากกล้องกับยอดสแกน POS",
+  "exp.pluop.seoplu.pdf": "ตัวอย่าง PDF ↗",
+  "exp.pluop.callsiam.arch": "สตรีม Gemini 3.8 Live ผ่าน WebSocket และวิเคราะห์อารมณ์แบบ async",
+
+  "exp.ofm.delivery":
+    "ส่งมอบฟีเจอร์ระดับโปรดักชันพร้อม unit tests, SonarQube quality gates และ CI/CD pipelines ครบ Dev, SIT, UAT และ Prod",
+  "exp.ofm.nexcrm":
+    "ร่วมสร้างแพลตฟอร์มดูแลลูกค้าหลายช่องทางบน ofm.co.th โดยมี AI agents ดูแลบทสนทนา LINE, Facebook, e-Procurement และ LiveChat ให้ทีม telesales โฟกัสกับการปิดการขาย",
+  "exp.ofm.nexchat":
+    "ร่วมสร้างผู้ช่วย AI ช่วยพนักงานซัพพอร์ตตอบคำถามสินค้า พร้อม document ingestion, chunking, response guardrails, MCP server สำหรับค้นหาแบบ semantic และ hybrid, SQL agents และ ETL/ELT pipelines",
+  "exp.ofm.nexcrm.queue": "สถาปัตยกรรม Agent Skill & Queue",
+  "exp.ofm.nexcrm.handoff": "โฟลว์ Customer / AI / Agent",
+  "exp.ofm.nexchat.arch": "Dify RAG, FastAPI MCP, n8n และ OFM Product API",
+  "exp.ofm.nexchat.sql": "WrenAI SQL Agent และ FastAPI MCP Server",
+
+  "exp.rv.hw":
+    "ติดตามสายการผลิต SMT และตรวจสอบ AOI บริเวณขาอุปกรณ์และจุดบัดกรีบน PCB รวมถึงบำรุงรักษา UAV ตรวจเช็กมอเตอร์และระบบสายไฟ",
+  "exp.rv.ocr":
+    "สร้างเว็บแอปบน Raspberry Pi 4 ด้วย Python, OpenCV, PyTesseract, BERT และ NER เพื่อดึงข้อมูลใบแจ้งหนี้สำหรับงานบัญชี",
+  "exp.rv.uav": "โรงซ่อมบำรุง UAV (Sky Scout & Pathum)",
+  "exp.rv.smt": "สายการผลิต SMT ประกอบแผ่น PCB",
+  "exp.rv.aoi": "ตรวจจุดบัดกรีด้วยเครื่อง Mirtec MV-3L",
+  "exp.rv.ocr.1": "แอปมือถือและเว็บ OCR (RVCheck)",
+  "exp.rv.ocr.2": "เลือกภาษา, ฐานข้อมูล, IP และถ่ายภาพ",
+  "exp.rv.ocr.3": "ผล OCR ภาษาไทยและข้อมูลใบแจ้งหนี้",
+  "exp.rv.ocr.4": "อัปโหลดและตารางตรวจสอบเอกสาร",
+  "exp.rv.ocr.5": "เทียบใบแจ้งหนี้กับฟิลด์บัญชีที่ดึงได้",
+  "exp.rv.ocr.6": "ส่งออกเป็นไฟล์ Excel พร้อมใช้",
+
+  "edu.degree":
+    "ครุศาสตร์อุตสาหกรรมบัณฑิต สาขาวิศวกรรมไฟฟ้า วิชาเอกวิศวกรรมคอมพิวเตอร์",
+
+  "act.smo": "ประสานงานกิจกรรมมหาวิทยาลัยและการดำเนินงานประจำวันร่วมกับทีมสโมสรนักศึกษา",
+  "act.robotics":
+    "กำลังสอนวิชา Robotics, AI และพื้นฐาน Python, C ระดับมัธยมปลาย 11 ห้อง (ห้องละประมาณ 40 คน รวมราว 440 คน) รวม 2 ภาคเรียน",
+
+  "pub.dataset":
+    "สร้างชุดข้อมูลภาพ CCTV กว่า 15,000 เฟรมสำหรับตรวจจับการสวมหมวกและผู้ซ้อนเกิน Auto-label ด้วย Grounding DINO และ MobileSAM แบ่งข้อมูลแบบ session-based เพื่อป้องกัน data leakage",
+  "pub.group.conference": "ภาพงานประชุม (4)",
+  "pub.group.benchmarks": "ผลทดสอบและตาราง (4)",
+  "pub.group.figures": "ภาพจากเปเปอร์ (5)",
+  "pub.conf.stage": "อ่าวฮาลอง ประเทศเวียดนาม",
+  "pub.conf.board": "เปเปอร์ #244 · 15 พ.ย. 2026",
+  "pub.conf.talk": "นำเสนอวิธีวิจัย · Session-based split",
+  "pub.conf.qa": "อ่าวฮาลอง ประเทศเวียดนาม",
+  "pub.bench.quant": "TensorRT INT8 167.9 FPS (3.6× เทียบ FP32 · +58.7% เทียบ FP16)",
+  "pub.bench.models": "เทียบ YOLOv8M, YOLOv11M กับ YOLO26M บนชุดทดสอบ",
+  "pub.bench.perclass": "แยกคลาส Helmet off / on / overall (IoU = 0.50)",
+  "pub.bench.coco": "เทียบสเกลและจำนวนพารามิเตอร์ YOLOv8 กับ YOLO26",
+  "pub.fig.pipeline": "RTSP 1080p, TensorRT/OpenVINO, ByteTrack และ 5-frame fusion",
+  "pub.fig.prep": "2 ช่วงเวลา, Grounding DINO, MobileSAM, HITL และแบ่งชุด 80/10/10",
+  "pub.fig.training": "Loss, precision, recall และ mAP ตลอด 250 epochs",
+  "pub.fig.confusion": "YOLO26m ชุดทดสอบ (conf = 0.25, IoU = 0.50)",
+  "pub.fig.detections": "ผลตรวจจับผู้ซ้อนหลายคนบนภาพ CCTV",
+};

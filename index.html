@@ -39,10 +39,16 @@
 
         <nav class="topbar-controls" aria-label="Portfolio controls">
           <a id="nav-writing" class="topbar-link" href="writing.html">Writing</a>
-          <div class="lang-switch" role="group" id="lang-group" aria-label="Language">
-            <button type="button" id="btn-lang-en" class="lang-btn" aria-pressed="true">EN</button>
-            <span class="lang-sep" aria-hidden="true">/</span>
-            <button type="button" id="btn-lang-th" class="lang-btn" aria-pressed="false">TH</button>
+          <div class="lang-dropdown" id="lang-dropdown">
+            <button
+              type="button"
+              id="lang-trigger"
+              class="lang-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+            ></button>
+            <ul id="lang-menu" class="lang-menu" role="listbox" hidden></ul>
           </div>
         </nav>
       </div>
@@ -87,6 +93,9 @@
       </div>
     </div>
 
+    <script src="i18n/en.js"></script>
+    <script src="i18n/th.js"></script>
+    <script src="i18n/zh.js"></script>
     <script src="data/content.js"></script>
     <script src="js/app.js"></script>
   </body>
