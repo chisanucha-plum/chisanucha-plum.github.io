@@ -549,12 +549,55 @@ button {
 }
 
 .exp-row {
+  position: relative;
   padding: var(--space-5) 0;
-  border-top: 1px solid var(--border);
 }
 
-.exp-row:first-child { padding-top: 0; border-top: 0; }
+.exp-row:first-child { padding-top: 0; }
 .exp-row:last-child { padding-bottom: 0; }
+
+/* Continuous 1px vertical milestone line connecting Experience roles. */
+.exp-row::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.exp-row:first-child::before { top: 14px; }
+.exp-row:last-child::before { bottom: auto; height: calc(var(--space-5) + 14px); }
+
+.exp-rail {
+  position: relative;
+  padding-left: 18px;
+}
+
+.exp-rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  z-index: 1;
+}
+
+.exp-row:first-child .exp-rail::after {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.exp-row + .exp-row .exp-body {
+  padding-top: var(--space-5);
+  margin-top: calc(var(--space-5) * -1);
+  border-top: 1px solid var(--border);
+}
 
 .exp-role,
 .edu-school {
@@ -1088,6 +1131,8 @@ button {
   .grid-row { gap: var(--space-3); }
   .activity-item, .skill-row { gap: 2px; }
   .rail-logos { margin-top: 8px; }
+  .exp-body { padding-left: 18px; }
+  .exp-row + .exp-row .exp-body { margin-top: 0; }
   .pub-head { flex-direction: column; gap: var(--space-3); }
 }
 

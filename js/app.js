@@ -393,11 +393,11 @@
       }
 
       return el("article", { className: "exp-row grid-row" }, [
-        el("div", {}, [
+        el("div", { className: "exp-rail" }, [
           el("div", { className: "exp-period", text: item.period }),
           el("div", { className: "rail-logos" }, logos),
         ]),
-        el("div", {}, rightChildren),
+        el("div", { className: "exp-body" }, rightChildren),
       ]);
     });
 
@@ -406,7 +406,7 @@
         el("h2", { id: "heading-experience", className: "rail-label", text: s.sectionExperience }),
         el("span", { "aria-hidden": "true" }),
       ]),
-      el("div", {}, expRows)
+      el("div", { className: "exp-list" }, expRows)
     );
   }
 
