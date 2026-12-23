@@ -35,7 +35,7 @@ Leakage ไม่ได้มีรูปเดียว รู้จักท�
 แบบที่เจอบ่อยที่สุดในหมู่คนเริ่มต้น คือ fit ตัว preprocess กับข้อมูลทั้งก้อนก่อนแล้วค่อยแบ่ง train/test:
 
 ```python
-# ❌ ผิด: StandardScaler เรียนรู้ mean/std จาก train + test รวมกัน
+# ผิด: StandardScaler เรียนรู้ mean/std จาก train + test รวมกัน
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, y)
@@ -48,7 +48,7 @@ X_train, X_test, y_train, y_test = train_test_split(X_scaled, y)
 วิธีที่ถูกคือแบ่งก่อน แล้ว fit เฉพาะฝั่ง train:
 
 ```python
-# ✅ ถูก: แบ่งก่อน แล้วค่อย fit เฉพาะ train
+# ถูก: แบ่งก่อน แล้วค่อย fit เฉพาะ train
 X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
 select = SelectKBest(k=25)
 X_train_sel = select.fit_transform(X_train, y_train)

@@ -392,7 +392,7 @@ button {
 
 .pub-dataset {
   margin: 0;
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
   max-width: 68ch;
 }
@@ -521,9 +521,12 @@ button {
 
 .pager-btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
-  padding: 2px 5px;
+  padding: 4px;
   line-height: 1;
   color: var(--text);
   cursor: pointer;
@@ -594,7 +597,7 @@ button {
 .exp-item {
   padding: var(--space-4) 0;
   border-top: 1px solid var(--border);
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
@@ -652,7 +655,7 @@ button {
 
 .pub-media-grid .plate-title {
   white-space: normal;
-  font-size: 0.78125rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
 }
 
@@ -683,7 +686,7 @@ button {
 
 .edu-degree {
   margin: 4px 0 0;
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--muted);
   max-width: 58ch;
@@ -743,7 +746,7 @@ button {
 
 .skill-values {
   margin: 0;
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
 }
 
 .cert-list {
@@ -759,7 +762,7 @@ button {
   grid-template-columns: 108px minmax(0, 1fr);
   gap: var(--space-4);
   align-items: center;
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 
@@ -795,7 +798,7 @@ button {
 }
 
 .post-link {
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease-out);
@@ -951,7 +954,7 @@ button {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
 }
 
 .footer-link {

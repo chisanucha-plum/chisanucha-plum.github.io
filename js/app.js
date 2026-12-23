@@ -57,6 +57,24 @@
     return node;
   }
 
+  function makeArrowIcon(direction) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "13");
+    svg.setAttribute("height", "13");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.5");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", direction === "prev" ? "M10 3.5L5.5 8 10 12.5" : "M6 3.5L10.5 8 6 12.5");
+    svg.appendChild(path);
+    return svg;
+  }
+
   function makeLogo(src, alt, className = "logo-bare") {
     const img = el("img", { src, alt, className, loading: "lazy" });
     img.addEventListener("error", () => { img.hidden = true; }, { once: true });
@@ -160,9 +178,9 @@
       el("figcaption", { className: "plate-caption-bar" }, [
         el("div", { className: "plate-caption-text" }, [titleEl, descEl]),
         el("div", { className: "pager", role: "group", "aria-label": s.zoomHint }, [
-          el("button", { type: "button", className: "pager-btn", "aria-label": s.prevSlide, text: "←", onClick: () => show(index - 1) }),
+          el("button", { type: "button", className: "pager-btn", "aria-label": s.prevSlide, onClick: () => show(index - 1) }, makeArrowIcon("prev")),
           countEl,
-          el("button", { type: "button", className: "pager-btn", "aria-label": s.nextSlide, text: "→", onClick: () => show(index + 1) }),
+          el("button", { type: "button", className: "pager-btn", "aria-label": s.nextSlide, onClick: () => show(index + 1) }, makeArrowIcon("next")),
         ]),
       ]),
     ]);
