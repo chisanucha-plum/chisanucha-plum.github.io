@@ -87,4 +87,6 @@
   "pub.fig.training": "Loss, precision, recall & mAP over 250 epochs",
   "pub.fig.confusion": "YOLO26m test set (conf = 0.25, IoU = 0.50)",
   "pub.fig.detections": "Multi-rider helmet & overload CCTV results",
+
+  "skills.languages": "Thai: Native, English: Professional Working",
 };

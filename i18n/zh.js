@@ -87,4 +87,6 @@
   "pub.fig.training": "250 个 epoch 的损失、精确率、召回率与 mAP 曲线",
   "pub.fig.confusion": "YOLO26m 测试集混淆矩阵（conf = 0.25, IoU = 0.50）",
   "pub.fig.detections": "多人骑行头盔与超载 CCTV 检测结果",
+
+  "skills.languages": "泰语：母语，英语：工作熟练",
 };

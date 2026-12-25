@@ -557,7 +557,7 @@
           data.skills.map((row) =>
             el("div", { className: "skill-row" }, [
               el("span", { className: "skill-key", text: row.label }),
-              el("p", { className: "skill-values", text: row.text }),
+              el("p", { className: "skill-values", text: row.textKey ? t(row.textKey) : row.text }),
             ])
           )
         ),

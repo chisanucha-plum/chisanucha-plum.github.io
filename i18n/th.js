@@ -87,4 +87,6 @@
   "pub.fig.training": "Loss, precision, recall และ mAP ตลอด 250 epochs",
   "pub.fig.confusion": "YOLO26m ชุดทดสอบ (conf = 0.25, IoU = 0.50)",
   "pub.fig.detections": "ผลตรวจจับผู้ซ้อนหลายคนบนภาพ CCTV",
+
+  "skills.languages": "ไทย: ภาษาแม่, อังกฤษ: ใช้ทำงานระดับมืออาชีพ",
 };

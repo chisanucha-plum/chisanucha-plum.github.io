@@ -845,7 +845,7 @@ button {
 
 .skill-row {
   grid-template-columns: 180px minmax(0, 1fr);
-  padding: 12px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -861,6 +861,8 @@ button {
 .skill-values {
   margin: 0;
   font-size: 0.9375rem;
+  line-height: 1.55;
+  max-width: 66ch;
 }
 
 .cert-list {

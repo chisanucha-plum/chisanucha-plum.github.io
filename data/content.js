@@ -298,10 +298,38 @@ window.PORTFOLIO_DATA = {
   },
 
   skills: [
-    { label: "Programming", text: "Python, C, C++, SQL, JavaScript, Go, Java, Dart" },
-    { label: "AI / ML & Vision", text: "PyTorch, OpenCV, SAM, ONNX, TensorRT, OpenVINO, MLflow, LangChain, Dify" },
-    { label: "Hardware", text: "Raspberry Pi, SMT/AOI, UAV, AutoCAD, SolidWorks" },
-    { label: "Data & Infrastructure", text: "PostgreSQL, Supabase, Kafka, Redis, Kubernetes, Docker, GitLab CI/CD, Cloudflare, AWS S3" },
+    {
+      label: "Computer Vision",
+      text: "OpenCV, YOLO / Ultralytics (pose, detect, segment), Grounding DINO, MobileSAM / SAM, ONNX, TensorRT, OpenVINO, ByteTrack, PaddleOCR, PyTesseract",
+    },
+    {
+      label: "Machine Learning",
+      text: "PyTorch, Scikit-learn, Pandas, NumPy, BERT, NER, Gymnasium, Model Quantization, Data Modelling",
+    },
+    {
+      label: "LLM & AI Apps",
+      text: "LangChain, LangGraph, Dify, Gemini API Live / Interactions, Ollama, RAG, MCP, Node.js, Voice Agents, Prompt Engineering",
+    },
+    {
+      label: "Programming",
+      text: "Python, C / C++, Go, SQL, JavaScript / TypeScript, Dart, Java, Odoo",
+    },
+    {
+      label: "Backend & DevOps",
+      text: "FastAPI, PostgreSQL, Supabase, Docker, Kubernetes, MLflow, AWS S3, Monitoring & Alerting, Cloudflare Tunnel, GitLab / GitHub",
+    },
+    {
+      label: "Frontend & Desktop",
+      text: "React 19, Vite, Chrome Extensions MV3, HTML/CSS, Tailwind CSS, Flutter",
+    },
+    {
+      label: "Robotics & Hardware",
+      text: "Raspberry Pi 4, Edge AI Deployment, OBD-II / ELM327, Sensors & Embedded",
+    },
+    {
+      label: "Languages",
+      textKey: "skills.languages",
+    },
   ],
 
   certifications: [
