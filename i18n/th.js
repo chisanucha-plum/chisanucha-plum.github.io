@@ -21,8 +21,10 @@
   "ui.prevSlide": "ภาพก่อนหน้า",
   "ui.nextSlide": "ภาพถัดไป",
 
+  "hero.role": "AI Engineer",
+  "hero.seeking": "กำลังมองหางานประจำ: AI Engineer · ML Engineer · Data Engineer",
   "hero.tagline":
-    "พัฒนาระบบ AI ใช้งานจริงบน production ทั้ง LLM agents และโมเดล edge vision เน้นลด latency และ cost ชอบเรียนรู้ tech ใหม่ๆ แล้วเอามาลองใช้กับงานจริง มีประสบการณ์สายการผลิต SMT/AOI และเป็น first author งาน ICARCV 2026",
+    "นักศึกษาหลักสูตรครุศาสตร์อุตสาหกรรมบัณฑิต สาขาวิศวกรรมไฟฟ้า วิชาเอกวิศวกรรมคอมพิวเตอร์ KMUTT (GPAX 3.48) และผู้แต่งหลัก (1st Author) เปเปอร์ด้าน Computer Vision งาน IEEE ICARCV 2026 มีประสบการณ์พัฒนา real-time YOLO/OpenCV pipelines, ระบบ OCR, multimodal LLM และ voice agents รวมถึงเครื่องมือ AI แบบ full-stack บน cloud และ edge hardware",
 
   "exp.pluop.roddi":
     "กำลังพัฒนาแอปอ่านรหัสข้อผิดพลาด OBD-II เชื่อมต่อเครื่องอ่าน ELM327 ผ่าน Bluetooth Classic จัดระดับความเสี่ยงรหัส DTC กว่า 9,533+ รหัส",

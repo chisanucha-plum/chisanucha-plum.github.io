@@ -21,8 +21,10 @@
   "ui.prevSlide": "Previous photo",
   "ui.nextSlide": "Next photo",
 
+  "hero.role": "AI Engineer",
+  "hero.seeking": "Seeking Full-Time: AI Engineer · ML Engineer · Data Engineer",
   "hero.tagline":
-    "I build and deploy AI to production, tuning LLM agents and edge vision models for lower latency and cost. I enjoy learning new tech and putting it straight to work, with experience in SMT/AOI assembly and first author at ICARCV 2026.",
+    "B.S.Ind.Ed. Electrical Engineering, Major: Computer Engineering student at KMUTT, GPAX 3.48 and 1st Author of an IEEE ICARCV 2026 computer vision paper. Experienced in building real-time YOLO/OpenCV pipelines, OCR systems, multimodal LLM and voice agents, and full-stack AI tools deployed across cloud and edge hardware.",
 
   "exp.pluop.roddi":
     "Building an OBD-II fault code app, with Bluetooth Classic link to ELM327 readers, rating 9,533+ DTC codes by risk.",

@@ -392,6 +392,11 @@
     byId("hero-section").replaceChildren(
       el("div", {}, [
         el("h1", { id: "hero-name", className: "hero-name", text: meta.name }),
+        el("p", { className: "hero-role" }, [
+          el("strong", { text: t("hero.role") }),
+          el("span", { className: "lang-sep", "aria-hidden": "true", text: " · " }),
+          t("hero.seeking"),
+        ]),
         el("nav", { className: "hero-contact", "aria-label": t("ui.sectionContact") }, makeContactItems()),
         el("p", { className: "hero-tagline", text: t("hero.tagline") }),
       ]),

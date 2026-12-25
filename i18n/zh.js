@@ -21,8 +21,10 @@
   "ui.prevSlide": "上一张",
   "ui.nextSlide": "下一张",
 
+  "hero.role": "AI Engineer",
+  "hero.seeking": "求职全职：AI Engineer · ML Engineer · Data Engineer",
   "hero.tagline":
-    "专注于将 AI 系统落地生产环境，优化 LLM 智能体与边缘视觉模型以降低延迟与成本。乐于快速学习新技术并直接应用到实际项目中，拥有 SMT/AOI 电子装配经验，并为 ICARCV 2026 第一作者。",
+    "KMUTT 工业教育与技术学士（电气工程，计算机工程方向）在读，GPAX 3.48，IEEE ICARCV 2026 计算机视觉论文第一作者。拥有实时 YOLO/OpenCV 管道、OCR 系统、多模态 LLM 与语音智能体，以及云端与边缘端全栈 AI 工具的开发部署经验。",
 
   "exp.pluop.roddi":
     "开发 OBD-II 故障码诊断应用，通过 Bluetooth Classic 连接 ELM327 读取器，并对 9,533+ 条 DTC 代码进行风险分级。",
