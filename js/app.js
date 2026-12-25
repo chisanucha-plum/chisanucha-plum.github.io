@@ -255,16 +255,20 @@
       countEl.textContent = `${index + 1}/${total}`;
     }
 
-    const fig = el("figure", { className: "plate", tabindex: "0" }, [
-      stage,
-      el("figcaption", { className: "plate-caption-bar" }, [
-        el("div", { className: "plate-caption-text" }, [titleEl, descEl]),
+    const captionChildren = [el("div", { className: "plate-caption-text" }, [titleEl, descEl])];
+    if (total > 1) {
+      captionChildren.push(
         el("div", { className: "pager", role: "group", "aria-label": t("ui.zoomHint") }, [
           el("button", { type: "button", className: "pager-btn", "aria-label": t("ui.prevSlide"), onClick: () => show(index - 1) }, makeArrowIcon("prev")),
           countEl,
           el("button", { type: "button", className: "pager-btn", "aria-label": t("ui.nextSlide"), onClick: () => show(index + 1) }, makeArrowIcon("next")),
-        ]),
-      ]),
+        ])
+      );
+    }
+
+    const fig = el("figure", { className: "plate", tabindex: "0" }, [
+      stage,
+      el("figcaption", { className: "plate-caption-bar" }, captionChildren),
     ]);
 
     fig.addEventListener("keydown", (e) => {
@@ -567,12 +571,29 @@
         el(
           "div",
           { className: "activity-list" },
-          data.activities.map((a) =>
-            el("div", { className: "activity-item" }, [
+          data.activities.map((a) => {
+            if (a.project) {
+              const p = a.project;
+              return el("div", { className: "activity-item activity-item--project" }, [
+                el("div", { className: "activity-body" }, [
+                  el("div", {}, [
+                    el("span", { className: "activity-name", text: a.name }),
+                    el("p", { className: "activity-detail", text: t(a.detailKey) }),
+                  ]),
+                  el("div", { className: "exp-item-text activity-detail activity-project-text" }, [
+                    el("strong", { className: "bullet-label", text: `${p.label}: ` }),
+                    t(p.textKey),
+                    p.stack && el("span", { className: "bullet-stack", text: p.stack }),
+                  ]),
+                ]),
+                p.media && el("div", { className: "exp-item-media" }, makeMediaNode(p.media)),
+              ]);
+            }
+            return el("div", { className: "activity-item" }, [
               el("span", { className: "activity-name", text: a.name }),
               el("p", { className: "activity-detail", text: t(a.detailKey) }),
-            ])
-          )
+            ]);
+          })
         ),
       ])
     );

@@ -68,6 +68,9 @@
   "act.smo": "ประสานงานกิจกรรมมหาวิทยาลัยและการดำเนินงานประจำวันร่วมกับทีมสโมสรนักศึกษา",
   "act.robotics":
     "กำลังสอนวิชา Robotics, AI และพื้นฐาน Python, C ระดับมัธยมปลาย 11 ห้อง (ห้องละประมาณ 40 คน รวมราว 440 คน) รวม 2 ภาคเรียน",
+  "act.gradex":
+    "สร้าง Chrome extension (MV3) ช่วยตรวจงาน Google Classroom (.ipynb, PDF, รูปภาพ) ด้วย Gemini, Ollama และ MCP ลด token และ latency ด้วย compact prompts และ ID aliasing พร้อมรักษาความปลอดภัยข้อมูล",
+  "act.gradex.video": "ตัวอย่างการตรวจงานอัตโนมัติ (เบลอชื่อนักเรียนแล้ว)",
 
   "pub.dataset":
     "สร้างชุดข้อมูลภาพ CCTV กว่า 15,000 เฟรมสำหรับตรวจจับการสวมหมวกและผู้ซ้อนเกิน Auto-label ด้วย Grounding DINO และ MobileSAM แบ่งข้อมูลแบบ session-based เพื่อป้องกัน data leakage",

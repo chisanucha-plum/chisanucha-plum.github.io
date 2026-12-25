@@ -191,7 +191,27 @@ window.PORTFOLIO_DATA = {
 
   activities: [
     { name: "SMO Student Organization", detailKey: "act.smo" },
-    { name: "Robotics & AI Classroom 2026", detailKey: "act.robotics" },
+    {
+      name: "Robotics & AI Classroom 2026",
+      detailKey: "act.robotics",
+      project: {
+        label: "GradeX",
+        textKey: "act.gradex",
+        stack: "TypeScript · React 19 · Vite · Gemini API · Ollama · MCP",
+        media: {
+          id: "gradex-demo",
+          stage: "diagram",
+          slides: [
+            {
+              title: "GradeX · Classroom Demo",
+              src: "assets/media/gradex/gradex-demo.mp4",
+              video: true,
+              captionKey: "act.gradex.video",
+            },
+          ],
+        },
+      },
+    },
   ],
 
   publication: {

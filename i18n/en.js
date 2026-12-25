@@ -68,6 +68,9 @@
   "act.smo": "Coordinated campus events and daily operations with student organization teams.",
   "act.robotics":
     "Teaching Robotics, AI, Python, and C basics to 11 high school classes (~40 students each, ~440 total) over two terms.",
+  "act.gradex":
+    "Built a Chrome extension (MV3) that auto-grades Google Classroom work (.ipynb, PDFs, images) via Gemini, Ollama, and MCP, cutting token usage and latency with compact prompts and ID aliasing while protecting data security.",
+  "act.gradex.video": "Auto-grading demo (student names blurred)",
 
   "pub.dataset":
     "Built a 15K+ frame CCTV dataset for helmet and rider-overload detection, auto-labeled with Grounding DINO and MobileSAM, with session-based splits to prevent data leakage.",

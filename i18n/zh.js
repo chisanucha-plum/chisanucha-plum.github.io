@@ -68,6 +68,9 @@
   "act.smo": "与学生会团队协作统筹校园活动与日常运营。",
   "act.robotics":
     "为 11 个高中班级（每班约 40 人，总计约 440 人）教授两个学期的机器人、AI 及 Python 与 C 语言基础课程。",
+  "act.gradex":
+    "开发 Chrome 扩展（MV3）自动批改 Google Classroom 作业（.ipynb、PDF、图片），集成 Gemini、Ollama 与 MCP，通过精简提示词与 ID 别名降低 token 与延迟并保障数据安全。",
+  "act.gradex.video": "自动批改演示（已模糊处理学生姓名）",
 
   "pub.dataset":
     "构建包含 15,000+ 帧的 CCTV 数据集用于头盔佩戴与超载检测，使用 Grounding DINO 与 MobileSAM 自动标注，并采用按时段（session-based）划分数据集以防止数据泄漏。",

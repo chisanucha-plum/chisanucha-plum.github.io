@@ -836,11 +836,30 @@ button {
   font-weight: 600;
 }
 
+.activity-body {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
 .activity-detail {
   margin: 0;
   font-size: 0.9375rem;
   color: var(--muted);
   max-width: 58ch;
+}
+
+.activity-item--project {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-3) var(--space-5);
+  align-items: start;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.activity-project-text {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
 }
 
 .skill-row {
@@ -1184,7 +1203,8 @@ button {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .exp-item--media {
+  .exp-item--media,
+  .activity-item--project {
     grid-template-columns: 1fr;
   }
 
