@@ -17,6 +17,7 @@ window.PORTFOLIO_DATA = {
     github: "https://github.com/chisanucha-plum",
     linkedin: "https://www.linkedin.com/in/chisanuchaplumejai/",
     portraitPath: "assets/profile.jpg",
+    portraitCutoutPath: "assets/profile-cutout.png",
   },
 
   experience: [

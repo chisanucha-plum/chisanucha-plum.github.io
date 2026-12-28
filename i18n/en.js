@@ -22,7 +22,7 @@
   "ui.nextSlide": "Next photo",
 
   "hero.role": "AI Engineer",
-  "hero.seeking": "Seeking Full-Time: AI Engineer · ML Engineer · Data Engineer",
+  "hero.seeking": "1 IEEE paper · 3 roles · 2 certs · Seeking Full-Time: AI / ML / Data Engineer",
   "hero.tagline":
     "B.S.Ind.Ed. Electrical Engineering, Major: Computer Engineering student at KMUTT, GPAX 3.48 and 1st Author of an IEEE ICARCV 2026 computer vision paper. Experienced in building real-time YOLO/OpenCV pipelines, OCR systems, multimodal LLM and voice agents, and full-stack AI tools deployed across cloud and edge hardware.",
 

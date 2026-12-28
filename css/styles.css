@@ -332,36 +332,64 @@ button {
 
 /* ---------- Hero ---------- */
 .hero {
-  padding-top: var(--space-7);
+  padding-top: var(--space-5);
+}
+
+.hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 152px;
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) 204px;
+  gap: var(--space-5);
   align-items: end;
+  border-bottom: 2px solid var(--text);
 }
 
-.hero-name {
+.hero-copy {
+  padding: var(--space-4) 0 var(--space-5);
+  min-width: 0;
+}
+
+.hero-heading {
   margin: 0;
-  font-size: clamp(2.25rem, 4.8vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.032em;
-  text-wrap: balance;
 }
 
-.hero-role {
-  margin: var(--space-2) 0 0;
-  font-size: 0.9375rem;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
-.hero-role strong {
+.hero-owner {
+  display: block;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--accent-text);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.hero-display {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(2.65rem, 6.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.hero-meta {
+  margin: var(--space-3) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.hero-portrait-cutout {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%) contrast(1.04) brightness(1.05);
+}
+
+.hero-profile {
+  padding-top: var(--space-4);
 }
 
 .hero-contact {
-  margin-top: var(--space-3);
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -370,26 +398,11 @@ button {
 }
 
 .hero-tagline {
-  margin: var(--space-4) 0 0;
+  margin: var(--space-3) 0 0;
   font-size: 1rem;
   color: var(--muted);
-  max-width: 64ch;
+  max-width: 68ch;
   line-height: 1.65;
-}
-
-.hero-portrait-frame {
-  width: 152px;
-  aspect-ratio: 1;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--surface-subtle);
-}
-
-.hero-portrait {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
 }
 
 /* ---------- Bare Logos ---------- */
@@ -1252,12 +1265,31 @@ button {
   .topbar-controls { gap: var(--space-4); }
 
   .hero {
-    padding-top: var(--space-6);
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+    padding-top: var(--space-4);
   }
 
-  .hero-portrait-frame { order: -1; width: 96px; }
+  .hero-top {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: var(--space-3);
+  }
+
+  .hero-copy {
+    padding: var(--space-2) 0 var(--space-4);
+  }
+
+  .hero-owner {
+    font-size: 0.875rem;
+  }
+
+  .hero-display {
+    font-size: 2.25rem;
+  }
+
+  .hero-meta {
+    margin-top: var(--space-2);
+    font-size: 0.75rem;
+    text-wrap: balance;
+  }
   .section { margin-top: var(--space-6); padding-top: var(--space-5); }
   .edu-row { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .edu-main { align-items: flex-start; gap: var(--space-3); }

@@ -390,18 +390,24 @@
   function renderHero() {
     const { meta } = data;
     byId("hero-section").replaceChildren(
-      el("div", {}, [
-        el("h1", { id: "hero-name", className: "hero-name", text: meta.name }),
-        el("p", { className: "hero-role" }, [
-          el("strong", { text: t("hero.role") }),
-          el("span", { className: "lang-sep", "aria-hidden": "true", text: " · " }),
-          t("hero.seeking"),
+      el("div", { className: "hero-top" }, [
+        el("div", { className: "hero-copy" }, [
+          el("h1", { id: "hero-name", className: "hero-heading" }, [
+            el("span", { className: "hero-owner", text: meta.name }),
+            el("span", { className: "hero-display", text: t("hero.role") }),
+          ]),
+          el("p", { className: "hero-meta", text: t("hero.seeking") }),
         ]),
+        el("img", {
+          src: meta.portraitCutoutPath || meta.portraitPath,
+          alt: t("ui.portraitAlt"),
+          className: "hero-portrait-cutout",
+          loading: "eager",
+        }),
+      ]),
+      el("div", { className: "hero-profile" }, [
         el("nav", { className: "hero-contact", "aria-label": t("ui.sectionContact") }, makeContactItems()),
         el("p", { className: "hero-tagline", text: t("hero.tagline") }),
-      ]),
-      el("div", { className: "hero-portrait-frame" }, [
-        el("img", { src: meta.portraitPath, alt: t("ui.portraitAlt"), className: "hero-portrait", loading: "eager" }),
       ])
     );
   }

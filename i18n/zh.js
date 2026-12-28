@@ -22,7 +22,7 @@
   "ui.nextSlide": "下一张",
 
   "hero.role": "AI Engineer",
-  "hero.seeking": "求职全职：AI Engineer · ML Engineer · Data Engineer",
+  "hero.seeking": "1 篇 IEEE 论文 · 3 段经历 · 2 项认证 · 求职全职：AI / ML / Data Engineer",
   "hero.tagline":
     "KMUTT 工业教育与技术学士（电气工程，计算机工程方向）在读，GPAX 3.48，IEEE ICARCV 2026 计算机视觉论文第一作者。拥有实时 YOLO/OpenCV 管道、OCR 系统、多模态 LLM 与语音智能体，以及云端与边缘端全栈 AI 工具的开发部署经验。",
 
