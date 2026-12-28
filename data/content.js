@@ -225,6 +225,12 @@ window.PORTFOLIO_DATA = {
     date: "NOV 2026",
     title:
       "Helmet-Wearing Detection in Educational Institutions: A Real-Time Approach Using YOLO26 and OpenCV.",
+    authors: [
+      "Chisanucha Plumejai",
+      "Phutawan Cha-aemrot",
+      "Thanakorn Onplarn",
+      "Wuttiporn Suamuang",
+    ],
     datasetKey: "pub.dataset",
     mediaGroups: [
       {

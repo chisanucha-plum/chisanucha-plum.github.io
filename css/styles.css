@@ -480,6 +480,18 @@ button {
   text-wrap: balance;
 }
 
+.pub-authors {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pub-authors strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .pub-logos {
   display: inline-flex;
   align-items: center;

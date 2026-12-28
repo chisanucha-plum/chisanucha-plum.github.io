@@ -450,6 +450,15 @@
                 `${pub.venue}, ${pub.location}`,
               ]),
               el("h3", { className: "pub-title", text: pub.title }),
+              pub.authors &&
+                el(
+                  "p",
+                  { className: "pub-authors" },
+                  pub.authors.flatMap((name, i) => {
+                    const node = name === data.meta.name ? el("strong", { text: name }) : name;
+                    return i > 0 ? [", ", node] : [node];
+                  })
+                ),
             ]),
             el(
               "div",
