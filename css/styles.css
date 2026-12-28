@@ -106,7 +106,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--bg);
+  background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
 }
 
@@ -331,16 +331,15 @@ button {
 }
 
 /* ---------- Hero ---------- */
-.hero {
-  padding-top: var(--space-5);
-}
-
 .hero-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 196px;
   gap: var(--space-5);
   align-items: end;
-  border-bottom: 2px solid var(--text);
+  padding-top: var(--space-5);
+  background: var(--surface-subtle);
+  box-shadow: 0 0 0 100vmax var(--surface-subtle);
+  clip-path: inset(0 -100vmax);
 }
 
 .hero-copy {
@@ -388,7 +387,7 @@ button {
 }
 
 .hero-profile {
-  padding-top: var(--space-4);
+  padding-top: var(--space-5);
 }
 
 .hero-contact {
@@ -1263,13 +1262,10 @@ button {
   .brand { font-size: 0.8125rem; }
   .topbar-controls { gap: var(--space-4); }
 
-  .hero {
-    padding-top: var(--space-4);
-  }
-
   .hero-top {
     grid-template-columns: minmax(0, 1fr) 112px;
     gap: var(--space-3);
+    padding-top: var(--space-4);
   }
 
   .hero-copy {
@@ -1311,5 +1307,6 @@ button {
   .topbar, .skip-link, .modal, .pager { display: none !important; }
   .container, .site-footer { max-width: 100%; padding-inline: 0; }
   .hero { padding-top: 0; }
+  .hero-top { background: transparent; box-shadow: none; clip-path: none; padding-top: 0; }
   .section { margin-top: 24px; padding-top: 16px; break-inside: avoid; }
 }
