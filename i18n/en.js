@@ -20,6 +20,7 @@
   "ui.zoomHint": "Click to expand",
   "ui.prevSlide": "Previous photo",
   "ui.nextSlide": "Next photo",
+  "ui.slideControls": "Slide controls",
 
   "hero.role": "AI Engineer",
   "hero.seeking": "1 IEEE paper · 3 roles · 2 certs · Seeking Full-Time: AI / ML / Data Engineer",

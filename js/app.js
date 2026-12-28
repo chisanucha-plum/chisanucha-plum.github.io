@@ -215,11 +215,15 @@
       "div",
       {
         className: `plate-stage plate-stage--${stageVariant}`,
-        role: "button",
-        tabindex: "0",
-        "aria-label": t("ui.zoomHint"),
         onClick: (e) => {
           if (!items[index].video) openModal(items[index], e.currentTarget);
+        },
+        onKeydown: (e) => {
+          if (items[index].video) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(items[index], e.currentTarget);
+          }
         },
       },
       img
@@ -239,6 +243,9 @@
         vid.src = item.src;
         vid.className = "plate-img";
         stage.className = `plate-stage plate-stage--${stageVariant} plate-stage--video`;
+        stage.removeAttribute("role");
+        stage.removeAttribute("tabindex");
+        stage.removeAttribute("aria-label");
         stage.replaceChildren(vid);
       } else {
         vid.pause();
@@ -247,6 +254,9 @@
         img.className = item.cover ? "plate-img plate-img--cover" : "plate-img";
         img.style.objectPosition = item.cover && item.pos ? item.pos : "";
         stage.className = `plate-stage plate-stage--${stageVariant}`;
+        stage.setAttribute("role", "button");
+        stage.setAttribute("tabindex", "0");
+        stage.setAttribute("aria-label", `${item.title} — ${t("ui.zoomHint")}`);
         stage.replaceChildren(img);
       }
 
@@ -258,7 +268,7 @@
     const captionChildren = [el("div", { className: "plate-caption-text" }, [titleEl, descEl])];
     if (total > 1) {
       captionChildren.push(
-        el("div", { className: "pager", role: "group", "aria-label": t("ui.zoomHint") }, [
+        el("div", { className: "pager", role: "group", "aria-label": t("ui.slideControls") }, [
           el("button", { type: "button", className: "pager-btn", "aria-label": t("ui.prevSlide"), onClick: () => show(index - 1) }, makeArrowIcon("prev")),
           countEl,
           el("button", { type: "button", className: "pager-btn", "aria-label": t("ui.nextSlide"), onClick: () => show(index + 1) }, makeArrowIcon("next")),
@@ -399,7 +409,7 @@
           el("p", { className: "hero-meta", text: t("hero.seeking") }),
         ]),
         el("img", {
-          src: meta.portraitCutoutPath || meta.portraitPath,
+          src: meta.portraitPath,
           alt: t("ui.portraitAlt"),
           className: "hero-portrait-cutout",
           loading: "eager",

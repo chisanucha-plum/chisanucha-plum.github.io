@@ -1099,21 +1099,6 @@ button {
   padding: var(--space-2) 0;
 }
 
-@media (max-width: 640px) {
-  .post-item {
-    grid-template-columns: 1fr auto;
-  }
-
-  .post-link {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-
-  .article-wrap {
-    padding-inline: var(--space-4);
-  }
-}
-
 /* ---------- Footer ---------- */
 .site-footer {
   max-width: var(--max-width);
@@ -1304,11 +1289,15 @@ button {
     font-size: 0.75rem;
     text-wrap: balance;
   }
+
   .section { margin-top: var(--space-6); padding-top: var(--space-5); }
   .edu-row { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .edu-main { align-items: flex-start; gap: var(--space-3); }
   .exp-item-media { max-width: 100%; }
   .cert-item { grid-template-columns: 1fr; gap: 6px; }
+  .post-item { grid-template-columns: 1fr auto; }
+  .post-link { grid-column: 1 / -1; order: -1; }
+  .article-wrap { padding-inline: var(--space-4); }
 }
 
 @media (prefers-reduced-motion: reduce) {

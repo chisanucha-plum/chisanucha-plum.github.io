@@ -20,6 +20,7 @@
   "ui.zoomHint": "点击放大",
   "ui.prevSlide": "上一张",
   "ui.nextSlide": "下一张",
+  "ui.slideControls": "图片切换",
 
   "hero.role": "AI Engineer",
   "hero.seeking": "1 篇 IEEE 论文 · 3 段经历 · 2 项认证 · 求职全职：AI / ML / Data Engineer",

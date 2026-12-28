@@ -16,8 +16,8 @@ window.PORTFOLIO_DATA = {
     phoneHref: "+66803251312",
     github: "https://github.com/chisanucha-plum",
     linkedin: "https://www.linkedin.com/in/chisanuchaplumejai/",
-    portraitPath: "assets/profile.jpg",
-    portraitCutoutPath: "assets/profile-cutout.png",
+    // assets/profile.jpg is kept on disk for index.html og:image.
+    portraitPath: "assets/profile-cutout.png",
   },
 
   experience: [
@@ -41,7 +41,6 @@ window.PORTFOLIO_DATA = {
         {
           for: "POS PoC",
           id: "pos-poc",
-          stage: "diagram",
           slides: [
             {
               title: "POS PoC · Demo Video",
@@ -92,7 +91,6 @@ window.PORTFOLIO_DATA = {
         {
           for: "NeXCRM",
           id: "ofm-nexcrm",
-          stage: "diagram",
           slides: [
             {
               title: "NeXCRM · Skill & Queue",
@@ -109,7 +107,6 @@ window.PORTFOLIO_DATA = {
         {
           for: "NeXCHAT",
           id: "ofm-nexchat",
-          stage: "diagram",
           slides: [
             {
               title: "NeXCHAT · Architecture",
@@ -143,7 +140,6 @@ window.PORTFOLIO_DATA = {
         {
           for: "SMT/AOI & UAV",
           id: "rv-hw",
-          stage: "diagram",
           slides: [
             {
               cover: true,
@@ -167,7 +163,6 @@ window.PORTFOLIO_DATA = {
         {
           for: "OCR Web App",
           id: "ocr-pi",
-          stage: "diagram",
           slides: [
             { title: "OCR App · Overview", src: "assets/media/rvconnex/ocr-1.jpg", captionKey: "exp.rv.ocr.1" },
             { title: "Mobile App · Controls", src: "assets/media/rvconnex/ocr-2.jpg", captionKey: "exp.rv.ocr.2" },
@@ -201,7 +196,6 @@ window.PORTFOLIO_DATA = {
         stack: "TypeScript · React 19 · Vite · Gemini API · Ollama · MCP",
         media: {
           id: "gradex-demo",
-          stage: "diagram",
           slides: [
             {
               title: "GradeX · Classroom Demo",

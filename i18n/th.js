@@ -20,6 +20,7 @@
   "ui.zoomHint": "กดเพื่อขยาย",
   "ui.prevSlide": "ภาพก่อนหน้า",
   "ui.nextSlide": "ภาพถัดไป",
+  "ui.slideControls": "ตัวควบคุมภาพ",
 
   "hero.role": "AI Engineer",
   "hero.seeking": "1 เปเปอร์ IEEE · 3 ประสบการณ์ · 2 ใบรับรอง · มองหางานประจำ: AI / ML / Data Engineer",
