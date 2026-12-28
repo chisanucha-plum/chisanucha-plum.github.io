@@ -1,7 +1,7 @@
 :root {
   --bg: #f7f6f2;
   --surface: #ffffff;
-  --surface-subtle: #efede6;
+  --surface-subtle: #e6e4dd;
   --text: #141413;
   --muted: #5f5e58;
   --border: #dcdad3;
@@ -10,7 +10,7 @@
   --accent-text: #b83d19;
   --accent-soft: rgba(217, 79, 38, 0.12);
 
-  --font-sans: "Anuphan", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Anuphan", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --space-2: 8px;
@@ -416,18 +416,18 @@ button {
   flex-shrink: 0;
 }
 
-.logo-bare--kmutt { height: 44px; max-width: 44px; }
-.logo-bare--role { height: 22px; max-width: 96px; }
-.logo-bare--pub { height: 30px; max-width: 108px; }
-.logo-bare--wordmark { height: 14px; max-width: 96px; }
-.logo-bare--sm { height: 22px; max-width: 28px; }
+.logo-bare--kmutt { height: 56px; max-width: 56px; }
+.logo-bare--role { height: 28px; max-width: 120px; }
+.logo-bare--pub { height: 38px; max-width: 132px; }
+.logo-bare--wordmark { height: 19px; max-width: 124px; }
+.logo-bare--sm { height: 28px; max-width: 34px; }
 .logo-bare[hidden] { display: none; }
 
 .logo-bare--dark {
-  height: 34px;
-  max-width: 108px;
+  height: 42px;
+  max-width: 128px;
   background: var(--text);
-  padding: 5px 9px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   mix-blend-mode: normal;
 }
@@ -932,7 +932,7 @@ button {
 
 .cert-item {
   display: grid;
-  grid-template-columns: 108px minmax(0, 1fr);
+  grid-template-columns: 132px minmax(0, 1fr);
   gap: var(--space-4);
   align-items: center;
   font-size: 0.9375rem;
