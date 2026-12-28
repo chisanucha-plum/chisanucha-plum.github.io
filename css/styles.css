@@ -380,7 +380,7 @@ button {
 
 .hero-portrait-cutout {
   width: 100%;
-  aspect-ratio: 465 / 380;
+  aspect-ratio: 465 / 420;
   object-fit: cover;
   object-position: center top;
   display: block;
