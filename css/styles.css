@@ -337,7 +337,7 @@ button {
 
 .hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 236px;
+  grid-template-columns: minmax(0, 1fr) 196px;
   gap: var(--space-5);
   align-items: end;
   border-bottom: 2px solid var(--text);
