@@ -75,6 +75,7 @@
     "为 11 个高中班级（每班约 40 人，总计约 440 人）教授两个学期的机器人、AI 及 Python 与 C 语言基础课程。",
   "act.gradex":
     "开发 Chrome 扩展（MV3）自动批改 Google Classroom 作业（.ipynb、PDF、图片），集成 Gemini、Ollama 与 MCP，通过精简提示词与 ID 别名降低 token 与延迟并保障数据安全。",
+  "act.classroom.photo": "使用 Google Colab 讲授 Python 基础",
   "act.gradex.video": "自动批改演示（已模糊处理学生姓名）",
 
   "pub.dataset":

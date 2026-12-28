@@ -75,6 +75,7 @@
     "กำลังสอนวิชา Robotics, AI และพื้นฐาน Python, C ระดับมัธยมปลาย 11 ห้อง (ห้องละประมาณ 40 คน รวมราว 440 คน) รวม 2 ภาคเรียน",
   "act.gradex":
     "สร้าง Chrome extension (MV3) ช่วยตรวจงาน Google Classroom (.ipynb, PDF, รูปภาพ) ด้วย Gemini, Ollama และ MCP ลด token และ latency ด้วย compact prompts และ ID aliasing พร้อมรักษาความปลอดภัยข้อมูล",
+  "act.classroom.photo": "สอนพื้นฐาน Python ด้วย Google Colab",
   "act.gradex.video": "ตัวอย่างการตรวจงานอัตโนมัติ (เบลอชื่อนักเรียนแล้ว)",
 
   "pub.dataset":

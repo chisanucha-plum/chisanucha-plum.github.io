@@ -75,6 +75,7 @@
     "Teaching Robotics, AI, Python, and C basics to 11 high school classes (~40 students each, ~440 total) over two terms.",
   "act.gradex":
     "Built a Chrome extension (MV3) that auto-grades Google Classroom work (.ipynb, PDFs, images) via Gemini, Ollama, and MCP, cutting token usage and latency with compact prompts and ID aliasing while protecting data security.",
+  "act.classroom.photo": "Teaching Python fundamentals with Google Colab",
   "act.gradex.video": "Auto-grading demo (student names blurred)",
 
   "pub.dataset":
