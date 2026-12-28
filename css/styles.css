@@ -337,7 +337,7 @@ button {
 
 .hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 204px;
+  grid-template-columns: minmax(0, 1fr) 236px;
   gap: var(--space-5);
   align-items: end;
   border-bottom: 2px solid var(--text);
@@ -380,7 +380,9 @@ button {
 
 .hero-portrait-cutout {
   width: 100%;
-  height: auto;
+  aspect-ratio: 465 / 380;
+  object-fit: cover;
+  object-position: center top;
   display: block;
   filter: grayscale(100%) contrast(1.04) brightness(1.05);
 }
