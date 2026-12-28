@@ -97,6 +97,25 @@
     return svg;
   }
 
+  function makeExternalIcon() {
+    const svg = svgEl("svg", {
+      width: 12,
+      height: 12,
+      viewBox: "0 0 16 16",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": 1.6,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "aria-hidden": "true",
+    });
+    svg.append(
+      svgEl("path", { d: "M6 3.5h6.5V10" }),
+      svgEl("path", { d: "M12.5 3.5L4 12" })
+    );
+    return svg;
+  }
+
   function makeChevronDown() {
     const svg = svgEl("svg", {
       class: "lang-chevron",
@@ -189,14 +208,6 @@
           el("span", { className: "plate-title", text: item.title }),
           captionText && el("span", { className: "plate-desc", text: captionText }),
         ]),
-        item.link &&
-          el("a", {
-            className: "org-link pager",
-            href: item.link.href,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: t(item.link.labelKey),
-          }),
       ]),
     ]);
   }
@@ -539,6 +550,19 @@
           el("strong", { className: "bullet-label", text: `${entry.label}: ` }),
           t(entry.textKey),
           entry.stack && el("span", { className: "bullet-stack", text: entry.stack }),
+          entry.link &&
+            el("div", { className: "exp-actions" }, [
+              el(
+                "a",
+                {
+                  className: "exp-action-link",
+                  href: entry.link.href,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                },
+                [el("span", { text: t(entry.link.labelKey) }), makeExternalIcon()]
+              ),
+            ]),
         ]);
 
         if (matched.length > 0) {

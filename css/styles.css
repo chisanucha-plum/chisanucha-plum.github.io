@@ -781,6 +781,31 @@ button {
   letter-spacing: 0.01em;
 }
 
+.exp-actions {
+  margin-top: var(--space-3);
+}
+
+.exp-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.exp-action-link:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
 .exp-item-media {
   min-width: 0;
   display: grid;

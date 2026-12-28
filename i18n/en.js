@@ -37,7 +37,9 @@
     "Built a technical audit tool running 80+ SEO, AEO, and GEO checks with Thai/English PDF reports, REST API, MCP server, and IPv4/IPv6 SSRF protection.",
   "exp.pluop.pos.video": "65 cm · 720p · 15–25 FPS test case",
   "exp.pluop.pos.flow": "Camera vs POS scan count compare & verify",
-  "exp.pluop.seoplu.pdf": "Sample PDF ↗",
+  "exp.pluop.seoplu.pdf": "Open sample PDF report",
+  "exp.pluop.seoplu.flow": "Client, SeoPlu & external services flow",
+  "exp.pluop.seoplu.ui": "Audit score & 6-category dashboard UI",
   "exp.pluop.callsiam.arch": "Gemini 3.8 Live WebSocket stream & async emotion scoring",
 
   "exp.ofm.delivery":

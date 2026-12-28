@@ -35,7 +35,14 @@ window.PORTFOLIO_DATA = {
           textKey: "exp.pluop.callsiam",
           stack: "Python · asyncio · RMS\u00a0VAD · Gemini\u00a03.8\u00a0Live · Gemini\u00a0Decision\u00a01",
         },
-        { label: "SeoPlu", textKey: "exp.pluop.seoplu" },
+        {
+          label: "SeoPlu",
+          textKey: "exp.pluop.seoplu",
+          link: {
+            href: "assets/media/pluop/seoplu-audit-sample.pdf",
+            labelKey: "exp.pluop.seoplu.pdf",
+          },
+        },
       ],
       media: [
         {
@@ -57,13 +64,20 @@ window.PORTFOLIO_DATA = {
         },
         {
           for: "SeoPlu",
-          title: "SeoPlu",
-          src: "assets/media/pluop/seoplu-ui.png",
-          cover: true,
-          link: {
-            href: "assets/media/pluop/seoplu-audit-sample.pdf",
-            labelKey: "exp.pluop.seoplu.pdf",
-          },
+          id: "seoplu",
+          slides: [
+            {
+              title: "SeoPlu · System Flow",
+              src: "assets/media/pluop/seoplu-flow.png",
+              captionKey: "exp.pluop.seoplu.flow",
+            },
+            {
+              title: "SeoPlu · Dashboard",
+              src: "assets/media/pluop/seoplu-ui.png",
+              cover: true,
+              captionKey: "exp.pluop.seoplu.ui",
+            },
+          ],
         },
         {
           for: "Callsiam",

@@ -37,7 +37,9 @@
     "สร้างเครื่องมือตรวจสอบเชิงเทคนิค รันการตรวจ SEO, AEO และ GEO กว่า 80+ รายการ ออกรายงาน PDF ไทย/อังกฤษ พร้อม REST API, MCP server และป้องกัน SSRF แบบ IPv4/IPv6",
   "exp.pluop.pos.video": "ทดสอบ 65 cm · 720p · 15–25 FPS",
   "exp.pluop.pos.flow": "เทียบจำนวนสินค้าจากกล้องกับยอดสแกน POS",
-  "exp.pluop.seoplu.pdf": "ตัวอย่าง PDF ↗",
+  "exp.pluop.seoplu.pdf": "เปิดตัวอย่างรายงาน PDF",
+  "exp.pluop.seoplu.flow": "โฟลว์ Client, SeoPlu และบริการภายนอก",
+  "exp.pluop.seoplu.ui": "หน้าแดชบอร์ดคะแนนตรวจเว็บ 6 หมวด",
   "exp.pluop.callsiam.arch": "สตรีม Gemini 3.8 Live ผ่าน WebSocket และวิเคราะห์อารมณ์แบบ async",
 
   "exp.ofm.delivery":
