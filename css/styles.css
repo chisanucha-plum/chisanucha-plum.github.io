@@ -899,12 +899,6 @@ button {
   font-weight: 600;
 }
 
-.activity-body {
-  display: grid;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
 .activity-detail {
   margin: 0;
   font-size: 0.9375rem;
@@ -913,15 +907,15 @@ button {
 }
 
 .activity-item--project {
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: var(--space-3) var(--space-5);
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
   align-items: start;
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
 
-.activity-project-text {
-  padding-top: var(--space-3);
+.activity-project-row {
+  padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
 
@@ -1251,8 +1245,7 @@ button {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .exp-item--media,
-  .activity-item--project {
+  .exp-item--media {
     grid-template-columns: 1fr;
   }
 

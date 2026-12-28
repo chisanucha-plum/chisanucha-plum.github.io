@@ -204,6 +204,13 @@ window.PORTFOLIO_DATA = {
     {
       name: "Robotics & AI Classroom 2026",
       detailKey: "act.robotics",
+      media: {
+        title: "Classroom · Python & Colab",
+        src: "assets/media/gradex/classroom-teaching.jpg",
+        cover: true,
+        pos: "center 44%",
+        captionKey: "act.classroom.photo",
+      },
       project: {
         label: "GradeX",
         textKey: "act.gradex",
@@ -211,13 +218,6 @@ window.PORTFOLIO_DATA = {
         media: {
           id: "gradex-demo",
           slides: [
-            {
-              title: "Classroom · Python & Colab",
-              src: "assets/media/gradex/classroom-teaching.jpg",
-              cover: true,
-              pos: "center 44%",
-              captionKey: "act.classroom.photo",
-            },
             {
               title: "GradeX · Classroom Demo",
               src: "assets/media/gradex/gradex-demo.mp4",

@@ -629,18 +629,21 @@
             if (a.project) {
               const p = a.project;
               return el("div", { className: "activity-item activity-item--project" }, [
-                el("div", { className: "activity-body" }, [
+                el("div", { className: a.media ? "exp-item--media" : undefined }, [
                   el("div", {}, [
                     el("span", { className: "activity-name", text: a.name }),
                     el("p", { className: "activity-detail", text: t(a.detailKey) }),
                   ]),
-                  el("div", { className: "exp-item-text activity-detail activity-project-text" }, [
+                  a.media && el("div", { className: "exp-item-media" }, makeMediaNode(a.media)),
+                ]),
+                el("div", { className: p.media ? "exp-item--media activity-project-row" : "activity-project-row" }, [
+                  el("div", { className: "exp-item-text activity-detail" }, [
                     el("strong", { className: "bullet-label", text: `${p.label}: ` }),
                     t(p.textKey),
                     p.stack && el("span", { className: "bullet-stack", text: p.stack }),
                   ]),
+                  p.media && el("div", { className: "exp-item-media" }, makeMediaNode(p.media)),
                 ]),
-                p.media && el("div", { className: "exp-item-media" }, makeMediaNode(p.media)),
               ]);
             }
             return el("div", { className: "activity-item" }, [
