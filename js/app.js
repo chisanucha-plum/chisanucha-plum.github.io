@@ -440,14 +440,12 @@
         el("div", {}, [
           el("h2", { id: "heading-education", className: "rail-label", text: t("ui.sectionEducation") }),
           el("span", { className: "rail-meta", text: edu.period }),
+          el("div", { className: "rail-logos" }, makeLogo(edu.logo, edu.logoAlt || edu.school, "logo-bare logo-bare--kmutt")),
         ]),
         el("div", { className: "edu-row" }, [
-          el("div", { className: "edu-main" }, [
-            makeLogo(edu.logo, edu.logoAlt || edu.school, "logo-bare logo-bare--kmutt"),
-            el("div", { className: "edu-text" }, [
-              el("h3", { className: "edu-school", text: edu.school }),
-              el("p", { className: "edu-degree", text: t(edu.degreeKey) }),
-            ]),
+          el("div", { className: "edu-text" }, [
+            el("h3", { className: "edu-school", text: edu.school }),
+            el("p", { className: "edu-degree", text: t(edu.degreeKey) }),
           ]),
           el("span", { className: "edu-gpax", text: `${t("ui.gpaxLabel")} ${edu.gpax}` }),
         ]),
@@ -462,32 +460,30 @@
         el("div", {}, [
           el("h2", { id: "heading-publication", className: "rail-label", text: t("ui.sectionPublication") }),
           el("span", { className: "rail-meta", text: pub.date }),
+          el(
+            "div",
+            { className: "rail-logos" },
+            pub.logos.map((lg) =>
+              makeLogo(lg.src, lg.alt, lg.dark ? "logo-bare logo-bare--dark" : "logo-bare logo-bare--pub")
+            )
+          ),
         ]),
         el("div", { className: "pub-content" }, [
           el("div", { className: "pub-head" }, [
-            el("div", { className: "pub-head-text" }, [
-              el("p", { className: "pub-venue" }, [
-                el("span", { className: "pub-role", text: `${t("ui.firstAuthorLabel")} · ` }),
-                `${pub.venue}, ${pub.location}`,
-              ]),
-              el("h3", { className: "pub-title", text: pub.title }),
-              pub.authors &&
-                el(
-                  "p",
-                  { className: "pub-authors" },
-                  pub.authors.flatMap((name, i) => {
-                    const node = name === data.meta.name ? el("strong", { text: name }) : name;
-                    return i > 0 ? [", ", node] : [node];
-                  })
-                ),
+            el("p", { className: "pub-venue" }, [
+              el("span", { className: "pub-role", text: `${t("ui.firstAuthorLabel")} · ` }),
+              `${pub.venue}, ${pub.location}`,
             ]),
-            el(
-              "div",
-              { className: "pub-logos" },
-              pub.logos.map((lg) =>
-                makeLogo(lg.src, lg.alt, lg.dark ? "logo-bare logo-bare--dark" : "logo-bare logo-bare--pub")
-              )
-            ),
+            el("h3", { className: "pub-title", text: pub.title }),
+            pub.authors &&
+              el(
+                "p",
+                { className: "pub-authors" },
+                pub.authors.flatMap((name, i) => {
+                  const node = name === data.meta.name ? el("strong", { text: name }) : name;
+                  return i > 0 ? [", ", node] : [node];
+                })
+              ),
           ]),
           el("p", { className: "pub-dataset" }, [
             el("strong", { text: `${t("ui.datasetLabel")}: ` }),
@@ -496,8 +492,11 @@
           makePubGrid(pub.mediaGroups),
         ]),
       ]),
-      el("div", { className: "section-sub grid-row" }, [
-        el("h2", { className: "rail-label", text: t("ui.sectionCertifications") }),
+      el("div", { className: "section-sub" }, [
+        el("div", { className: "exp-section-head grid-row" }, [
+          el("h2", { className: "rail-label", text: t("ui.sectionCertifications") }),
+          el("span", { "aria-hidden": "true" }),
+        ]),
         el(
           "ul",
           { className: "cert-list" },
@@ -511,7 +510,7 @@
                   text: `${c.name} ↗`,
                 })
               : el("span", { text: c.name });
-            return el("li", { className: "cert-item" }, [
+            return el("li", { className: "cert-item grid-row" }, [
               el("span", { className: "cert-logo-slot" }, makeLogo(c.logo, c.name, `logo-bare ${c.logoClass}`)),
               label,
             ]);

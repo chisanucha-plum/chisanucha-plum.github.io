@@ -447,13 +447,6 @@ button {
 }
 
 .pub-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-5);
-}
-
-.pub-head-text {
   min-width: 0;
 }
 
@@ -489,14 +482,6 @@ button {
 .pub-authors strong {
   color: var(--text);
   font-weight: 600;
-}
-
-.pub-logos {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-  padding-top: 4px;
 }
 
 .pub-dataset {
@@ -845,16 +830,9 @@ button {
 
 .edu-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4) var(--space-5);
-}
-
-.edu-main {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-width: 0;
 }
 
 .edu-text {
@@ -950,9 +928,6 @@ button {
 }
 
 .cert-item {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  gap: var(--space-4);
   align-items: center;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -1267,7 +1242,6 @@ button {
   .rail-logos { margin-top: 8px; }
   .exp-body { padding-left: 18px; }
   .exp-row + .exp-row .exp-body { margin-top: 0; }
-  .pub-head { flex-direction: column; gap: var(--space-3); }
 }
 
 @media (max-width: 640px) {
@@ -1306,9 +1280,8 @@ button {
 
   .section { margin-top: var(--space-6); padding-top: var(--space-5); }
   .edu-row { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-  .edu-main { align-items: flex-start; gap: var(--space-3); }
   .exp-item-media { max-width: 100%; }
-  .cert-item { grid-template-columns: 1fr; gap: 6px; }
+  .cert-item { gap: 6px; }
   .post-item { grid-template-columns: 1fr auto; }
   .post-link { grid-column: 1 / -1; order: -1; }
   .article-wrap { padding-inline: var(--space-4); }
