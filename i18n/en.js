@@ -22,7 +22,6 @@
   "ui.nextSlide": "Next photo",
   "ui.slideControls": "Slide controls",
 
-  "hero.role": "AI Engineer",
   "hero.summary": "1 IEEE paper · 3 roles · 2 certs",
   "hero.seeking": "Seeking Full-Time: AI / ML / Data Engineer",
   "hero.tagline":

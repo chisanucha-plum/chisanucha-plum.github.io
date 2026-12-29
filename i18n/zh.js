@@ -22,7 +22,6 @@
   "ui.nextSlide": "下一张",
   "ui.slideControls": "图片切换",
 
-  "hero.role": "AI Engineer",
   "hero.summary": "1 篇 IEEE 论文 · 3 段经历 · 2 项认证",
   "hero.seeking": "求职全职：AI / ML / Data Engineer",
   "hero.tagline":

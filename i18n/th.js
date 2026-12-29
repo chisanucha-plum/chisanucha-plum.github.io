@@ -22,7 +22,6 @@
   "ui.nextSlide": "ภาพถัดไป",
   "ui.slideControls": "ตัวควบคุมภาพ",
 
-  "hero.role": "AI Engineer",
   "hero.summary": "1 เปเปอร์ IEEE · 3 ประสบการณ์ · 2 ใบรับรอง",
   "hero.seeking": "มองหางานประจำ: AI / ML / Data Engineer",
   "hero.tagline":

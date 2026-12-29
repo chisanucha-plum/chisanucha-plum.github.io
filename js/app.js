@@ -413,10 +413,7 @@
     byId("hero-section").replaceChildren(
       el("div", { className: "hero-top" }, [
         el("div", { className: "hero-copy" }, [
-          el("h1", { id: "hero-name", className: "hero-heading" }, [
-            el("span", { className: "hero-owner", text: meta.name }),
-            el("span", { className: "hero-display", text: t("hero.role") }),
-          ]),
+          el("h1", { id: "hero-name", className: "hero-display", text: meta.name }),
           el("p", { className: "hero-meta", text: t("hero.summary") }),
           el("p", { className: "hero-seeking", text: t("hero.seeking") }),
         ]),
