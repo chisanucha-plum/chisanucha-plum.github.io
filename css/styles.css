@@ -377,6 +377,14 @@ button {
   color: var(--muted);
 }
 
+.hero-seeking {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text);
+}
+
 .hero-portrait-cutout {
   width: 100%;
   aspect-ratio: 465 / 420;
@@ -1276,6 +1284,10 @@ button {
     margin-top: var(--space-2);
     font-size: 0.75rem;
     text-wrap: balance;
+  }
+
+  .hero-seeking {
+    font-size: 0.75rem;
   }
 
   .section { margin-top: var(--space-6); padding-top: var(--space-5); }

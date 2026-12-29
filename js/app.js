@@ -417,7 +417,8 @@
             el("span", { className: "hero-owner", text: meta.name }),
             el("span", { className: "hero-display", text: t("hero.role") }),
           ]),
-          el("p", { className: "hero-meta", text: t("hero.seeking") }),
+          el("p", { className: "hero-meta", text: t("hero.summary") }),
+          el("p", { className: "hero-seeking", text: t("hero.seeking") }),
         ]),
         el("img", {
           src: meta.portraitPath,

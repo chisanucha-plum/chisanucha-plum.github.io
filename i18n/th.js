@@ -23,7 +23,8 @@
   "ui.slideControls": "ตัวควบคุมภาพ",
 
   "hero.role": "AI Engineer",
-  "hero.seeking": "1 เปเปอร์ IEEE · 3 ประสบการณ์ · 2 ใบรับรอง · มองหางานประจำ: AI / ML / Data Engineer",
+  "hero.summary": "1 เปเปอร์ IEEE · 3 ประสบการณ์ · 2 ใบรับรอง",
+  "hero.seeking": "มองหางานประจำ: AI / ML / Data Engineer",
   "hero.tagline":
     "นักศึกษาหลักสูตรครุศาสตร์อุตสาหกรรมบัณฑิต สาขาวิศวกรรมไฟฟ้า วิชาเอกวิศวกรรมคอมพิวเตอร์ KMUTT (GPAX 3.48) และผู้แต่งหลัก (1st Author) เปเปอร์ด้าน Computer Vision งาน IEEE ICARCV 2026 มีประสบการณ์พัฒนา real-time YOLO/OpenCV pipelines, ระบบ OCR, multimodal LLM และ voice agents รวมถึงเครื่องมือ AI แบบ full-stack บน cloud และ edge hardware",
 
