@@ -141,6 +141,7 @@ button {
   color: var(--text);
 }
 
+.topbar-sections,
 .topbar-controls {
   display: flex;
   align-items: center;
@@ -396,8 +397,9 @@ button {
   margin: var(--space-3) 0 0;
   font-size: 1rem;
   color: var(--muted);
-  max-width: 68ch;
   line-height: 1.65;
+  text-align: justify;
+  text-align-last: left;
 }
 
 /* ---------- Bare Logos ---------- */
@@ -1246,7 +1248,9 @@ button {
   }
 
   .brand { font-size: 0.8125rem; }
+  .topbar-sections { display: none; }
   .topbar-controls { gap: var(--space-4); }
+  .topbar-inner:has(.topbar-sections) { justify-content: flex-end; }
 
   .hero-top {
     grid-template-columns: minmax(0, 1fr) 112px;

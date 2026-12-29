@@ -379,6 +379,10 @@
     document.documentElement.lang = current.htmlLang;
     document.title = t("meta.title");
     byId("skip-link").textContent = t("ui.skipToContent");
+    byId("nav-education").textContent = t("ui.sectionEducation");
+    byId("nav-publication").textContent = t("ui.sectionPublication");
+    byId("nav-experience").textContent = t("ui.sectionExperience");
+    byId("nav-skills").textContent = t("ui.sectionSkills");
     byId("nav-writing").textContent = t("ui.sectionWriting");
     renderLangDropdown();
   }
