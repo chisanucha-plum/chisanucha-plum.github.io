@@ -1297,7 +1297,6 @@ button {
   body { background: #fff; }
   .topbar, .skip-link, .modal, .pager { display: none !important; }
   .container, .site-footer { max-width: 100%; padding-inline: 0; }
-  .hero { padding-top: 0; }
   .hero-top { background: transparent; box-shadow: none; clip-path: none; padding-top: 0; }
   .section { margin-top: 24px; padding-top: 16px; break-inside: avoid; }
 }
