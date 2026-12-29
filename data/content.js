@@ -56,6 +56,12 @@ window.PORTFOLIO_DATA = {
               captionKey: "exp.pluop.pos.video",
             },
             {
+              title: "POS PoC · Demo Video 2",
+              src: "assets/media/pluop/pos-demo-2.mp4",
+              video: true,
+              captionKey: "exp.pluop.pos.video2",
+            },
+            {
               title: "POS PoC · Solutions Flow",
               src: "assets/media/pluop/pos-flow.png",
               captionKey: "exp.pluop.pos.flow",
