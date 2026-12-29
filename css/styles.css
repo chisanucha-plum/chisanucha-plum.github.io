@@ -484,7 +484,8 @@ button {
   margin: 0;
   font-size: 0.9375rem;
   color: var(--muted);
-  max-width: 68ch;
+  text-align: justify;
+  text-align-last: left;
 }
 
 .pub-dataset strong,
