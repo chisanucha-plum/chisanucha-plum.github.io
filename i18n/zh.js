@@ -37,6 +37,8 @@
     "开发技术审查工具，执行 80+ 项 SEO、AEO 与 GEO 检测，生成泰英双语 PDF 报告，并提供 REST API、MCP server 及 IPv4/IPv6 SSRF 防护。",
   "exp.pluop.pos.video": "测试条件：65 cm · 720p · 15–25 FPS",
   "exp.pluop.pos.flow": "摄像头识别与 POS 扫码数量比对校验",
+  "exp.pluop.pos.roi": "收银台 ROI 区域与商品分割掩码",
+  "exp.pluop.pos.nms": "NMS 边界框过滤与分割掩码融合",
   "exp.pluop.seoplu.pdf": "打开示例 PDF 报告",
   "exp.pluop.seoplu.flow": "Client、SeoPlu 与外部服务流程",
   "exp.pluop.seoplu.ui": "6 大维度审计评分仪表盘",

@@ -60,6 +60,18 @@ window.PORTFOLIO_DATA = {
               src: "assets/media/pluop/pos-flow.png",
               captionKey: "exp.pluop.pos.flow",
             },
+            {
+              title: "POS PoC · ROI Segmentation",
+              src: "assets/media/pluop/pos-roi-seg.jpg",
+              cover: true,
+              pos: "center 48%",
+              captionKey: "exp.pluop.pos.roi",
+            },
+            {
+              title: "POS PoC · NMS & Mask",
+              src: "assets/media/pluop/pos-nms-mask.png",
+              captionKey: "exp.pluop.pos.nms",
+            },
           ],
         },
         {
