@@ -381,20 +381,73 @@ button {
   filter: grayscale(100%) contrast(1.04) brightness(1.05);
 }
 
-.hero-profile {
+.contact-band {
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+}
+
+.contact-item {
+  min-width: 0;
+}
+
+.contact-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.contact-value {
+  margin: 3px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.contact-link:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent);
+}
+
+.contact-link svg {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.contact-link:hover svg {
+  color: var(--accent-text);
+}
+
+.contact-link-text {
+  overflow-wrap: anywhere;
+}
+
+.hero-summary {
   padding-top: var(--space-5);
 }
 
-.hero-contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 12px;
-  font-size: 0.9rem;
-}
-
 .hero-tagline {
-  margin: var(--space-3) 0 0;
+  margin: 0;
   font-size: 1rem;
   color: var(--muted);
   line-height: 1.65;
@@ -1121,6 +1174,29 @@ button {
   text-decoration-color: var(--accent);
 }
 
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px var(--space-5);
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-contact-link svg {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer-contact-link:hover svg {
+  color: var(--accent-text);
+}
+
 .footer-loc {
   font-size: 0.875rem;
   color: var(--muted);
@@ -1281,6 +1357,17 @@ button {
     font-size: 0.75rem;
   }
 
+  .hero-tagline {
+    text-align: left;
+  }
+
+  .contact-band { padding: var(--space-4) 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 0; }
+  .contact-item { padding: 10px 0; border-top: 1px solid var(--border); }
+  .contact-item:first-child { border-top: 0; padding-top: 4px; }
+  .contact-item:last-child { padding-bottom: 2px; }
+  .contact-link { min-height: 28px; }
+  .footer-contact { gap: 10px var(--space-4); }
   .section { margin-top: var(--space-6); padding-top: var(--space-5); }
   .edu-row { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .exp-item-media { max-width: 100%; }

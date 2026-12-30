@@ -379,6 +379,7 @@
     document.documentElement.lang = current.htmlLang;
     document.title = t("meta.title");
     byId("skip-link").textContent = t("ui.skipToContent");
+    byId("nav-contact").textContent = t("ui.sectionContact");
     byId("nav-education").textContent = t("ui.sectionEducation");
     byId("nav-publication").textContent = t("ui.sectionPublication");
     byId("nav-experience").textContent = t("ui.sectionExperience");
@@ -387,29 +388,23 @@
     renderLangDropdown();
   }
 
-  function makeContactItems() {
-    const { meta } = data;
-    const links = [
-      { label: meta.email, href: `mailto:${meta.email}` },
-      { label: meta.phoneDisplay, href: `tel:${meta.phoneHref}`, className: "footer-link mono" },
-      meta.github && { label: "GitHub ↗", href: meta.github, external: true },
-      meta.linkedin && { label: "LinkedIn ↗", href: meta.linkedin, external: true },
-    ].filter(Boolean);
+  function formatProfileUrl(url) {
+    try {
+      const parsed = new URL(url);
+      return parsed.host.replace(/^www\./, "") + parsed.pathname.replace(/\/$/, "");
+    } catch {
+      return url;
+    }
+  }
 
-    const items = [];
-    links.forEach((link, i) => {
-      if (i > 0) items.push(el("span", { className: "lang-sep", "aria-hidden": "true", text: "·" }));
-      items.push(
-        el("a", {
-          className: link.className || "footer-link",
-          href: link.href,
-          target: link.external ? "_blank" : undefined,
-          rel: link.external ? "noopener noreferrer" : undefined,
-          text: link.label,
-        })
-      );
-    });
-    return items;
+  function getContactEntries() {
+    const { meta } = data;
+    return [
+      { label: t("ui.emailLabel"), text: meta.email, href: `mailto:${meta.email}` },
+      { label: t("ui.phoneLabel"), text: meta.phoneDisplay, href: `tel:${meta.phoneHref}`, mono: true },
+      meta.github && { label: "GitHub", short: "GitHub", text: formatProfileUrl(meta.github), href: meta.github, external: true },
+      meta.linkedin && { label: "LinkedIn", short: "LinkedIn", text: formatProfileUrl(meta.linkedin), href: meta.linkedin, external: true },
+    ].filter(Boolean);
   }
 
   function renderHero() {
@@ -427,10 +422,39 @@
           className: "hero-portrait-cutout",
           loading: "eager",
         }),
-      ]),
-      el("div", { className: "hero-profile" }, [
-        el("nav", { className: "hero-contact", "aria-label": t("ui.sectionContact") }, makeContactItems()),
-        el("p", { className: "hero-tagline", text: t("hero.tagline") }),
+      ])
+    );
+    byId("hero-summary").replaceChildren(
+      el("p", { className: "hero-tagline", text: t("hero.tagline") })
+    );
+  }
+
+  function renderContact() {
+    const items = getContactEntries().map((entry) =>
+      el("div", { className: "contact-item" }, [
+        el("dt", { className: "contact-label", text: entry.label }),
+        el("dd", { className: "contact-value" }, [
+          el(
+            "a",
+            {
+              className: entry.mono ? "contact-link mono" : "contact-link",
+              href: entry.href,
+              target: entry.external ? "_blank" : undefined,
+              rel: entry.external ? "noopener noreferrer" : undefined,
+            },
+            [
+              el("span", { className: "contact-link-text", text: entry.text }),
+              entry.external && makeExternalIcon(),
+            ]
+          ),
+        ]),
+      ])
+    );
+
+    byId("contact-section").replaceChildren(
+      el("div", { className: "grid-row" }, [
+        el("h2", { id: "heading-contact", className: "rail-label", text: t("ui.sectionContact") }),
+        el("dl", { className: "contact-grid" }, items),
       ])
     );
   }
@@ -658,10 +682,26 @@
   }
 
   function renderFooter() {
+    const links = getContactEntries().map((entry) =>
+      el(
+        "a",
+        {
+          className: entry.mono ? "footer-link footer-contact-link mono" : "footer-link footer-contact-link",
+          href: entry.href,
+          target: entry.external ? "_blank" : undefined,
+          rel: entry.external ? "noopener noreferrer" : undefined,
+        },
+        [
+          el("span", { text: entry.short || entry.text }),
+          entry.external && makeExternalIcon(),
+        ]
+      )
+    );
+
     byId("footer-section").replaceChildren(
       el("div", { className: "footer-links" }, [
-        el("span", { className: "footer-loc", text: data.meta.name }),
-        el("span", { className: "footer-loc", text: t("ui.footerNote") }),
+        el("nav", { className: "footer-contact", "aria-label": t("ui.sectionContact") }, links),
+        el("span", { className: "footer-loc", text: `${data.meta.name} · ${t("ui.footerNote")}` }),
       ])
     );
   }
@@ -670,6 +710,7 @@
     if (lang === "zh") loadChineseFont();
     renderTopbar();
     renderHero();
+    renderContact();
     renderEducation();
     renderPublication();
     renderExperience();

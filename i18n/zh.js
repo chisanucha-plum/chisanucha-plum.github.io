@@ -11,6 +11,8 @@
   "ui.sectionCertifications": "专业认证",
   "ui.sectionWriting": "文章",
   "ui.sectionContact": "联系方式",
+  "ui.emailLabel": "邮箱",
+  "ui.phoneLabel": "电话",
   "ui.datasetLabel": "数据集",
   "ui.firstAuthorLabel": "第一作者",
   "ui.gpaxLabel": "GPAX",
@@ -23,18 +25,18 @@
   "ui.slideControls": "图片切换",
 
   "hero.summary": "1 篇 IEEE 论文 · 3 段经历 · 2 项认证",
-  "hero.seeking": "求职全职：AI / ML / Data Engineer",
+  "hero.seeking": "求职全职：AI / ML / Data Engineer · 2027年3月1日可入职",
   "hero.tagline":
-    "KMUTT 工业教育与技术学士（电气工程，计算机工程方向）在读，GPAX 3.48，IEEE ICARCV 2026 计算机视觉论文第一作者。拥有实时 YOLO/OpenCV 管道、OCR 系统、多模态 LLM 与语音智能体，以及云端与边缘端全栈 AI 工具的开发部署经验。",
+    "KMUTT 计算机工程专业在读，IEEE ICARCV 2026 第一作者，具备 B2B 与 B2C 零售场景的生产级 AI 开发经验。曾参与全渠道 LLM 智能体（e-Procurement、LINE、Facebook、LiveChat）、RAG 商品检索、SQL 智能体、语音 AI 及实时 YOLO/OpenCV 与 POS 视觉原型开发，按单元测试、SonarQube 质量门禁与 Dev/SIT/UAT/Prod CI/CD 流程交付上线。",
 
   "exp.pluop.roddi":
     "开发 OBD-II 故障码诊断应用，通过 Bluetooth Classic 连接 ELM327 读取器，并对 9,533+ 条 DTC 代码进行风险分级。",
   "exp.pluop.pos":
-    "基于 SAM2 和 YOLO-seg 构建实物与 POS 销售记录比对原型，应对不同 SKU 外形差异大的挑战，减少收银台人工核对。",
+    "基于 SAM2 和 YOLO-seg 构建实物与 POS 销售记录比对原型（准确率约 ~90%），应对不同 SKU 外形差异大的挑战，减少收银台人工核对。",
   "exp.pluop.callsiam":
-    "开发泰语客服语音智能体，实时追踪来电者情绪与情感倾向，及时标记紧急来电。",
+    "基于 Gemini Live WebSocket 与 RAM 缓存 PCM 提示词开发泰语实时客服语音智能体（TTFA <800 ms），异步评估来电者情绪并及时标记紧急人工转接。",
   "exp.pluop.seoplu":
-    "开发技术审查工具，执行 80+ 项 SEO、AEO 与 GEO 检测，生成泰英双语 PDF 报告，并提供 REST API、MCP server 及 IPv4/IPv6 SSRF 防护。",
+    "开发技术审查工具，执行 80+ 项 SEO、AEO 与 GEO 检测，生成泰英双语 PDF 报告，提供 REST API、MCP server 及 IPv4/IPv6 SSRF 防护，在 15+ 客户站点将人工审查时间从 3 小时缩短至 <5 分钟。",
   "exp.pluop.pos.video": "测试条件：65 cm · 720p · 15–25 FPS",
   "exp.pluop.pos.video2": "ROI 区域商品分割与计数追踪",
   "exp.pluop.pos.flow": "摄像头识别与 POS 扫码数量比对校验",
@@ -50,7 +52,7 @@
   "exp.ofm.nexcrm":
     "参与构建 ofm.co.th 全渠道客户平台，由 AI 智能体处理 LINE、Facebook、e-Procurement 与 LiveChat 对话，让电销团队专注于成交。",
   "exp.ofm.nexchat":
-    "参与构建客服产品问答 AI 助手，涵盖文档接入、分块、回复护栏、用于语义与混合商品检索的 MCP server、SQL 智能体以及 ETL/ELT 数据管道。",
+    "参与构建客服产品问答 AI 助手，涵盖文档接入、分块、回复护栏、用于语义与混合商品检索的 MCP server、SQL 智能体以及 ETL/ELT 数据管道，上线于 1,000+ SKU 试点商品库，检索耗时 <3 秒。",
   "exp.ofm.nexcrm.queue": "Agent Skill 与队列架构",
   "exp.ofm.nexcrm.handoff": "客户 / AI / 人工客服转接流程",
   "exp.ofm.nexchat.arch": "Dify RAG、FastAPI MCP、n8n 与 OFM 商品 API",
@@ -59,7 +61,7 @@
   "exp.rv.hw":
     "监控 SMT 贴片产线并执行 AOI 检测，检查元器件引脚连接与 PCB 焊点；同时维护无人机（UAV），检修电机与线束。",
   "exp.rv.ocr":
-    "在 Raspberry Pi 4 上基于 Python、OpenCV、PyTesseract、BERT 与 NER 构建 Web 应用，提取发票信息用于财务记账。",
+    "在 Raspberry Pi 4 上基于 Python、OpenCV、PyTesseract、BERT 与 NER 构建 Web 应用，提取发票信息用于财务记账，人工录入时间减少 60%。",
   "exp.rv.uav": "Sky Scout 与 Pathum 无人机机库",
   "exp.rv.smt": "SMT 表面贴装 PCB 装配线",
   "exp.rv.aoi": "Mirtec MV-3L 焊点光学检测",
@@ -82,7 +84,7 @@
   "act.gradex.video": "自动批改演示（已模糊处理学生姓名）",
 
   "pub.dataset":
-    "构建包含 15,000+ 帧的 CCTV 数据集用于头盔佩戴与超载检测，使用 Grounding DINO 与 MobileSAM 自动标注，并采用按时段（session-based）划分数据集以防止数据泄漏。",
+    "构建包含 15,000+ 帧的 CCTV 数据集用于头盔佩戴与超载检测，使用 Grounding DINO 与 MobileSAM 自动标注，并按时段（session-based）划分以防止数据泄漏；达到 90.85% mAP@50、94.98% precision 与 167.9 FPS（通过 TensorRT 与 OpenVINO INT8 量化较 FP16 提速 1.59×）。",
   "pub.group.conference": "会议现场 (4)",
   "pub.group.benchmarks": "基准测试与表格 (4)",
   "pub.group.figures": "论文图表 (5)",

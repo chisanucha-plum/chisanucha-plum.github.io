@@ -11,6 +11,8 @@
   "ui.sectionCertifications": "ใบรับรอง",
   "ui.sectionWriting": "บทความ",
   "ui.sectionContact": "ติดต่อ",
+  "ui.emailLabel": "อีเมล",
+  "ui.phoneLabel": "โทรศัพท์",
   "ui.datasetLabel": "ชุดข้อมูล",
   "ui.firstAuthorLabel": "ผู้แต่งหลัก",
   "ui.gpaxLabel": "GPAX",
@@ -23,18 +25,18 @@
   "ui.slideControls": "ตัวควบคุมภาพ",
 
   "hero.summary": "1 เปเปอร์ IEEE · 3 ประสบการณ์ · 2 ใบรับรอง",
-  "hero.seeking": "มองหางานประจำ: AI / ML / Data Engineer",
+  "hero.seeking": "มองหางานประจำ: AI / ML / Data Engineer · พร้อมเริ่มงาน 1 มี.ค. 2027",
   "hero.tagline":
-    "นักศึกษาหลักสูตรครุศาสตร์อุตสาหกรรมบัณฑิต สาขาวิศวกรรมไฟฟ้า วิชาเอกวิศวกรรมคอมพิวเตอร์ KMUTT (GPAX 3.48) และผู้แต่งหลัก (1st Author) เปเปอร์ด้าน Computer Vision งาน IEEE ICARCV 2026 มีประสบการณ์พัฒนา real-time YOLO/OpenCV pipelines, ระบบ OCR, multimodal LLM และ voice agents รวมถึงเครื่องมือ AI แบบ full-stack บน cloud และ edge hardware",
+    "นักศึกษาวิศวกรรมคอมพิวเตอร์ KMUTT และผู้แต่งหลักเปเปอร์ IEEE ICARCV 2026 มีประสบการณ์พัฒนาระบบ AI ระดับโปรดักชันในธุรกิจค้าปลีกทั้ง B2B และ B2C ตั้งแต่ omnichannel LLM agents (e-Procurement, LINE, Facebook, LiveChat), ระบบค้นหาสินค้าด้วย RAG, SQL agents, voice AI ไปจนถึง YOLO/OpenCV และต้นแบบ POS vision ส่งมอบงานจริงพร้อม unit tests, SonarQube และ CI/CD ครบ Dev, SIT, UAT และ Prod",
 
   "exp.pluop.roddi":
     "กำลังพัฒนาแอปอ่านรหัสข้อผิดพลาด OBD-II เชื่อมต่อเครื่องอ่าน ELM327 ผ่าน Bluetooth Classic จัดระดับความเสี่ยงรหัส DTC กว่า 9,533+ รหัส",
   "exp.pluop.pos":
-    "สร้างต้นแบบจับคู่สินค้าจริงกับรายการขาย POS ด้วย SAM2 และ YOLO-seg รองรับความท้าทายจากรูปทรงสินค้าแต่ละ SKU ที่ไม่เหมือนกัน เพื่อลดการตรวจสอบหน้าเคาน์เตอร์ด้วยมือ",
+    "สร้างต้นแบบจับคู่สินค้าจริงกับรายการขาย POS ด้วย SAM2 และ YOLO-seg ความแม่นยำ ~90% รองรับความท้าทายจากรูปทรงสินค้าแต่ละ SKU ที่ไม่เหมือนกัน เพื่อลดการตรวจสอบหน้าเคาน์เตอร์ด้วยมือ",
   "exp.pluop.callsiam":
-    "สร้าง voice agent ภาษาไทยสำหรับบริการลูกค้า ติดตามอารมณ์และความรู้สึกผู้โทรแบบเรียลไทม์ เพื่อแจ้งเตือนสายด่วนได้เร็วขึ้น",
+    "สร้าง voice agent ภาษาไทยแบบเรียลไทม์ด้วย Gemini Live WebSocket และ RAM-cached PCM prompts (TTFA <800 ms) พร้อมวิเคราะห์อารมณ์ผู้โทรแบบ async เพื่อแจ้งเตือนสายด่วนได้เร็วขึ้น",
   "exp.pluop.seoplu":
-    "สร้างเครื่องมือตรวจสอบเชิงเทคนิค รันการตรวจ SEO, AEO และ GEO กว่า 80+ รายการ ออกรายงาน PDF ไทย/อังกฤษ พร้อม REST API, MCP server และป้องกัน SSRF แบบ IPv4/IPv6",
+    "สร้างเครื่องมือตรวจสอบเชิงเทคนิค รันการตรวจ SEO, AEO และ GEO กว่า 80+ รายการ ออกรายงาน PDF ไทย/อังกฤษ พร้อม REST API, MCP server และป้องกัน SSRF แบบ IPv4/IPv6 ลดเวลาตรวจเว็บจาก 3 ชั่วโมงเหลือ <5 นาที บน 15+ เว็บไซต์ลูกค้า",
   "exp.pluop.pos.video": "ทดสอบ 65 cm · 720p · 15–25 FPS",
   "exp.pluop.pos.video2": "ติดตามสินค้านอกพื้นหลังดำในกรอบ ROI (นับชิ้น & ID)",
   "exp.pluop.pos.flow": "เทียบจำนวนสินค้าจากกล้องกับยอดสแกน POS",
@@ -50,7 +52,7 @@
   "exp.ofm.nexcrm":
     "ร่วมสร้างแพลตฟอร์มดูแลลูกค้าหลายช่องทางบน ofm.co.th โดยมี AI agents ดูแลบทสนทนา LINE, Facebook, e-Procurement และ LiveChat ให้ทีม telesales โฟกัสกับการปิดการขาย",
   "exp.ofm.nexchat":
-    "ร่วมสร้างผู้ช่วย AI ช่วยพนักงานซัพพอร์ตตอบคำถามสินค้า พร้อม document ingestion, chunking, response guardrails, MCP server สำหรับค้นหาแบบ semantic และ hybrid, SQL agents และ ETL/ELT pipelines",
+    "ร่วมสร้างผู้ช่วย AI ช่วยพนักงานซัพพอร์ตตอบคำถามสินค้า พร้อม document ingestion, chunking, response guardrails, MCP server สำหรับค้นหาแบบ semantic และ hybrid, SQL agents และ ETL/ELT pipelines ทดลองใช้งานจริงกับแค็ตตาล็อก 1,000+ SKU ด้วยเวลาดึงข้อมูล <3 วินาที",
   "exp.ofm.nexcrm.queue": "สถาปัตยกรรม Agent Skill & Queue",
   "exp.ofm.nexcrm.handoff": "โฟลว์ Customer / AI / Agent",
   "exp.ofm.nexchat.arch": "Dify RAG, FastAPI MCP, n8n และ OFM Product API",
@@ -59,7 +61,7 @@
   "exp.rv.hw":
     "ติดตามสายการผลิต SMT และตรวจสอบ AOI บริเวณขาอุปกรณ์และจุดบัดกรีบน PCB รวมถึงบำรุงรักษา UAV ตรวจเช็กมอเตอร์และระบบสายไฟ",
   "exp.rv.ocr":
-    "สร้างเว็บแอปบน Raspberry Pi 4 ด้วย Python, OpenCV, PyTesseract, BERT และ NER เพื่อดึงข้อมูลใบแจ้งหนี้สำหรับงานบัญชี",
+    "สร้างเว็บแอปบน Raspberry Pi 4 ด้วย Python, OpenCV, PyTesseract, BERT และ NER เพื่อดึงข้อมูลใบแจ้งหนี้สำหรับงานบัญชี ลดเวลาคีย์ข้อมูลด้วยมือลง 60%",
   "exp.rv.uav": "โรงซ่อมบำรุง UAV (Sky Scout & Pathum)",
   "exp.rv.smt": "สายการผลิต SMT ประกอบแผ่น PCB",
   "exp.rv.aoi": "ตรวจจุดบัดกรีด้วยเครื่อง Mirtec MV-3L",
@@ -82,7 +84,7 @@
   "act.gradex.video": "ตัวอย่างการตรวจงานอัตโนมัติ (เบลอชื่อนักเรียนแล้ว)",
 
   "pub.dataset":
-    "สร้างชุดข้อมูลภาพ CCTV กว่า 15,000 เฟรมสำหรับตรวจจับการสวมหมวกและผู้ซ้อนเกิน Auto-label ด้วย Grounding DINO และ MobileSAM แบ่งข้อมูลแบบ session-based เพื่อป้องกัน data leakage",
+    "สร้างชุดข้อมูลภาพ CCTV กว่า 15,000+ เฟรมสำหรับตรวจจับการสวมหมวกและผู้ซ้อนเกิน Auto-label ด้วย Grounding DINO และ MobileSAM แบ่งข้อมูลแบบ session-based เพื่อป้องกัน data leakage ได้ 90.85% mAP@50, precision 94.98% และความเร็ว 167.9 FPS (INT8 เร็วขึ้น 1.59× เทียบ FP16 ผ่าน TensorRT และ OpenVINO)",
   "pub.group.conference": "ภาพงานประชุม (4)",
   "pub.group.benchmarks": "ผลทดสอบและตาราง (4)",
   "pub.group.figures": "ภาพจากเปเปอร์ (5)",

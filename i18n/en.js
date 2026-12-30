@@ -11,6 +11,8 @@
   "ui.sectionCertifications": "Certifications",
   "ui.sectionWriting": "Writing",
   "ui.sectionContact": "Contact",
+  "ui.emailLabel": "Email",
+  "ui.phoneLabel": "Phone",
   "ui.datasetLabel": "Dataset",
   "ui.firstAuthorLabel": "First Author",
   "ui.gpaxLabel": "GPAX",
@@ -23,18 +25,18 @@
   "ui.slideControls": "Slide controls",
 
   "hero.summary": "1 IEEE paper · 3 roles · 2 certs",
-  "hero.seeking": "Seeking Full-Time: AI / ML / Data Engineer",
+  "hero.seeking": "Seeking Full-Time: AI / ML / Data Engineer · Available 1 Mar 2027",
   "hero.tagline":
-    "Electrical Engineering, Major: Computer Engineering student at KMUTT, GPAX 3.48 and 1st Author of an IEEE ICARCV 2026 computer vision paper. Experienced in building real-time YOLO/OpenCV pipelines, OCR systems, multimodal LLM and voice agents, and full-stack AI tools deployed across cloud and edge hardware.",
+    "Computer Engineering student at KMUTT and 1st Author at IEEE ICARCV 2026, with production experience in B2B and B2C retail AI. Experienced in building omnichannel LLM agents (e-Procurement, LINE, Facebook, LiveChat), RAG product search, SQL agents, voice AI, and real-time YOLO/OpenCV and POS vision pipelines, delivered with unit tests, SonarQube, and CI/CD across Dev, SIT, UAT, and Prod.",
 
   "exp.pluop.roddi":
     "Building an OBD-II fault code app, with Bluetooth Classic link to ELM327 readers, rating 9,533+ DTC codes by risk.",
   "exp.pluop.pos":
-    "Built a prototype matching physical items against POS sales using SAM2 and YOLO-seg, handling varied shapes across different SKUs to cut down manual checkout checks.",
+    "Built a prototype matching physical items against POS sales using SAM2 and YOLO-seg at ~90% accuracy, handling varied shapes across different SKUs to cut down manual checkout checks.",
   "exp.pluop.callsiam":
-    "Built a Thai customer-support voice agent that tracks caller emotion and sentiment in real time, designed to flag urgent calls early.",
+    "Built a real-time Thai customer-support voice agent with Gemini Live WebSocket streaming and RAM-cached PCM prompts (<800 ms TTFA), tracking caller emotion asynchronously to flag urgent handoffs.",
   "exp.pluop.seoplu":
-    "Built a technical audit tool running 80+ SEO, AEO, and GEO checks with Thai/English PDF reports, REST API, MCP server, and IPv4/IPv6 SSRF protection.",
+    "Built a technical audit tool running 80+ SEO, AEO, and GEO checks with Thai/English PDF reports, REST API, MCP server, and IPv4/IPv6 SSRF protection, cutting manual audit time from 3 hrs to <5 min across 15+ client sites.",
   "exp.pluop.pos.video": "65 cm · 720p · 15–25 FPS test case",
   "exp.pluop.pos.video2": "ROI-masked checkout tracking (Count & ID)",
   "exp.pluop.pos.flow": "Camera vs POS scan count compare & verify",
@@ -50,7 +52,7 @@
   "exp.ofm.nexcrm":
     "Co-built an omnichannel customer platform on ofm.co.th, with AI agents handling LINE, Facebook, e-Procurement and LiveChat conversations, so telesales reps focus on closing sales.",
   "exp.ofm.nexchat":
-    "Co-built an AI assistant that helps support staff answer product questions, with document ingestion, chunking, response guardrails, an MCP server for semantic and hybrid product search, SQL agents, and ETL/ELT pipelines.",
+    "Co-built an AI assistant that helps support staff answer product questions, with document ingestion, chunking, response guardrails, an MCP server for semantic and hybrid product search, SQL agents, and ETL/ELT pipelines, launched on a 1,000+ SKU pilot catalog with <3s retrieval.",
   "exp.ofm.nexcrm.queue": "Agent Skill & Queue architecture",
   "exp.ofm.nexcrm.handoff": "Customer / AI / Agent handoff flow",
   "exp.ofm.nexchat.arch": "Dify RAG, FastAPI MCP, n8n & OFM Product API",
@@ -59,7 +61,7 @@
   "exp.rv.hw":
     "Monitored SMT lines and ran AOI checks on component lead connections and PCB solder joints. Maintained UAVs, checking motors and wiring.",
   "exp.rv.ocr":
-    "Built a Raspberry Pi 4 web app with Python, OpenCV, PyTesseract, BERT, and NER to pull invoice data for accounting.",
+    "Built a Raspberry Pi 4 web app with Python, OpenCV, PyTesseract, BERT, and NER to pull invoice data for accounting, reducing manual data entry time by 60%.",
   "exp.rv.uav": "Sky Scout & Pathum UAS hangar",
   "exp.rv.smt": "Surface Mount Technology PCB assembly",
   "exp.rv.aoi": "Mirtec MV-3L solder-joint inspection",
@@ -82,7 +84,7 @@
   "act.gradex.video": "Auto-grading demo (student names blurred)",
 
   "pub.dataset":
-    "Built a 15K+ frame CCTV dataset for helmet and rider-overload detection, auto-labeled with Grounding DINO and MobileSAM, with session-based splits to prevent data leakage.",
+    "Built a 15,000+ frame CCTV dataset for helmet and rider-overload detection, auto-labeled with Grounding DINO and MobileSAM using session-based splits to prevent data leakage. Achieved 90.85% mAP@50, 94.98% precision, and 167.9 FPS (1.59× INT8 speedup over FP16 via TensorRT and OpenVINO quantization).",
   "pub.group.conference": "Conference (4)",
   "pub.group.benchmarks": "Benchmarks (4)",
   "pub.group.figures": "Paper Figures (5)",
