@@ -409,6 +409,12 @@ window.PORTFOLIO_DATA = {
 
   posts: [
     {
+      slug: "mathematical-optimization-basics",
+      title: "Optimization: หาคำตอบที่ดีที่สุดเมื่อทุกอย่างมีข้อจำกัด",
+      date: "2026-12-30",
+      readingTime: "12 min",
+    },
+    {
       slug: "data-leakage-machine-learning",
       title: "Data Leakage in Machine Learning: เมื่อโมเดลแอบดูเฉลยก่อนสอบ",
       date: "2026-08-23",

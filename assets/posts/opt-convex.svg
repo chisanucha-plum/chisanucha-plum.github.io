@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   version="1.0"
+   width="1070"
+   height="675"
+   id="svg1923">
+  <defs
+     id="defs1926">
+    <marker
+       refX="0"
+       refY="0"
+       orient="auto"
+       style="overflow:visible"
+       id="Arrow1Mend">
+      <path
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z "
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill-rule:evenodd;stroke:black;stroke-width:1pt;marker-start:none"
+         id="path3027" />
+    </marker>
+  </defs>
+  <g
+     transform="translate(18.13793,9.048755)"
+     id="g13857">
+    <path
+       d="M 0.86207,206.19682 L 722.86141,206.19682 L 722.86141,411.18979"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:#404040;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:8, 2;stroke-dashoffset:0;stroke-opacity:1"
+       id="path3055" />
+    <path
+       d="M 0.86207,619.69284 L 0.86207,20.71815"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path3045" />
+    <path
+       d="M -13.63793,605.19284 L 1041.8621,605.19284"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path3049" />
+    <path
+       d="M 0.86207,532.1904 L 87.86129,532.1904 L 87.86129,605.19284"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:#404040;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:8, 2;stroke-dashoffset:0;stroke-opacity:1"
+       id="path3051" />
+    <path
+       d="M 0.86207,411.18979 L 722.86141,411.18979 L 722.86141,605.19284"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:#404040;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:8, 2;stroke-dashoffset:0;stroke-opacity:1"
+       id="path3053" />
+    <path
+       d="M 0.86207,67.19549 L 993.86207,67.19549 L 993.86207,605.19284"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:#404040;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:8, 2;stroke-dashoffset:0;stroke-opacity:1"
+       id="path3057" />
+    <path
+       d="M 87.86129,532.1904 L 993.86207,67.19549"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:blue;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path3059" />
+    <path
+       d="M 22.042497,489.23092 C 501.76363,840.46624 858.47503,272.99108 1019.9856,27.2251"
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:navy;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path3946" />
+    <path
+       d="M 857.72444 670.88019 A 24.59425 24.59425 0 1 1  808.53594,670.88019 A 24.59425 24.59425 0 1 1  857.72444 670.88019 z"
+       transform="matrix(0.16264,0,0,0.16264,587.3611,302.0778)"
+       style="fill:none;fill-opacity:1;stroke:red;stroke-width:12.29714108;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path5728" />
+    <path
+       d="M 857.72444 670.88019 A 24.59425 24.59425 0 1 1  808.53594,670.88019 A 24.59425 24.59425 0 1 1  857.72444 670.88019 z"
+       transform="matrix(0.16264,0,0,0.16264,-47.639,423.0784)"
+       style="fill:none;fill-opacity:1;stroke:red;stroke-width:12.29714108;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6617" />
+    <path
+       d="M 857.72444 670.88019 A 24.59425 24.59425 0 1 1  808.53594,670.88019 A 24.59425 24.59425 0 1 1  857.72444 670.88019 z"
+       transform="matrix(0.16264,0,0,0.16264,587.3611,97.08484)"
+       style="fill:none;fill-opacity:1;stroke:red;stroke-width:12.29714108;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6619" />
+    <path
+       d="M 857.72444 670.88019 A 24.59425 24.59425 0 1 1  808.53594,670.88019 A 24.59425 24.59425 0 1 1  857.72444 670.88019 z"
+       transform="matrix(0.16264,0,0,0.16264,858.3618,-41.91646)"
+       style="fill:none;fill-opacity:1;stroke:red;stroke-width:12.29714108;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path11046" />
+    <text
+       x="8.8394527"
+       y="35.134071"
+       style="font-size:50.40000153px;font-style:normal;font-weight:normal;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text11941"
+       xml:space="preserve"><tspan
+         x="8.8394527"
+         y="35.134071"
+         id="tspan11943">f(y)</tspan></text>
+    <text
+       x="71.821487"
+       y="641.78723"
+       style="font-size:50.40000153px;font-style:normal;font-weight:normal;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text11945"
+       xml:space="preserve"><tspan
+         x="71.821487"
+         y="641.78723"
+         id="tspan11947">x</tspan></text>
+    <text
+       x="978.6756"
+       y="641.78625"
+       style="font-size:50.39827347px;font-style:normal;font-weight:normal;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text11949"
+       xml:space="preserve"><tspan
+         x="978.6756"
+         y="641.78625"
+         id="tspan11951">y</tspan></text>
+    <text
+       x="20.390671"
+       y="154.45621"
+       style="font-size:50.40000153px;font-style:normal;font-weight:normal;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text11953"
+       xml:space="preserve"><tspan
+         x="20.390671"
+         y="154.45621"
+         id="tspan11955">t f(x) + (1-t) f(y) </tspan></text>
+    <text
+       x="9.9960938"
+       y="355.13736"
+       style="font-size:50.40000153px;font-style:normal;font-weight:normal;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text11957"
+       xml:space="preserve"><tspan
+         x="9.9960938"
+         y="355.13736"
+         id="tspan11959">f(xt + y(1-t))</tspan></text>
+    <text
+       x="9.9960938"
+       y="493.18832"
+       style="font-size:50.40000153px;font-style:normal;font-weight:normal;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text11961"
+       xml:space="preserve"><tspan
+         x="9.9960938"
+         y="493.18832"
+         id="tspan11963">f(x)</tspan></text>
+    <text
+       x="594.86212"
+       y="652.46765"
+       style="font-size:50.40000153px;font-style:normal;font-weight:normal;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text11965"
+       xml:space="preserve"><tspan
+         x="594.86212"
+         y="652.46765"
+         id="tspan11967">xt + y(1-t)</tspan></text>
+  </g>
+</svg>

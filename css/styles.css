@@ -1003,6 +1003,7 @@ button {
 .prose {
   font-size: 1rem;
   line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
 .prose h2 {
@@ -1085,7 +1086,9 @@ button {
 }
 
 .prose .katex-display {
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   padding: var(--space-2) 0;
 }
 
