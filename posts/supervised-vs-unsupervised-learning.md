@@ -16,7 +16,7 @@ tags: ["Machine Learning", "Data Science", "AI"]
 
 Supervised Learning คือการเรียนรู้ของโมเดลที่ใช้ข้อมูลซึ่ง "มีคำตอบ" หรือ label กำกับไว้แล้ว โมเดลจะเรียนรู้ความสัมพันธ์ระหว่างข้อมูลนำเข้า (input) กับผลลัพธ์ (output) จากตัวอย่างที่มีคำตอบถูกต้องกำกับไว้ เปรียบเสมือนการเรียนที่มีครูคอยบอกเฉลยตลอดเวลา เมื่อโมเดลเห็นตัวอย่างมากพอ มันจะสามารถทำนายผลลัพธ์ของข้อมูลใหม่ที่ไม่เคยเห็นมาก่อนได้
 
-![Supervised Machine Learning Process](https://upload.wikimedia.org/wikipedia/commons/0/09/Supervised_machine_learning_in_a_nutshell.svg)
+![Supervised Machine Learning Process](assets/posts/sup-process.svg)
 *ภาพจาก Wikimedia Commons: แผนภาพแสดงกระบวนการเรียนรู้แบบ Supervised Learning จากชุดข้อมูลที่มี Label กำกับ*
 
 Supervised Learning แบ่งออกเป็นสองงานหลัก คือ **Classification** และ **Regression**
@@ -31,8 +31,8 @@ Classification คือการทำนายว่าข้อมูลน�
 
 อัลกอริทึมยอดนิยมของงาน classification ได้แก่ Logistic Regression, Decision Tree, Random Forest, และ Support Vector Machine (SVM) ซึ่ง SVM มีจุดเด่นตรงที่พยายามหาเส้นแบ่ง (decision boundary) ที่ทำให้ระยะห่างระหว่างข้อมูลแต่ละกลุ่มกับเส้นแบ่งนั้นกว้างที่สุดเท่าที่จะทำได้
 
-![SVM separating hyperplanes](https://upload.wikimedia.org/wikipedia/commons/b/b5/Svm_separating_hyperplanes_%28SVG%29.svg)
-*ภาพจาก Wikimedia Commons — เส้นแบ่ง (hyperplane) หลายแบบที่ใช้แยกข้อมูลสองกลุ่มออกจากกันในงาน classification*
+![SVM separating hyperplanes](assets/posts/sup-svm.svg)
+*ภาพจาก Wikimedia Commons: เส้นแบ่ง (hyperplane) หลายแบบที่ใช้แยกข้อมูลสองกลุ่มออกจากกันในงาน classification*
 
 ### Regression (การถดถอย)
 
@@ -44,8 +44,8 @@ Classification คือการทำนายว่าข้อมูลน�
 
 ตัวอย่างที่ง่ายและคลาสสิกที่สุดคือ **Linear Regression** ซึ่งพยายามหาเส้นตรงที่ fit เข้ากับข้อมูลให้ดีที่สุด เพื่อใช้ทำนายค่า y จากค่า x ที่ป้อนเข้ามา
 
-![Linear Regression scatter plot](https://upload.wikimedia.org/wikipedia/commons/3/3a/Linear_regression.svg)
-*ภาพจาก Wikimedia Commons — จุดข้อมูล (สีน้ำเงิน) ถูกประมาณด้วยเส้นถดถอยเชิงเส้น (สีแดง)*
+![Linear Regression scatter plot](assets/posts/sup-linreg.svg)
+*ภาพจาก Wikimedia Commons: จุดข้อมูล (สีน้ำเงิน) ถูกประมาณด้วยเส้นถดถอยเชิงเส้น (สีแดง)*
 
 จุดต่างสำคัญระหว่าง Classification กับ Regression คือ **ชนิดของผลลัพธ์**: ถ้าถามว่า "ใช่/ไม่ใช่" หรือ "เป็นกลุ่มไหน" คือ Classification แต่ถ้าถามว่า "เท่าไร" คือ Regression
 
@@ -67,8 +67,8 @@ Clustering คือการจัดกลุ่มข้อมูลที่
 
 อัลกอริทึมที่ได้รับความนิยมมากที่สุดคือ **K-Means** ซึ่งจะแบ่งข้อมูลออกเป็น k กลุ่มโดยอิงจากจุดศูนย์กลาง (centroid) ของแต่ละกลุ่ม ส่วนอีกแนวทางหนึ่งคือ **Hierarchical Clustering** ที่จะจัดกลุ่มข้อมูลแบบเป็นลำดับชั้น ทำให้เห็นความสัมพันธ์ระหว่างกลุ่มย่อยกับกลุ่มใหญ่ได้ชัดเจนขึ้น
 
-![K-means clustering ของชุดข้อมูล Iris](https://scikit-learn.org/stable/_images/sphx_glr_plot_cluster_iris_001.png)
-*ภาพจาก scikit-learn documentation — ตัวอย่างผลลัพธ์การทำ K-Means clustering บนชุดข้อมูลดอกไอริส ข้อมูลถูกแบ่งออกเป็นกลุ่มตามความคล้ายคลึงกันโดยไม่มี label กำกับไว้ก่อน*
+![K-means clustering บนข้อมูลแบบ Gaussian](assets/posts/sup-kmeans.svg)
+*ภาพจาก Wikimedia Commons (CC BY-SA 3.0): ตัวอย่างการจัดกลุ่มด้วย K-Means ซึ่งแบ่งจุดข้อมูลออกเป็นกลุ่มตามระยะห่างจากจุดศูนย์กลางโดยไม่มี label กำกับไว้ก่อน*
 
 ### Association (การหากฎความสัมพันธ์)
 
@@ -92,8 +92,8 @@ Association เป็นอีกเทคนิคหนึ่งของ Unsu
 
 ## แล้วถ้ามีทั้งข้อมูลที่มี label และไม่มี label ล่ะ?
 
-![Semi-Supervised Learning Concept](https://upload.wikimedia.org/wikipedia/commons/5/51/Semi-supervised_learning.png)
-*ภาพจาก Wikimedia Commons: แนวคิดของ Semi-Supervised Learning ที่ผสานข้อมูลมี Label ส่วนน้อยเข้ากับข้อมูลไม่มี Label จำนวนมาก*
+![Semi-Supervised Learning Concept](assets/posts/sup-semi.png)
+*ภาพจาก Wikimedia Commons (CC BY-SA 4.0): แนวคิดของ Semi-Supervised Learning ที่ผสานข้อมูลมี Label ส่วนน้อยเข้ากับข้อมูลไม่มี Label จำนวนมาก*
 
 ในโลกจริง บางครั้งเรามีข้อมูลที่ label แล้วเพียงส่วนน้อย ในขณะที่ข้อมูลส่วนใหญ่ไม่มี label เพราะการติด label ต้องใช้ทั้งเวลาและแรงคน กรณีแบบนี้จะมีแนวทางที่เรียกว่า **Semi-Supervised Learning** ซึ่งผสมผสานการเรียนรู้ทั้งสองแบบเข้าด้วยกัน โดยใช้ข้อมูลที่มี label ส่วนน้อยช่วยชี้นำการเรียนรู้จากข้อมูลที่ไม่มี label จำนวนมาก เป็นแนวทางที่ได้รับความนิยมมากขึ้นเรื่อยๆ ในงานที่ label หายากหรือมีต้นทุนสูง
 
@@ -109,3 +109,10 @@ Association เป็นอีกเทคนิคหนึ่งของ Unsu
 - ไม่มี label + ต้องการหาความสัมพันธ์ที่เกิดร่วมกัน → **Association**
 
 เมื่อเข้าใจกรอบคิดนี้แล้ว การเลือกอัลกอริทึมและออกแบบ pipeline ของ Machine Learning โปรเจกต์ต่อไปจะง่ายขึ้นมาก เพราะทุกอย่างเริ่มต้นจากคำถามเดียวกันเสมอ: ข้อมูลของเรามี label หรือไม่
+
+---
+
+## แหล่งอ้างอิง
+
+- scikit-learn User Guide: [Clustering](https://scikit-learn.org/stable/modules/clustering.html)
+- ภาพประกอบจาก Wikimedia Commons: `Supervised_machine_learning_in_a_nutshell.svg`, `Svm_separating_hyperplanes_(SVG).svg`, `Linear_regression.svg`, `KMeans-Gaussian-data.svg` (CC BY-SA 3.0), `Semi-supervised_learning.png` (CC BY-SA 4.0)

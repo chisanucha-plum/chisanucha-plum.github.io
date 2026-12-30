@@ -6,11 +6,11 @@ excerpt: "เจาะลึกปัญหา Bias-Variance Tradeoff, การ
 tags: ["Machine Learning", "Data Science", "AI", "Python"]
 ---
 
-เมื่อเราฝึกฝนโมเดล **Machine Learning (ML)** เป้าหมายสูงสุดไม่ใช่เพียงแค่ให้โมเดลทำทายข้อมูลเดิมที่เคยเห็นได้อย่างถูกต้อง แต่คือการทำให้โมเดลสามารถ **Generalize** (คาดการณ์ข้อมูลใหม่ที่ไม่เคยเห็นมาก่อนได้อย่างแม่นยำ)
+เมื่อเราฝึกฝนโมเดล **Machine Learning (ML)** เป้าหมายสูงสุดไม่ใช่เพียงแค่ให้โมเดลทำนายข้อมูลเดิมที่เคยเห็นได้อย่างถูกต้อง แต่คือการทำให้โมเดลสามารถ **Generalize** (คาดการณ์ข้อมูลใหม่ที่ไม่เคยเห็นมาก่อนได้อย่างแม่นยำ)
 
 อย่างไรก็ตาม ปัจจัยสำคัญที่สุดที่ทำให้โมเดลล้มเหลวบน Production มักเกิดจาก 2 ปัญหาหลัก: **Underfitting (High Bias)** และ **Overfitting (High Variance)**
 
-![Underfitting vs Overfitting Visualization](https://scikit-learn.org/stable/_images/sphx_glr_plot_underfitting_overfitting_001.png)
+![Underfitting vs Overfitting Visualization](assets/posts/uf-polynomial.png)
 *ภาพจาก scikit-learn documentation: เปรียบเทียบ Degree 1 (Underfitting), Degree 4 (Good Fit) และ Degree 15 (Overfitting)*
 
 ---
@@ -28,7 +28,7 @@ tags: ["Machine Learning", "Data Science", "AI", "Python"]
 ### 1.2 Overfitting (High Variance)
 เกิดจากโมเดลมี **ความซับซ้อนมากเกินไป (Too Complex)** จนเรียนรู้และ "ท่องจำ" ข้อมูล Training Set รวมถึงสัญญาณรบกวน (Noise) และ Outliers เข้าไปด้วย
 
-![Overfitting Classification Boundary](https://upload.wikimedia.org/wikipedia/commons/1/19/Overfitting.svg)
+![Overfitting Classification Boundary](assets/posts/uf-boundary.svg)
 *ภาพจาก Wikipedia: เส้นสีน้ำเงินเกิด Overfitting เพราะพยายามโอบล้อมทุกจุดข้อมูลจนเส้นขอบซับซ้อนเกินจริง ต่างจากเส้นสีเขียวที่แบ่งกลุ่มได้อย่างเหมาะสม*
 
 - **เปรียบเทียบ:** เหมือนนักเรียนที่ท่องจำเฉลยข้อสอบเก่าทุกตัวอักษร พอเจอข้อสอบจริงเปลี่ยนตัวเลขเพียงเล็กน้อยกลับตอบไม่ได้เลย
@@ -160,8 +160,16 @@ ridge_model.fit(X_train, y_train)
 
 ## 6. สรุปแนวทางปฏิบัติ (Best Practice Checklist)
 
-- [ ] **แบ่ง Split Data ให้ชัดเจน:** ใช้โครงสร้าง `Train / Validation / Test` หรือ `K-Fold CV` เสมอ
-- [ ] **ระวัง Data Leakage:** ไม่นำ Test Set เข้ามาเกี่ยวข้องกับกระบวนการใดๆ ก่อนถึงขั้นตอนทดสอบสุดท้าย
-- [ ] **เริ่มจาก Baseline Simple Model:** เทรนโมเดลพื้นฐานเพื่อดูระดับ Bias ก่อนเพิ่มความซับซ้อน
-- [ ] **ติดตาม Learning Curve:** พล็อตดู Training Loss vs Validation Loss ตลอดกระบวนการ
-- [ ] **ใช้ Regularization อย่างเหมาะสม:** เลือกใช้ Ridge, Lasso หรือ Dropout เพื่อรักษาสมดุล Variance
+- แบ่ง Split Data ให้ชัดเจน: ใช้โครงสร้าง `Train / Validation / Test` หรือ `K-Fold CV` เสมอ
+- ระวัง Data Leakage: ไม่นำ Test Set เข้ามาเกี่ยวข้องกับกระบวนการใดๆ ก่อนถึงขั้นตอนทดสอบสุดท้าย
+- เริ่มจาก Baseline Simple Model: เทรนโมเดลพื้นฐานเพื่อดูระดับ Bias ก่อนเพิ่มความซับซ้อน
+- ติดตาม Learning Curve: พล็อตดู Training Loss vs Validation Loss ตลอดกระบวนการ
+- ใช้ Regularization อย่างเหมาะสม: เลือกใช้ Ridge, Lasso หรือ Dropout เพื่อรักษาสมดุล Variance
+
+---
+
+## แหล่งอ้างอิง
+
+- scikit-learn Examples: [Underfitting vs. Overfitting](https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html)
+- scikit-learn User Guide: [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html)
+- ภาพประกอบจาก Wikimedia Commons: `Overfitting.svg`

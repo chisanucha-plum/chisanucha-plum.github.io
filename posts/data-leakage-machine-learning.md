@@ -2,13 +2,13 @@
 title: "Data Leakage in Machine Learning: เมื่อโมเดลแอบดูเฉลยก่อนสอบ"
 date: "2026-08-23"
 readingTime: "10 min"
-excerpt: "โมเดลได้คะแนน 99% บน Test Set แต่พอขึ้น Production กลับใช้จริงไม่ได้ ปัญหานี้มักไม่ใช่เรื่องบังเอิญ แต่เป็น Data Leakage — มาดูว่ามันเกิดได้ยังไง สังเกตได้ยังไง และกันได้ยังไง"
+excerpt: "โมเดลได้คะแนน 99% บน Test Set แต่พอขึ้น Production กลับใช้จริงไม่ได้ ปัญหานี้มักไม่ใช่เรื่องบังเอิญ แต่เป็น Data Leakage: มาดูว่ามันเกิดได้ยังไง สังเกตได้ยังไง และกันได้ยังไง"
 tags: ["Machine Learning", "Data Science", "Python"]
 ---
 
 มี bug แบบหนึ่งในงาน Machine Learning ที่ไม่เคยทำให้โปรแกรม error ไม่เคยทำให้ build fail กลับทำให้ทุกอย่างดูดีขึ้นอย่างน่าประทับใจ คะแนน cross-validation สูง กราฟ loss ลดสวย ทีมพอใจ จนกระทั่งวัน deploy จริง performance ตกแบบไม่มีคำอธิบาย
 
-สาเหตุที่พบบ่อยของอาการนี้คือ Data Leakage — การที่โมเดลได้ใช้ข้อมูลระหว่างเทรน ซึ่งตอนใช้งานจริงจะไม่มีให้ใช้ พอข้อมูลที่ "ไม่ควรรู้" หลุดเข้าไปในกระบวนการเทรน โมเดลก็จะเก่งขึ้นก็จริง แต่เก่งในโลกที่ไม่มีอยู่ พอเจอโลกจริงที่ไม่มีข้อมูลนั้นให้ ก็ทำงานแย่ทันที และการตัดสินใจทั้งหมดที่วางบนคะแนนสวยๆ นั้นก็ผิดตามไปด้วย
+สาเหตุที่พบบ่อยของอาการนี้คือ Data Leakage คือการที่โมเดลได้ใช้ข้อมูลระหว่างเทรน ซึ่งตอนใช้งานจริงจะไม่มีให้ใช้ พอข้อมูลที่ "ไม่ควรรู้" หลุดเข้าไปในกระบวนการเทรน โมเดลก็จะเก่งขึ้นก็จริง แต่เก่งในโลกที่ไม่มีอยู่ พอเจอโลกจริงที่ไม่มีข้อมูลนั้นให้ ก็ทำงานแย่ทันที และการตัดสินใจทั้งหมดที่วางบนคะแนนสวยๆ นั้นก็ผิดตามไปด้วย
 
 Kaufman, Rosset, Perlich และ Stitelman เขียนเรื่องนี้ไว้เป็นงานวิจัยฉบับเต็มตั้งแต่ปี 2012 ("Leakage in Data Mining", ACM TKDD) และถือเป็นปัญหาที่เจอบ่อยและแพงที่สุดแบบหนึ่งในงาน data mining จริง เพราะเรามักจับได้ตอนที่ระบบไปอยู่ในมือผู้ใช้แล้ว
 
@@ -55,17 +55,17 @@ X_train_sel = select.fit_transform(X_train, y_train)
 X_test_sel  = select.transform(X_test)   # test มีสิทธิ์โดน transform อย่างเดียว
 ```
 
-scikit-learn สรุปเป็นกฎสั้นๆ ว่า never call `fit` on the test data — จำบรรทัดเดียวนี้ก็กันได้เกือบทุกกรณี
+scikit-learn สรุปเป็นกฎสั้นๆ ว่า never call `fit` on the test data จำบรรทัดเดียวนี้ก็กันได้เกือบทุกกรณี
 
 ### ข้อมูลที่ผูกกันเป็นกลุ่ม (Group Leakage)
 
 การสุ่มแบ่งแถวแบบ KFold ปกติ สมมติว่าทุกแถวเป็นอิสระจากกัน แต่ในโลกจริงมักไม่เป็น คนไข้คนเดียวอาจมีหลาย record หรือหลายภาพ X-ray ผู้ใช้คนเดียวก็มีหลาย transaction ถ้าข้อมูลของ entity เดียวกันกระจายอยู่ทั้ง train และ test โมเดลจะได้คะแนนจากการจำ "ตัวตน" ของ entity นั้น ไม่ใช่จากการเรียนรู้ pattern ที่ generalize ได้
 
-![KFold](https://scikit-learn.org/stable/_images/sphx_glr_plot_cv_indices_002.png)
-*ภาพจาก scikit-learn docs — KFold ปกติแบ่งโดยไม่สนว่าแถวไหนมาจากกลุ่มเดียวกัน*
+![KFold](assets/posts/dl-kfold.png)
+*ภาพจาก scikit-learn docs: KFold ปกติแบ่งโดยไม่สนว่าแถวไหนมาจากกลุ่มเดียวกัน*
 
-![GroupKFold](https://scikit-learn.org/stable/_images/sphx_glr_plot_cv_indices_004.png)
-*ภาพจาก scikit-learn docs — GroupKFold บังคับว่ากลุ่มเดียวกันต้องอยู่ฝั่งเดียวกัน*
+![GroupKFold](assets/posts/dl-groupkfold.png)
+*ภาพจาก scikit-learn docs: GroupKFold บังคับว่ากลุ่มเดียวกันต้องอยู่ฝั่งเดียวกัน*
 
 ทางแก้คือบอก splitter ว่าแถวไหนเป็นของกลุ่มไหน:
 
@@ -80,8 +80,8 @@ train_idx, test_idx = next(gss.split(X, y, groups=patient_ids))
 
 ข้อมูล time series อย่างยอดขายรายวันหรือ sensor log ยิ่งไปกว่านั้น การสุ่มแบ่งแบบ KFold คือการให้โมเดลเรียนรู้ข้อมูลวันพรุ่งนี้เพื่อทำนายวันนี้ ซึ่งตอนใช้งานจริงเป็นไปไม่ได้แน่นอน
 
-![TimeSeriesSplit](https://scikit-learn.org/stable/_images/sphx_glr_plot_cv_indices_013.png)
-*ภาพจาก scikit-learn docs — TimeSeriesSplit ให้ train set ขยายไปตามเวลา และ test set ต้องอยู่หลัง train เสมอ*
+![TimeSeriesSplit](assets/posts/dl-timeseries.png)
+*ภาพจาก scikit-learn docs: TimeSeriesSplit ให้ train set ขยายไปตามเวลา และ test set ต้องอยู่หลัง train เสมอ*
 
 ```python
 from sklearn.model_selection import TimeSeriesSplit
@@ -163,3 +163,10 @@ scores = cross_val_score(pipeline, X, y, cv=5)
 ---
 
 Data leakage เป็นเหตุผลอันดับต้นๆ ว่าทำไมโมเดลที่เก่งที่สุดใน notebook มักไม่ใช่โมเดลที่ดีที่สุดในโลกจริง มันไม่ได้ทำให้ code พัง แต่ทำให้ตัวเลขที่เราเชื่อพัง ซึ่งแย่กว่ามาก เพราะการตัดสินใจที่วางบนตัวเลขนั้นพังตามไปด้วย ถ้าคะแนนดีเกินกว่าที่ domain ควรจะเป็น ให้หยุดและไล่หา leakage ก่อน แล้วค่อยฉลอง
+
+---
+
+## แหล่งอ้างอิง
+
+- Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). *Leakage in Data Mining: Formulation, Detection, and Avoidance*. ACM Transactions on Knowledge Discovery from Data (TKDD), 6(4), Article 15. ([DOI: 10.1145/2382577.2382579](https://doi.org/10.1145/2382577.2382579))
+- scikit-learn User Guide: [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html)
