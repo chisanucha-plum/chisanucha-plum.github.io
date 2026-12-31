@@ -427,6 +427,12 @@ window.PORTFOLIO_DATA = {
       readingTime: "13 min",
     },
     {
+      slug: "rag-semantic-hybrid-search",
+      title: "RAG, Semantic Search และ Hybrid Search: บทเรียนจากการทำระบบค้นหาสินค้า (พ.ค. 2025)",
+      date: "2025-05-15",
+      readingTime: "12 min",
+    },
+    {
       slug: "supervised-vs-unsupervised-learning",
       title: "Supervised vs Unsupervised Learning: คืออะไร",
       date: "2024-08-19",
