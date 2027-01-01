@@ -836,7 +836,7 @@
 
     byId("footer-section").replaceChildren(
       el("div", { className: "wrap footer-inner" }, [
-        el("span", { className: "footer-copy", text: `© 2027 ${data.meta.name}` }),
+        el("span", { className: "footer-copy", text: `© 2025 ${data.meta.name}` }),
         el("nav", { className: "footer-contact", "aria-label": t("ui.sectionContact") }, links),
       ])
     );
