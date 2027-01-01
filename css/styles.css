@@ -113,6 +113,35 @@ button {
   top: var(--space-3);
 }
 
+/* ---------- Cross-Page View Transitions ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(site-mark),
+::view-transition-group(site-nav),
+::view-transition-group(nav-lens),
+::view-transition-group(site-lang) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root) {
+  animation: page-out 180ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 320ms var(--ease-out) both;
+}
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
 /* ---------- Liquid Glass Pill Navbar ---------- */
 .glass {
   background: linear-gradient(
@@ -177,6 +206,7 @@ button {
   letter-spacing: -0.015em;
   color: var(--text);
   white-space: nowrap;
+  view-transition-name: site-mark;
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
 
@@ -215,6 +245,7 @@ button {
   -webkit-user-select: none;
   user-select: none;
   overflow: clip;
+  view-transition-name: site-nav;
 }
 
 .nav-lens {
@@ -225,6 +256,7 @@ button {
   border-radius: 99px;
   pointer-events: none;
   opacity: 0;
+  view-transition-name: nav-lens;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.78) 0%,
@@ -297,6 +329,7 @@ button {
 /* ---------- Language Dropdown ---------- */
 .lang-dropdown {
   position: relative;
+  view-transition-name: site-lang;
 }
 
 .lang-trigger {
@@ -1958,7 +1991,101 @@ button {
   }
 }
 
+/* ---------- Hero → About Sticky Mosaic Story ---------- */
+.mosaic-field {
+  display: none;
+}
+
+.about-scene {
+  width: min(100% - 2 * var(--gutter), var(--wide));
+  margin-inline: auto;
+}
+
+@media (min-width: 861px) and (min-height: 520px) {
+  .has-story .story {
+    position: relative;
+    height: 220svh;
+  }
+
+  .has-story .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    background: var(--bg);
+  }
+
+  .has-story .mosaic-field {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .has-story .story .hero,
+  .has-story .story .about-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    margin-top: 0;
+    border-top: 0;
+    opacity: var(--scene-o, 1);
+    translate: 0 var(--scene-y, 0px);
+    pointer-events: none;
+  }
+
+  .has-story .story .about-scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 68px;
+    padding-bottom: 24px;
+    opacity: var(--scene-o, 0);
+  }
+
+  .has-story .story .hero.is-active,
+  .has-story .story .about-scene.is-active {
+    pointer-events: auto;
+  }
+
+  .has-story .story .hero-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .has-story .story .about-stage {
+    padding-block: 0;
+  }
+
+  .has-story .story .about-spot-img {
+    opacity: 0;
+  }
+}
+
+/* ---------- Continuous Scroll Choreography (Saksorn-inspired .rise) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wrap .surface-card,
+    .wrap .pub-content,
+    .wrap .exp-item--media,
+    .wrap .activity-item {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(56px) scale(0.97); }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   .hero-portrait-stage,
   .hero-inner,
@@ -1973,7 +2100,11 @@ button {
 @media print {
   @page { margin: 14mm; }
   body { background: #fff; padding-bottom: 0; }
-  .bar, .skip-link, .modal, .pager { display: none !important; }
+  .bar, .skip-link, .modal, .pager, .mosaic-field { display: none !important; }
+  .has-story .story { height: auto; }
+  .has-story .stage { position: static; height: auto; }
+  .has-story .story .hero, .has-story .story .about-scene { position: static; opacity: 1 !important; translate: none !important; }
+  .has-story .story .about-spot-img { opacity: 1 !important; }
   .hero { min-height: 0; padding-top: 0; }
   .hero-portrait-stage { position: static; transform: none; height: 180px; margin-bottom: 12px; }
   .band { margin-top: 24px; padding-top: 16px; break-inside: avoid; }
