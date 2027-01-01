@@ -480,18 +480,109 @@
     );
   }
 
-  function renderAbout() {
-    byId("about-section").replaceChildren(
-      el("div", { className: "band-grid" }, [
-        el("div", { className: "band-rail" }, [
-          el("h2", { id: "heading-about", className: "band-heading", text: t("ui.sectionAbout") }),
-          el("span", { className: "rail-meta", text: t("ui.footerNote") }),
-        ]),
-        el("div", { className: "band-body" }, [
-          el("p", { className: "about-lead", text: t("hero.tagline") }),
-        ]),
-      ])
+  function findExp(orgPrefix) {
+    return (data.experience || []).find((item) => item.org.startsWith(orgPrefix));
+  }
+
+  function makeInlineLogo(src, text, labelClass = "bio-logo-label") {
+    const img = el("img", { src, alt: "", loading: "lazy" });
+    img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+    return el("span", { className: labelClass }, [img, text]);
+  }
+
+  function makeBioToken(text, href, logoSrc, labelClass, strong = true, external = false) {
+    const content = makeInlineLogo(logoSrc, text, labelClass);
+    const link = el(
+      "a",
+      {
+        className: "bio-link",
+        href,
+        target: external ? "_blank" : undefined,
+        rel: external ? "noopener noreferrer" : undefined,
+      },
+      content
     );
+    return strong ? el("strong", {}, link) : link;
+  }
+
+  // Replace [[token]] placeholders with DOM nodes so i18n stays pure text with no innerHTML.
+  function renderRichText(text, tokens) {
+    const parts = String(text || "").split(/(\[\[[a-z]+\]\])/g);
+    return parts.filter(Boolean).map((part) => {
+      const match = part.match(/^\[\[([a-z]+)\]\]$/);
+      if (match && tokens[match[1]]) return tokens[match[1]]();
+      return part;
+    });
+  }
+
+  function renderAbout() {
+    const pluop = findExp("Pluop");
+    const ofm = findExp("OfficeMate");
+    const rv = findExp("RV Connex");
+    const ofmLogo = ofm && ofm.logos[0];
+    const crcLogo = ofm && ofm.logos[1];
+    const ieeeLogo = data.publication.logos.find((lg) => lg.src.includes("ieee"));
+
+    const tokens = {
+      arm: () => el("strong", { text: lang === "th" ? "อาร์ม" : "Arm" }),
+      kmutt: () => makeBioToken("KMUTT", "#education-section", data.education.logo, "bio-logo-label"),
+      ieee: () =>
+        makeBioToken(
+          "ICARCV 2026",
+          "#publication-section",
+          ieeeLogo ? ieeeLogo.src : "assets/logos/ieee.svg",
+          "bio-logo-label bio-logo-label--large"
+        ),
+      pluop: () =>
+        makeBioToken("Pluop", pluop.url, pluop.logos[0].src, "bio-logo-label", true, true),
+      ofm: () =>
+        makeBioToken("OfficeMate", ofm.url, ofmLogo.src, "bio-logo-label bio-logo-label--wordmark", true, true),
+      crc: () =>
+        makeBioToken("Central Retail", crcLogo.url, crcLogo.src, "bio-logo-label bio-logo-label--wordmark", false, true),
+      rv: () =>
+        makeBioToken("RV Connex", rv.url, rv.logos[0].src, "bio-logo-label", true, true),
+    };
+
+    const portrait = el("img", {
+      src: data.meta.portraitPath,
+      alt: "",
+      className: "about-spot-img",
+      loading: "lazy",
+    });
+
+    const highlights = data.aboutHighlights || [];
+    const nodes = [
+      el("div", { className: "about-stage" }, [
+        el("div", { className: "about-say" }, [
+          el("h2", { id: "heading-about", className: "about-heading", text: t("ui.sectionAbout") }),
+          el("p", { className: "about-bio" }, renderRichText(t("about.bio"), tokens)),
+        ]),
+        el("div", { className: "about-spot", "aria-hidden": "true" }, portrait),
+      ]),
+    ];
+
+    if (highlights.length > 0) {
+      nodes.push(
+        el("div", { className: "about-strands-wrap" }, [
+          el("h3", { className: "about-strands-title", text: t("about.strandsTitle") }),
+          el(
+            "ul",
+            { className: "about-strands" },
+            highlights.map((item) =>
+              el("li", {}, [
+                el("h4", { text: t(item.labelKey) }),
+                el("p", {}, [
+                  el("strong", {}, el("a", { className: "bio-link", href: item.href, text: item.title })),
+                  el("span", {}, makeInlineLogo(item.logo, item.org, item.logoClass)),
+                ]),
+              ])
+            )
+          ),
+        ])
+      );
+    }
+
+    byId("about-section").replaceChildren(...nodes);
   }
 
   function renderEducation() {
@@ -672,6 +763,11 @@
       el("div", { className: "band-grid" }, [
         el("div", { className: "band-rail" }, [
           el("h2", { id: "heading-skills", className: "band-heading", text: t("ui.sectionSkills") }),
+          el(
+            "a",
+            { className: "exp-action-link skills-log-link", href: "skills.html" },
+            [el("span", { text: t("ui.agentSkillsLink") }), makeExternalIcon()]
+          ),
         ]),
         el(
           "div",
@@ -729,24 +825,18 @@
 
   function renderFooter() {
     const links = getContactEntries().map((entry) =>
-      el(
-        "a",
-        {
-          className: entry.mono ? "footer-link footer-contact-link mono" : "footer-link footer-contact-link",
-          href: entry.href,
-          target: entry.external ? "_blank" : undefined,
-          rel: entry.external ? "noopener noreferrer" : undefined,
-        },
-        [
-          el("span", { text: entry.text }),
-          entry.external && makeExternalIcon(),
-        ]
-      )
+      el("a", {
+        className: "footer-link",
+        href: entry.href,
+        target: entry.external ? "_blank" : undefined,
+        rel: entry.external ? "noopener noreferrer" : undefined,
+        text: entry.short,
+      })
     );
 
     byId("footer-section").replaceChildren(
-      el("div", { className: "wrap footer-links" }, [
-        el("span", { className: "footer-loc", text: `© 2027 ${data.meta.name} · ${t("ui.footerNote")}` }),
+      el("div", { className: "wrap footer-inner" }, [
+        el("span", { className: "footer-copy", text: `© 2027 ${data.meta.name}` }),
         el("nav", { className: "footer-contact", "aria-label": t("ui.sectionContact") }, links),
       ])
     );

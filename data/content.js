@@ -20,6 +20,41 @@ window.PORTFOLIO_DATA = {
     portraitPath: "assets/profile-cutout.png",
   },
 
+  aboutHighlights: [
+    {
+      labelKey: "about.strand.vision",
+      title: "YOLO26 Helmet Detection",
+      href: "#publication-section",
+      logo: "assets/logos/ieee.svg",
+      logoClass: "bio-logo-label bio-logo-label--large",
+      org: "ICARCV’26",
+    },
+    {
+      labelKey: "about.strand.retail",
+      title: "NeXCRM & NeXCHAT",
+      href: "#experience-section",
+      logo: "assets/logos/central-retail.svg",
+      logoClass: "bio-logo-label bio-logo-label--wordmark",
+      org: "OFM · CRC",
+    },
+    {
+      labelKey: "about.strand.voice",
+      title: "Callsiam & SeoPlu",
+      href: "#experience-section",
+      logo: "assets/logos/pluop.png",
+      logoClass: "bio-logo-label",
+      org: "Pluop",
+    },
+    {
+      labelKey: "about.strand.edge",
+      title: "RVCheck & Roddi",
+      href: "#experience-section",
+      logo: "assets/logos/rvconnex.png",
+      logoClass: "bio-logo-label",
+      org: "RV Connex · Pluop",
+    },
+  ],
+
   experience: [
     {
       org: "Pluop",

@@ -10,6 +10,7 @@
   "ui.sectionActivities": "กิจกรรม",
   "ui.sectionSkills": "ทักษะทางเทคนิค",
   "ui.navSkillsShort": "ทักษะ",
+  "ui.agentSkillsLink": "Agent Skills",
   "ui.sectionCertifications": "ใบรับรอง",
   "ui.sectionWriting": "บทความ",
   "ui.sectionContact": "ติดต่อ",
@@ -19,7 +20,6 @@
   "ui.datasetLabel": "ชุดข้อมูล",
   "ui.firstAuthorLabel": "ผู้แต่งหลัก",
   "ui.gpaxLabel": "GPAX",
-  "ui.footerNote": "กรุงเทพฯ, ประเทศไทย",
   "ui.portraitAlt": "รูปโปรไฟล์ของ ชิษณุชา ปลื้มใจ",
   "ui.modalClose": "ปิดภาพ",
   "ui.zoomHint": "กดเพื่อขยาย",
@@ -28,8 +28,13 @@
   "ui.slideControls": "ตัวควบคุมภาพ",
 
   "hero.summary": "1 เปเปอร์ IEEE · 3 ประสบการณ์ · 2 ใบรับรอง",
-  "hero.tagline":
-    "นักศึกษาวิศวกรรมคอมพิวเตอร์ KMUTT และผู้แต่งหลักเปเปอร์ IEEE ICARCV 2026 มีประสบการณ์พัฒนาระบบ AI ระดับโปรดักชันในธุรกิจค้าปลีกทั้ง B2B และ B2C ตั้งแต่ omnichannel LLM agents (e-Procurement, LINE, Facebook, LiveChat), ระบบค้นหาสินค้าด้วย RAG, SQL agents, voice AI ไปจนถึง YOLO/OpenCV และต้นแบบ POS vision ส่งมอบงานจริงพร้อม unit tests, SonarQube และ CI/CD ครบ Dev, SIT, UAT และ Prod",
+  "about.bio":
+    "ผม ชิษณุชา ปลื้มใจ ([[arm]]) นักศึกษาวิศวกรรมคอมพิวเตอร์ที่ [[kmutt]] และผู้แต่งเปเปอร์ [[ieee]] ล่าสุดทำงานฟรีแลนซ์ด้าน AI ที่ [[pluop]] พัฒนา voice AI แบบรันบน CPU ล้วน ต้นแบบ POS vision และเครื่องมือตรวจเว็บ SEO/GEO ก่อนหน้านี้พัฒนาระบบ AI ระดับโปรดักชันในธุรกิจค้าปลีก B2B และ B2C ที่ [[ofm]] ในเครือ [[crc]] ตั้งแต่ omnichannel LLM agents, ระบบค้นหาสินค้าด้วย RAG และ SQL agents พร้อม unit tests และ CI/CD ครบ Dev, SIT, UAT และ Prod และก่อนหน้านั้นสร้างแอป OCR บน Raspberry Pi รวมถึงดูแลงาน SMT/AOI และ UAV ที่ [[rv]]",
+  "about.strandsTitle": "ด้านที่ลงมือทำจริง",
+  "about.strand.vision": "การมองเห็นคอมพิวเตอร์",
+  "about.strand.retail": "LLM Agents ค้าปลีก",
+  "about.strand.voice": "Voice และ Audit AI",
+  "about.strand.edge": "Edge OCR และฮาร์ดแวร์",
 
   "exp.pluop.roddi":
     "กำลังพัฒนาแอปอ่านรหัสข้อผิดพลาด OBD-II เชื่อมต่อเครื่องอ่าน ELM327 ผ่าน Bluetooth Classic จัดระดับความเสี่ยงรหัส DTC กว่า 9,533+ รหัส",

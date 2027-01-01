@@ -10,6 +10,7 @@
   "ui.sectionActivities": "校园与教学活动",
   "ui.sectionSkills": "技术栈",
   "ui.navSkillsShort": "技能",
+  "ui.agentSkillsLink": "Agent Skills",
   "ui.sectionCertifications": "专业认证",
   "ui.sectionWriting": "文章",
   "ui.sectionContact": "联系方式",
@@ -19,7 +20,6 @@
   "ui.datasetLabel": "数据集",
   "ui.firstAuthorLabel": "第一作者",
   "ui.gpaxLabel": "GPAX",
-  "ui.footerNote": "泰国曼谷",
   "ui.portraitAlt": "Chisanucha Plumejai 个人照片",
   "ui.modalClose": "关闭预览",
   "ui.zoomHint": "点击放大",
@@ -28,8 +28,13 @@
   "ui.slideControls": "图片切换",
 
   "hero.summary": "1 篇 IEEE 论文 · 3 段经历 · 2 项认证",
-  "hero.tagline":
-    "KMUTT 计算机工程专业在读，IEEE ICARCV 2026 第一作者，具备 B2B 与 B2C 零售场景的生产级 AI 开发经验。曾参与全渠道 LLM 智能体（e-Procurement、LINE、Facebook、LiveChat）、RAG 商品检索、SQL 智能体、语音 AI 及实时 YOLO/OpenCV 与 POS 视觉原型开发，按单元测试、SonarQube 质量门禁与 Dev/SIT/UAT/Prod CI/CD 流程交付上线。",
+  "about.bio":
+    "我是 Chisanucha Plumejai ([[arm]])，[[kmutt]] 计算机工程专业在读，[[ieee]] 作者。最近在 [[pluop]] 担任自由职业 AI 开发者，负责纯 CPU 泰语语音智能体、POS 视觉原型与 SEO/GEO 审查工具。此前曾在 [[crc]] 旗下 [[ofm]] 交付面向 B2B 与 B2C 零售场景的生产级 AI，涵盖全渠道 LLM 智能体、RAG 商品检索与 SQL 智能体，并通过单元测试与 Dev/SIT/UAT/Prod CI/CD 流程上线。更早之前在 [[rv]] 开发 Raspberry Pi OCR 应用并参与 SMT/AOI 与 UAV 维护。",
+  "about.strandsTitle": "主要实践方向",
+  "about.strand.vision": "计算机视觉",
+  "about.strand.retail": "零售 LLM 智能体",
+  "about.strand.voice": "语音与审查 AI",
+  "about.strand.edge": "边缘 OCR 与硬件",
 
   "exp.pluop.roddi":
     "开发 OBD-II 故障码诊断应用，通过 Bluetooth Classic 连接 ELM327 读取器，并对 9,533+ 条 DTC 代码进行风险分级。",

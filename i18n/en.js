@@ -10,6 +10,7 @@
   "ui.sectionActivities": "Activities",
   "ui.sectionSkills": "Technical Skills",
   "ui.navSkillsShort": "Skills",
+  "ui.agentSkillsLink": "Agent Skills",
   "ui.sectionCertifications": "Certifications",
   "ui.sectionWriting": "Writing",
   "ui.sectionContact": "Contact",
@@ -19,7 +20,6 @@
   "ui.datasetLabel": "Dataset",
   "ui.firstAuthorLabel": "First Author",
   "ui.gpaxLabel": "GPAX",
-  "ui.footerNote": "Bangkok, Thailand",
   "ui.portraitAlt": "Portrait of Chisanucha Plumejai",
   "ui.modalClose": "Close preview",
   "ui.zoomHint": "Click to expand",
@@ -28,8 +28,13 @@
   "ui.slideControls": "Slide controls",
 
   "hero.summary": "1 IEEE paper · 3 roles · 2 certs",
-  "hero.tagline":
-    "Computer Engineering student at KMUTT and 1st Author at IEEE ICARCV 2026, with production experience in B2B and B2C retail AI. Experienced in building omnichannel LLM agents (e-Procurement, LINE, Facebook, LiveChat), RAG product search, SQL agents, voice AI, and real-time YOLO/OpenCV and POS vision pipelines, delivered with unit tests, SonarQube, and CI/CD across Dev, SIT, UAT, and Prod.",
+  "about.bio":
+    "I am Chisanucha Plumejai ([[arm]]), a Computer Engineering student at [[kmutt]] and Author at [[ieee]]. Most recently, I worked as a freelance AI developer at [[pluop]], building CPU-only voice AI, POS vision prototypes, and SEO/GEO audit tools. Previously, I shipped production B2B and B2C retail AI at [[ofm]], part of [[crc]], covering omnichannel LLM agents, RAG product search, and SQL agents with unit tests and CI/CD across Dev, SIT, UAT, and Prod. Earlier, I built a Raspberry Pi OCR app and worked on SMT/AOI and UAV systems at [[rv]].",
+  "about.strandsTitle": "Selected focus areas",
+  "about.strand.vision": "Computer Vision",
+  "about.strand.retail": "Retail LLM Agents",
+  "about.strand.voice": "Voice & Audit AI",
+  "about.strand.edge": "Edge OCR & Hardware",
 
   "exp.pluop.roddi":
     "Building an OBD-II fault code app, with Bluetooth Classic link to ELM327 readers, rating 9,533+ DTC codes by risk.",
