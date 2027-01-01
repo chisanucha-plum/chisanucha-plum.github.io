@@ -39,7 +39,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       labelKey: "about.strand.voice",
-      title: "Callsiam & SeoPlu",
+      title: "CallSiam & SeoPlu",
       href: "#experience-section",
       logo: "assets/logos/pluop.png",
       logoClass: "bio-logo-label",
@@ -66,9 +66,13 @@ window.PORTFOLIO_DATA = {
         { label: "Roddi", textKey: "exp.pluop.roddi" },
         { label: "POS PoC", textKey: "exp.pluop.pos", stack: "SAM2" },
         {
-          label: "Callsiam",
+          label: "CallSiam",
           textKey: "exp.pluop.callsiam",
-          stack: "Python · FastAPI · Silero\u00a0v4 · PoopeyASR\u00a050M\u00a0INT8 · Typhoon\u00a02\u00a01B\u00a0Q4_K_M · ONNX\u00a0TTS",
+          stack: "Python · FastAPI · Silero\u00a0v4 · Paxa\u00a0PoopeyASR\u00a050M\u00a0INT8 · Typhoon\u00a02\u00a01B\u00a0Q4_K_M · MakHam\u00a0/\u00a0Paradee\u00a01.1\u00a0+\u00a0FastThaiG2P · Docker",
+          link: {
+            href: "https://github.com/chisanucha-plum/callsiam",
+            labelKey: "exp.pluop.callsiam.repo",
+          },
         },
         {
           label: "SeoPlu",
@@ -133,8 +137,8 @@ window.PORTFOLIO_DATA = {
           ],
         },
         {
-          for: "Callsiam",
-          title: "Callsiam · Architecture",
+          for: "CallSiam",
+          title: "CallSiam · Architecture",
           src: "assets/media/pluop/callsiam-arch.png",
           captionKey: "exp.pluop.callsiam.arch",
         },

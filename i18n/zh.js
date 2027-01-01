@@ -41,7 +41,7 @@
   "exp.pluop.pos":
     "基于 SAM2 和 YOLO-seg 构建实物与 POS 销售记录比对原型（准确率约 ~90%），应对不同 SKU 外形差异大的挑战，减少收银台人工核对。",
   "exp.pluop.callsiam":
-    "构建轻量化纯 CPU 泰语语音智能体（无 GPU、无 API key），基于 FastAPI、Silero v4 VAD、PoopeyASR 50M INT8 与 ONNX TTS，结合 RAM 缓存语音（0 ms notice），仅在脱离脚本时通过 SSE 回退调用 Typhoon 2 1B Q4_K_M。",
+    "构建本地纯 CPU 泰语催缴语音智能体（无 GPU、无 API key、约 2.2 GB RAM），支持 FastAPI WebSocket、CLI 与 Docker 模式。集成 Silero v4 VAD、Paxa PoopeyASR 50M INT8（短音频 32–40 ms）与 RAM 缓存语音，脚本确认回复实现 0 ms LLM/TTS；脱离脚本时回退至 llama.cpp 运行的 Typhoon 2 1B Q4_K_M（cache_prompt）及 MakHam / Paradee 1.1 ONNX TTS + FastThaiG2P（Paradee 4t 下 LLM 到首段音频中位延迟 623 ms），包含 33 项单元测试。",
   "exp.pluop.seoplu":
     "开发技术审查工具，执行 80+ 项 SEO、AEO 与 GEO 检测，生成泰英双语 PDF 报告，提供 REST API、MCP server 及 IPv4/IPv6 SSRF 防护，在 15+ 客户站点将人工审查时间从 3 小时缩短至 <5 分钟。",
   "exp.pluop.pos.video": "测试条件：65 cm · 720p · 15–25 FPS",
@@ -52,7 +52,8 @@
   "exp.pluop.seoplu.pdf": "打开示例 PDF 报告",
   "exp.pluop.seoplu.flow": "Client、SeoPlu 与外部服务流程",
   "exp.pluop.seoplu.ui": "6 大维度审计评分仪表盘",
-  "exp.pluop.callsiam.arch": "纯 CPU ONNX 语音管道与 Typhoon 2 1B 离线回退",
+  "exp.pluop.callsiam.repo": "GitHub 仓库",
+  "exp.pluop.callsiam.arch": "纯 CPU 泰语语音管道（~2.2 GB RAM，0 ms notice）与 llama.cpp 回退",
 
   "exp.ofm.delivery":
     "交付生产级功能，配备单元测试、SonarQube 质量门禁，并覆盖 Dev、SIT、UAT 与 Prod 的 CI/CD 流水线。",

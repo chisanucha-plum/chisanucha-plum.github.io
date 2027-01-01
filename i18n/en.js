@@ -41,7 +41,7 @@
   "exp.pluop.pos":
     "Built a prototype matching physical items against POS sales using SAM2 and YOLO-seg at ~90% accuracy, handling varied shapes across different SKUs to cut down manual checkout checks.",
   "exp.pluop.callsiam":
-    "Built a lightweight, CPU-only Thai voice agent (no GPU, no API key) using FastAPI, Silero v4 VAD, PoopeyASR 50M INT8, and ONNX TTS, with RAM-cached prompts (0 ms notice) and Typhoon 2 1B Q4_K_M only as an off-script SSE fallback.",
+    "Built a local, CPU-only Thai payment-reminder voice agent (no GPU, no API keys, ~2.2 GB RAM) with FastAPI WebSocket, CLI, and Docker modes. Uses Silero v4 VAD, Paxa PoopeyASR 50M INT8 (32–40 ms short clips), and RAM-cached prompts for 0 ms LLM/TTS on scripted confirmations. Off-script replies fall back to Typhoon 2 1B Q4_K_M via llama.cpp (cache_prompt) and MakHam / Paradee 1.1 ONNX TTS with FastThaiG2P (623 ms median LLM-to-first-audio on Paradee 4t), covered by 33 unit tests.",
   "exp.pluop.seoplu":
     "Built a technical audit tool running 80+ SEO, AEO, and GEO checks with Thai/English PDF reports, REST API, MCP server, and IPv4/IPv6 SSRF protection, cutting manual audit time from 3 hrs to <5 min across 15+ client sites.",
   "exp.pluop.pos.video": "65 cm · 720p · 15–25 FPS test case",
@@ -52,7 +52,8 @@
   "exp.pluop.seoplu.pdf": "Open sample PDF report",
   "exp.pluop.seoplu.flow": "Client, SeoPlu & external services flow",
   "exp.pluop.seoplu.ui": "Audit score & 6-category dashboard UI",
-  "exp.pluop.callsiam.arch": "CPU-only ONNX voice pipeline & off-script Typhoon 2 1B fallback",
+  "exp.pluop.callsiam.repo": "GitHub repository",
+  "exp.pluop.callsiam.arch": "CPU-only Thai voice pipeline (~2.2 GB RAM, 0 ms notice) & llama.cpp fallback",
 
   "exp.ofm.delivery":
     "Shipped production features with unit tests, SonarQube quality gates, and CI/CD pipelines across Dev, SIT, UAT, and Prod environments.",
