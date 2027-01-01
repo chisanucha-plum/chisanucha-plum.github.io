@@ -374,87 +374,122 @@
     }
   }
 
+  function setNavLabel(id, text) {
+    const node = byId(id);
+    if (!node) return;
+    const span = node.querySelector("span");
+    if (span) span.textContent = text;
+    else node.textContent = text;
+  }
+
   function renderTopbar() {
     const current = languages.find((item) => item.code === lang) || languages[0];
     document.documentElement.lang = current.htmlLang;
     document.title = t("meta.title");
     byId("skip-link").textContent = t("ui.skipToContent");
-    byId("nav-contact").textContent = t("ui.sectionContact");
-    byId("nav-education").textContent = t("ui.sectionEducation");
-    byId("nav-publication").textContent = t("ui.sectionPublication");
-    byId("nav-experience").textContent = t("ui.sectionExperience");
-    byId("nav-skills").textContent = t("ui.sectionSkills");
-    byId("nav-writing").textContent = t("ui.sectionWriting");
+    setNavLabel("nav-about", t("ui.sectionAbout"));
+    setNavLabel("nav-publication", t("ui.sectionPublication"));
+    setNavLabel("nav-experience", t("ui.sectionExperience"));
+    setNavLabel("nav-skills", t("ui.navSkillsShort"));
+    setNavLabel("nav-writing", t("ui.sectionWriting"));
     renderLangDropdown();
   }
 
-  function formatProfileUrl(url) {
-    try {
-      const parsed = new URL(url);
-      return parsed.host.replace(/^www\./, "") + parsed.pathname.replace(/\/$/, "");
-    } catch {
-      return url;
-    }
+  function extractYears(period) {
+    const matches = String(period || "").match(/\d{4}/g);
+    if (!matches || matches.length === 0) return "";
+    if (matches.length === 1 || matches[0] === matches[matches.length - 1]) return matches[0];
+    return `${matches[0]}–${matches[matches.length - 1]}`;
   }
 
   function getContactEntries() {
     const { meta } = data;
     return [
-      { label: t("ui.emailLabel"), text: meta.email, href: `mailto:${meta.email}` },
-      { label: t("ui.phoneLabel"), text: meta.phoneDisplay, href: `tel:${meta.phoneHref}`, mono: true },
-      meta.github && { label: "GitHub", short: "GitHub", text: formatProfileUrl(meta.github), href: meta.github, external: true },
-      meta.linkedin && { label: "LinkedIn", short: "LinkedIn", text: formatProfileUrl(meta.linkedin), href: meta.linkedin, external: true },
+      { short: t("ui.emailLabel"), text: meta.email, href: `mailto:${meta.email}` },
+      { short: t("ui.phoneLabel"), text: meta.phoneDisplay, href: `tel:${meta.phoneHref}`, mono: true },
+      meta.github && { short: "GitHub", text: "GitHub", href: meta.github, external: true },
+      meta.linkedin && { short: "LinkedIn", text: "LinkedIn", href: meta.linkedin, external: true },
     ].filter(Boolean);
   }
 
   function renderHero() {
     const { meta } = data;
-    byId("hero-section").replaceChildren(
-      el("div", { className: "hero-top" }, [
-        el("div", { className: "hero-copy" }, [
-          el("h1", { id: "hero-name", className: "hero-display", text: meta.name }),
-          el("p", { className: "hero-meta", text: t("hero.summary") }),
-          el("p", { className: "hero-seeking", text: t("hero.seeking") }),
-        ]),
-        el("img", {
-          src: meta.portraitPath,
-          alt: t("ui.portraitAlt"),
-          className: "hero-portrait-cutout",
-          loading: "eager",
-        }),
-      ])
+    const parts = meta.name.split(" ");
+    const first = parts[0] || meta.name;
+    const last = parts.slice(1).join(" ");
+    const thName = (i18n.th && i18n.th["meta.title"]) || meta.name;
+    const thParts = thName.split(" ");
+    const thFirst = thParts[0] || thName;
+    const thLast = thParts.slice(1).join(" ");
+
+    const showThaiInitial = lang === "th";
+    const enSpan = el("span", { className: "en", "aria-hidden": showThaiInitial ? "true" : undefined }, [
+      `${first} `,
+      last && el("span", { className: "hero-last", text: last }),
+    ]);
+    const thSpan = el("span", { className: "th", lang: "th", "aria-hidden": showThaiInitial ? undefined : "true" }, [
+      `${thFirst} `,
+      thLast && el("span", { className: "hero-last", text: thLast }),
+    ]);
+
+    const nameBtn = el(
+      "button",
+      {
+        type: "button",
+        className: "hero-name-toggle",
+        "aria-label": t("ui.toggleNameHint"),
+        title: t("ui.toggleNameHint"),
+        onClick: () => {
+          const showingTh = enSpan.getAttribute("aria-hidden") === "true";
+          if (showingTh) {
+            enSpan.removeAttribute("aria-hidden");
+            thSpan.setAttribute("aria-hidden", "true");
+          } else {
+            thSpan.removeAttribute("aria-hidden");
+            enSpan.setAttribute("aria-hidden", "true");
+          }
+        },
+      },
+      [enSpan, thSpan]
     );
-    byId("hero-summary").replaceChildren(
-      el("p", { className: "hero-tagline", text: t("hero.tagline") })
+
+    const quickLinks = getContactEntries().map((entry) =>
+      el("a", {
+        className: "hero-quick-link",
+        href: entry.href,
+        target: entry.external ? "_blank" : undefined,
+        rel: entry.external ? "noopener noreferrer" : undefined,
+        text: entry.short,
+      })
+    );
+
+    byId("hero-section").replaceChildren(
+      el("img", {
+        src: meta.portraitPath,
+        alt: t("ui.portraitAlt"),
+        className: "hero-portrait-stage",
+        loading: "eager",
+      }),
+      el("div", { className: "hero-inner wrap" }, [
+        el("h1", { id: "hero-name", className: "hero-mega" }, nameBtn),
+        el("div", { className: "hero-foot" }, [
+          el("p", { className: "hero-meta", text: t("hero.summary") }),
+          el("nav", { className: "hero-quick-links", "aria-label": t("ui.sectionContact") }, quickLinks),
+        ]),
+      ])
     );
   }
 
-  function renderContact() {
-    const items = getContactEntries().map((entry) =>
-      el("div", { className: "contact-item" }, [
-        el("dt", { className: "contact-label", text: entry.label }),
-        el("dd", { className: "contact-value" }, [
-          el(
-            "a",
-            {
-              className: entry.mono ? "contact-link mono" : "contact-link",
-              href: entry.href,
-              target: entry.external ? "_blank" : undefined,
-              rel: entry.external ? "noopener noreferrer" : undefined,
-            },
-            [
-              el("span", { className: "contact-link-text", text: entry.text }),
-              entry.external && makeExternalIcon(),
-            ]
-          ),
+  function renderAbout() {
+    byId("about-section").replaceChildren(
+      el("div", { className: "band-grid" }, [
+        el("div", { className: "band-rail" }, [
+          el("h2", { id: "heading-about", className: "band-heading", text: t("ui.sectionAbout") }),
+          el("span", { className: "rail-meta", text: t("ui.footerNote") }),
         ]),
-      ])
-    );
-
-    byId("contact-section").replaceChildren(
-      el("div", { className: "grid-row" }, [
-        el("h2", { id: "heading-contact", className: "rail-label", text: t("ui.sectionContact") }),
-        el("dl", { className: "contact-grid" }, items),
+        el("div", { className: "band-body" }, [
+          el("p", { className: "about-lead", text: t("hero.tagline") }),
+        ]),
       ])
     );
   }
@@ -462,18 +497,20 @@
   function renderEducation() {
     const edu = data.education;
     byId("education-section").replaceChildren(
-      el("div", { className: "grid-row" }, [
-        el("div", {}, [
-          el("h2", { id: "heading-education", className: "rail-label", text: t("ui.sectionEducation") }),
+      el("div", { className: "band-grid" }, [
+        el("div", { className: "band-rail" }, [
+          el("h2", { id: "heading-education", className: "band-heading", text: t("ui.sectionEducation") }),
           el("span", { className: "rail-meta", text: edu.period }),
           el("div", { className: "rail-logos" }, makeLogo(edu.logo, edu.logoAlt || edu.school, "logo-bare logo-bare--kmutt")),
         ]),
-        el("div", { className: "edu-row" }, [
-          el("div", { className: "edu-text" }, [
-            el("h3", { className: "edu-school", text: edu.school }),
-            el("p", { className: "edu-degree", text: t(edu.degreeKey) }),
+        el("div", { className: "band-body" }, [
+          el("div", { className: "surface-card edu-row" }, [
+            el("div", { className: "edu-text" }, [
+              el("h3", { className: "edu-school", text: edu.school }),
+              el("p", { className: "edu-degree", text: t(edu.degreeKey) }),
+            ]),
+            el("span", { className: "edu-gpax", text: `${t("ui.gpaxLabel")} ${edu.gpax}` }),
           ]),
-          el("span", { className: "edu-gpax", text: `${t("ui.gpaxLabel")} ${edu.gpax}` }),
         ]),
       ])
     );
@@ -482,8 +519,9 @@
   function renderPublication() {
     const pub = data.publication;
     byId("publication-section").replaceChildren(
-      el("div", { className: "grid-row" }, [
-        el("div", {}, [
+      el("div", { className: "band-grid" }, [
+        el("div", { className: "band-rail" }, [
+          el("div", { className: "band-year", text: extractYears(pub.date) }),
           el("h2", { id: "heading-publication", className: "rail-label", text: t("ui.sectionPublication") }),
           el("span", { className: "rail-meta", text: pub.date }),
           el(
@@ -494,34 +532,35 @@
             )
           ),
         ]),
-        el("div", { className: "pub-content" }, [
-          el("div", { className: "pub-head" }, [
-            el("p", { className: "pub-venue" }, [
-              el("span", { className: "pub-role", text: `${t("ui.firstAuthorLabel")} · ` }),
-              `${pub.venue}, ${pub.location}`,
+        el("div", { className: "band-body" }, [
+          el("div", { className: "pub-content" }, [
+            el("div", { className: "pub-head" }, [
+              el("p", { className: "pub-venue" }, [
+                el("span", { className: "pub-role", text: `${t("ui.firstAuthorLabel")} · ` }),
+                `${pub.venue}, ${pub.location}`,
+              ]),
+              el("h3", { className: "pub-title", text: pub.title }),
+              pub.authors &&
+                el(
+                  "p",
+                  { className: "pub-authors" },
+                  pub.authors.flatMap((name, i) => {
+                    const node = name === data.meta.name ? el("strong", { text: name }) : name;
+                    return i > 0 ? [", ", node] : [node];
+                  })
+                ),
             ]),
-            el("h3", { className: "pub-title", text: pub.title }),
-            pub.authors &&
-              el(
-                "p",
-                { className: "pub-authors" },
-                pub.authors.flatMap((name, i) => {
-                  const node = name === data.meta.name ? el("strong", { text: name }) : name;
-                  return i > 0 ? [", ", node] : [node];
-                })
-              ),
+            el("p", { className: "pub-dataset" }, [
+              el("strong", { text: `${t("ui.datasetLabel")}: ` }),
+              t(pub.datasetKey),
+            ]),
+            makePubGrid(pub.mediaGroups),
           ]),
-          el("p", { className: "pub-dataset" }, [
-            el("strong", { text: `${t("ui.datasetLabel")}: ` }),
-            t(pub.datasetKey),
-          ]),
-          makePubGrid(pub.mediaGroups),
         ]),
       ]),
-      el("div", { className: "section-sub" }, [
-        el("div", { className: "exp-section-head grid-row" }, [
+      el("div", { className: "band-sub band-grid" }, [
+        el("div", { className: "band-rail" }, [
           el("h2", { className: "rail-label", text: t("ui.sectionCertifications") }),
-          el("span", { "aria-hidden": "true" }),
         ]),
         el(
           "ul",
@@ -536,7 +575,7 @@
                   text: `${c.name} ↗`,
                 })
               : el("span", { text: c.name });
-            return el("li", { className: "cert-item grid-row" }, [
+            return el("li", { className: "cert-item surface-card" }, [
               el("span", { className: "cert-logo-slot" }, makeLogo(c.logo, c.name, `logo-bare ${c.logoClass}`)),
               label,
             ]);
@@ -612,31 +651,31 @@
         );
       }
 
-      return el("article", { className: "exp-row grid-row" }, [
-        el("div", { className: "exp-rail" }, [
+      return el("article", { className: "exp-group band-grid" }, [
+        el("div", { className: "band-rail" }, [
+          el("div", { className: "band-year band-year--sm", text: extractYears(item.period) }),
           el("div", { className: "exp-period", text: item.period }),
           el("div", { className: "rail-logos" }, logos),
         ]),
-        el("div", { className: "exp-body" }, rightChildren),
+        el("div", { className: "exp-body band-body" }, rightChildren),
       ]);
     });
 
     byId("experience-section").replaceChildren(
-      el("div", { className: "exp-section-head grid-row" }, [
-        el("h2", { id: "heading-experience", className: "rail-label", text: t("ui.sectionExperience") }),
-        el("span", { "aria-hidden": "true" }),
-      ]),
+      el("h2", { id: "heading-experience", className: "section-display", text: t("ui.sectionExperience") }),
       el("div", { className: "exp-list" }, expRows)
     );
   }
 
   function renderSkills() {
     byId("skills-section").replaceChildren(
-      el("div", { className: "grid-row" }, [
-        el("h2", { id: "heading-skills", className: "rail-label", text: t("ui.sectionSkills") }),
+      el("div", { className: "band-grid" }, [
+        el("div", { className: "band-rail" }, [
+          el("h2", { id: "heading-skills", className: "band-heading", text: t("ui.sectionSkills") }),
+        ]),
         el(
           "div",
-          {},
+          { className: "surface-card skills-card" },
           data.skills.map((row) =>
             el("div", { className: "skill-row" }, [
               el("span", { className: "skill-key", text: row.label }),
@@ -644,12 +683,19 @@
             ])
           )
         ),
-      ]),
-      el("div", { className: "section-sub grid-row" }, [
-        el("h2", { className: "rail-label", text: t("ui.sectionActivities") }),
+      ])
+    );
+  }
+
+  function renderActivities() {
+    byId("activities-section").replaceChildren(
+      el("div", { className: "band-grid" }, [
+        el("div", { className: "band-rail" }, [
+          el("h2", { id: "heading-activities", className: "band-heading", text: t("ui.sectionActivities") }),
+        ]),
         el(
           "div",
-          { className: "activity-list" },
+          { className: "activity-list band-body" },
           data.activities.map((a) => {
             if (a.project) {
               const p = a.project;
@@ -671,7 +717,7 @@
                 ]),
               ]);
             }
-            return el("div", { className: "activity-item" }, [
+            return el("div", { className: "surface-card activity-item" }, [
               el("span", { className: "activity-name", text: a.name }),
               el("p", { className: "activity-detail", text: t(a.detailKey) }),
             ]);
@@ -692,29 +738,60 @@
           rel: entry.external ? "noopener noreferrer" : undefined,
         },
         [
-          el("span", { text: entry.short || entry.text }),
+          el("span", { text: entry.text }),
           entry.external && makeExternalIcon(),
         ]
       )
     );
 
     byId("footer-section").replaceChildren(
-      el("div", { className: "footer-links" }, [
+      el("div", { className: "wrap footer-links" }, [
+        el("span", { className: "footer-loc", text: `© 2027 ${data.meta.name} · ${t("ui.footerNote")}` }),
         el("nav", { className: "footer-contact", "aria-label": t("ui.sectionContact") }, links),
-        el("span", { className: "footer-loc", text: `${data.meta.name} · ${t("ui.footerNote")}` }),
       ])
     );
+  }
+
+  function setupScrollSpy() {
+    const map = [
+      ["about-section", "nav-about"],
+      ["publication-section", "nav-publication"],
+      ["experience-section", "nav-experience"],
+      ["skills-section", "nav-skills"],
+    ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const [, navId] of map) {
+            const a = byId(navId);
+            if (a) a.removeAttribute("aria-current");
+          }
+          const pair = map.find(([secId]) => secId === entry.target.id);
+          if (pair) {
+            const active = byId(pair[1]);
+            if (active) active.setAttribute("aria-current", "page");
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    for (const [secId] of map) {
+      const node = byId(secId);
+      if (node) observer.observe(node);
+    }
   }
 
   function renderAll() {
     if (lang === "zh") loadChineseFont();
     renderTopbar();
     renderHero();
-    renderContact();
+    renderAbout();
     renderEducation();
     renderPublication();
     renderExperience();
     renderSkills();
+    renderActivities();
     renderFooter();
   }
 
@@ -791,4 +868,5 @@
   });
 
   renderAll();
+  setupScrollSpy();
 })();

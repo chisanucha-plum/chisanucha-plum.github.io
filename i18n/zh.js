@@ -3,14 +3,17 @@
 
   "ui.skipToContent": "跳至正文",
   "ui.langLabel": "语言",
+  "ui.sectionAbout": "关于",
   "ui.sectionPublication": "学术发表",
   "ui.sectionExperience": "工作与实习经历",
   "ui.sectionEducation": "教育背景",
   "ui.sectionActivities": "校园与教学活动",
   "ui.sectionSkills": "技术栈",
+  "ui.navSkillsShort": "技能",
   "ui.sectionCertifications": "专业认证",
   "ui.sectionWriting": "文章",
   "ui.sectionContact": "联系方式",
+  "ui.toggleNameHint": "点击切换英文 / 泰文姓名",
   "ui.emailLabel": "邮箱",
   "ui.phoneLabel": "电话",
   "ui.datasetLabel": "数据集",
@@ -25,7 +28,6 @@
   "ui.slideControls": "图片切换",
 
   "hero.summary": "1 篇 IEEE 论文 · 3 段经历 · 2 项认证",
-  "hero.seeking": "求职全职：AI / ML / Data Engineer · 2027年3月1日可入职",
   "hero.tagline":
     "KMUTT 计算机工程专业在读，IEEE ICARCV 2026 第一作者，具备 B2B 与 B2C 零售场景的生产级 AI 开发经验。曾参与全渠道 LLM 智能体（e-Procurement、LINE、Facebook、LiveChat）、RAG 商品检索、SQL 智能体、语音 AI 及实时 YOLO/OpenCV 与 POS 视觉原型开发，按单元测试、SonarQube 质量门禁与 Dev/SIT/UAT/Prod CI/CD 流程交付上线。",
 
@@ -34,7 +36,7 @@
   "exp.pluop.pos":
     "基于 SAM2 和 YOLO-seg 构建实物与 POS 销售记录比对原型（准确率约 ~90%），应对不同 SKU 外形差异大的挑战，减少收银台人工核对。",
   "exp.pluop.callsiam":
-    "基于 Gemini Live WebSocket 与 RAM 缓存 PCM 提示词开发泰语实时客服语音智能体（TTFA <800 ms），异步评估来电者情绪并及时标记紧急人工转接。",
+    "构建轻量化纯 CPU 泰语语音智能体（无 GPU、无 API key），基于 FastAPI、Silero v4 VAD、PoopeyASR 50M INT8 与 ONNX TTS，结合 RAM 缓存语音（0 ms notice），仅在脱离脚本时通过 SSE 回退调用 Typhoon 2 1B Q4_K_M。",
   "exp.pluop.seoplu":
     "开发技术审查工具，执行 80+ 项 SEO、AEO 与 GEO 检测，生成泰英双语 PDF 报告，提供 REST API、MCP server 及 IPv4/IPv6 SSRF 防护，在 15+ 客户站点将人工审查时间从 3 小时缩短至 <5 分钟。",
   "exp.pluop.pos.video": "测试条件：65 cm · 720p · 15–25 FPS",
@@ -45,7 +47,7 @@
   "exp.pluop.seoplu.pdf": "打开示例 PDF 报告",
   "exp.pluop.seoplu.flow": "Client、SeoPlu 与外部服务流程",
   "exp.pluop.seoplu.ui": "6 大维度审计评分仪表盘",
-  "exp.pluop.callsiam.arch": "Gemini 3.8 Live WebSocket 语音流与异步情绪评分",
+  "exp.pluop.callsiam.arch": "纯 CPU ONNX 语音管道与 Typhoon 2 1B 离线回退",
 
   "exp.ofm.delivery":
     "交付生产级功能，配备单元测试、SonarQube 质量门禁，并覆盖 Dev、SIT、UAT 与 Prod 的 CI/CD 流水线。",

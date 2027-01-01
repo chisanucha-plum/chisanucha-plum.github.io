@@ -4,7 +4,8 @@
   const data = window.PORTFOLIO_DATA;
   if (data && data.meta) {
     document.title = `Writing — ${data.meta.name}`;
-    document.getElementById("brand-link").textContent = `← ${data.meta.name}`;
+    const nameEl = document.querySelector("#brand-link .mark-name");
+    if (nameEl) nameEl.textContent = data.meta.name;
   }
 
   const list = document.getElementById("post-list");

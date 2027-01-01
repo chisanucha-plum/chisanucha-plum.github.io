@@ -3,14 +3,17 @@
 
   "ui.skipToContent": "Skip to content",
   "ui.langLabel": "Language",
+  "ui.sectionAbout": "About",
   "ui.sectionPublication": "Publication",
   "ui.sectionExperience": "Experience",
   "ui.sectionEducation": "Education",
   "ui.sectionActivities": "Activities",
   "ui.sectionSkills": "Technical Skills",
+  "ui.navSkillsShort": "Skills",
   "ui.sectionCertifications": "Certifications",
   "ui.sectionWriting": "Writing",
   "ui.sectionContact": "Contact",
+  "ui.toggleNameHint": "Click to toggle English / Thai name",
   "ui.emailLabel": "Email",
   "ui.phoneLabel": "Phone",
   "ui.datasetLabel": "Dataset",
@@ -25,7 +28,6 @@
   "ui.slideControls": "Slide controls",
 
   "hero.summary": "1 IEEE paper · 3 roles · 2 certs",
-  "hero.seeking": "Seeking Full-Time: AI / ML / Data Engineer · Available 1 Mar 2027",
   "hero.tagline":
     "Computer Engineering student at KMUTT and 1st Author at IEEE ICARCV 2026, with production experience in B2B and B2C retail AI. Experienced in building omnichannel LLM agents (e-Procurement, LINE, Facebook, LiveChat), RAG product search, SQL agents, voice AI, and real-time YOLO/OpenCV and POS vision pipelines, delivered with unit tests, SonarQube, and CI/CD across Dev, SIT, UAT, and Prod.",
 
@@ -34,7 +36,7 @@
   "exp.pluop.pos":
     "Built a prototype matching physical items against POS sales using SAM2 and YOLO-seg at ~90% accuracy, handling varied shapes across different SKUs to cut down manual checkout checks.",
   "exp.pluop.callsiam":
-    "Built a real-time Thai customer-support voice agent with Gemini Live WebSocket streaming and RAM-cached PCM prompts (<800 ms TTFA), tracking caller emotion asynchronously to flag urgent handoffs.",
+    "Built a lightweight, CPU-only Thai voice agent (no GPU, no API key) using FastAPI, Silero v4 VAD, PoopeyASR 50M INT8, and ONNX TTS, with RAM-cached prompts (0 ms notice) and Typhoon 2 1B Q4_K_M only as an off-script SSE fallback.",
   "exp.pluop.seoplu":
     "Built a technical audit tool running 80+ SEO, AEO, and GEO checks with Thai/English PDF reports, REST API, MCP server, and IPv4/IPv6 SSRF protection, cutting manual audit time from 3 hrs to <5 min across 15+ client sites.",
   "exp.pluop.pos.video": "65 cm · 720p · 15–25 FPS test case",
@@ -45,7 +47,7 @@
   "exp.pluop.seoplu.pdf": "Open sample PDF report",
   "exp.pluop.seoplu.flow": "Client, SeoPlu & external services flow",
   "exp.pluop.seoplu.ui": "Audit score & 6-category dashboard UI",
-  "exp.pluop.callsiam.arch": "Gemini 3.8 Live WebSocket stream & async emotion scoring",
+  "exp.pluop.callsiam.arch": "CPU-only ONNX voice pipeline & off-script Typhoon 2 1B fallback",
 
   "exp.ofm.delivery":
     "Shipped production features with unit tests, SonarQube quality gates, and CI/CD pipelines across Dev, SIT, UAT, and Prod environments.",

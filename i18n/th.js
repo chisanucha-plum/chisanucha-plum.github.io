@@ -3,14 +3,17 @@
 
   "ui.skipToContent": "ข้ามไปยังเนื้อหาหลัก",
   "ui.langLabel": "ภาษา",
+  "ui.sectionAbout": "เกี่ยวกับ",
   "ui.sectionPublication": "ผลงานวิจัย",
   "ui.sectionExperience": "ประสบการณ์",
   "ui.sectionEducation": "การศึกษา",
   "ui.sectionActivities": "กิจกรรม",
   "ui.sectionSkills": "ทักษะทางเทคนิค",
+  "ui.navSkillsShort": "ทักษะ",
   "ui.sectionCertifications": "ใบรับรอง",
   "ui.sectionWriting": "บทความ",
   "ui.sectionContact": "ติดต่อ",
+  "ui.toggleNameHint": "กดเพื่อสลับชื่ออังกฤษ / ไทย",
   "ui.emailLabel": "อีเมล",
   "ui.phoneLabel": "โทรศัพท์",
   "ui.datasetLabel": "ชุดข้อมูล",
@@ -25,7 +28,6 @@
   "ui.slideControls": "ตัวควบคุมภาพ",
 
   "hero.summary": "1 เปเปอร์ IEEE · 3 ประสบการณ์ · 2 ใบรับรอง",
-  "hero.seeking": "มองหางานประจำ: AI / ML / Data Engineer · พร้อมเริ่มงาน 1 มี.ค. 2027",
   "hero.tagline":
     "นักศึกษาวิศวกรรมคอมพิวเตอร์ KMUTT และผู้แต่งหลักเปเปอร์ IEEE ICARCV 2026 มีประสบการณ์พัฒนาระบบ AI ระดับโปรดักชันในธุรกิจค้าปลีกทั้ง B2B และ B2C ตั้งแต่ omnichannel LLM agents (e-Procurement, LINE, Facebook, LiveChat), ระบบค้นหาสินค้าด้วย RAG, SQL agents, voice AI ไปจนถึง YOLO/OpenCV และต้นแบบ POS vision ส่งมอบงานจริงพร้อม unit tests, SonarQube และ CI/CD ครบ Dev, SIT, UAT และ Prod",
 
@@ -34,7 +36,7 @@
   "exp.pluop.pos":
     "สร้างต้นแบบจับคู่สินค้าจริงกับรายการขาย POS ด้วย SAM2 และ YOLO-seg ความแม่นยำ ~90% รองรับความท้าทายจากรูปทรงสินค้าแต่ละ SKU ที่ไม่เหมือนกัน เพื่อลดการตรวจสอบหน้าเคาน์เตอร์ด้วยมือ",
   "exp.pluop.callsiam":
-    "สร้าง voice agent ภาษาไทยแบบเรียลไทม์ด้วย Gemini Live WebSocket และ RAM-cached PCM prompts (TTFA <800 ms) พร้อมวิเคราะห์อารมณ์ผู้โทรแบบ async เพื่อแจ้งเตือนสายด่วนได้เร็วขึ้น",
+    "สร้าง voice agent ภาษาไทยแบบเบาและรันบน CPU ล้วน (ไม่ใช้ GPU และไม่ใช้ API key) ด้วย FastAPI, Silero v4 VAD, PoopeyASR 50M INT8 และ ONNX TTS ใช้เสียงแคชใน RAM (0 ms notice) และเรียก Typhoon 2 1B Q4_K_M เฉพาะกรณีหลุดสคริปต์ผ่าน SSE",
   "exp.pluop.seoplu":
     "สร้างเครื่องมือตรวจสอบเชิงเทคนิค รันการตรวจ SEO, AEO และ GEO กว่า 80+ รายการ ออกรายงาน PDF ไทย/อังกฤษ พร้อม REST API, MCP server และป้องกัน SSRF แบบ IPv4/IPv6 ลดเวลาตรวจเว็บจาก 3 ชั่วโมงเหลือ <5 นาที บน 15+ เว็บไซต์ลูกค้า",
   "exp.pluop.pos.video": "ทดสอบ 65 cm · 720p · 15–25 FPS",
@@ -45,7 +47,7 @@
   "exp.pluop.seoplu.pdf": "เปิดตัวอย่างรายงาน PDF",
   "exp.pluop.seoplu.flow": "โฟลว์ Client, SeoPlu และบริการภายนอก",
   "exp.pluop.seoplu.ui": "หน้าแดชบอร์ดคะแนนตรวจเว็บ 6 หมวด",
-  "exp.pluop.callsiam.arch": "สตรีม Gemini 3.8 Live ผ่าน WebSocket และวิเคราะห์อารมณ์แบบ async",
+  "exp.pluop.callsiam.arch": "ไปป์ไลน์เสียง ONNX บน CPU ล้วน พร้อม fallback Typhoon 2 1B",
 
   "exp.ofm.delivery":
     "ส่งมอบฟีเจอร์ระดับโปรดักชันพร้อม unit tests, SonarQube quality gates และ CI/CD pipelines ครบ Dev, SIT, UAT และ Prod",

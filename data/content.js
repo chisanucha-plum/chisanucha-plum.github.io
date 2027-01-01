@@ -33,7 +33,7 @@ window.PORTFOLIO_DATA = {
         {
           label: "Callsiam",
           textKey: "exp.pluop.callsiam",
-          stack: "Python · asyncio · RMS\u00a0VAD · Gemini\u00a03.8\u00a0Live · Gemini\u00a0Decision\u00a01",
+          stack: "Python · FastAPI · Silero\u00a0v4 · PoopeyASR\u00a050M\u00a0INT8 · Typhoon\u00a02\u00a01B\u00a0Q4_K_M · ONNX\u00a0TTS",
         },
         {
           label: "SeoPlu",
@@ -408,6 +408,12 @@ window.PORTFOLIO_DATA = {
   ],
 
   posts: [
+    {
+      slug: "vlm-30b-on-8gb-vram-research",
+      title: "อ่านเอกสารด้วย VLM 30B บนการ์ดจอ 8 GB ทำอะไรได้บ้าง",
+      date: "2026-12-31",
+      readingTime: "16 min",
+    },
     {
       slug: "mathematical-optimization-basics",
       title: "Optimization: หาคำตอบที่ดีที่สุดเมื่อทุกอย่างมีข้อจำกัด",

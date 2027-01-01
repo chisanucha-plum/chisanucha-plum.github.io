@@ -4,7 +4,8 @@
   const data = window.PORTFOLIO_DATA;
   const siteName = (data && data.meta && data.meta.name) || "";
   if (siteName) {
-    document.getElementById("brand-link").textContent = `← ${siteName}`;
+    const nameEl = document.querySelector("#brand-link .mark-name");
+    if (nameEl) nameEl.textContent = siteName;
   }
 
   const root = document.getElementById("article");
