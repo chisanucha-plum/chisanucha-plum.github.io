@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#141413"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#f7f6f2" letter-spacing="-1">CP</text>
-  <circle cx="51" cy="14" r="4" fill="#d94f26"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Arm mark</title>
+  <rect width="256" height="256" rx="52" fill="#141413"/>
+  <path fill="#F7F6F2" d="M110 52 H146 L202 108 V204 H166 V116 L146 96 H110 L90 116 V204 H54 V108 Z"/>
+  <rect x="90" y="140" width="76" height="28" fill="#D94F26"/>
 </svg>
