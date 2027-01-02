@@ -113,7 +113,7 @@
     const y0 = Math.max(0, box.y - 6);
     const x1 = box.x + patchBounds.x1 * box.w + pad;
     const y1 = Math.min(box.y + box.h - 4, box.y + patchBounds.y1 * box.h + pad);
-    ctx.strokeStyle = `rgba(20, 20, 19, ${(0.28 * alpha).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(0, 102, 204, ${(0.36 * alpha).toFixed(3)})`;
     ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.moveTo(x0, y0 + arm); ctx.lineTo(x0, y0); ctx.lineTo(x0 + arm, y0);
@@ -171,16 +171,16 @@
         const cy = lerp(y0, y1, eased) + d.arcY * wave;
         const size = lerp(d.sNorm * baseHeroCell, d.sNorm * baseAboutCell, eased) * (1 + 0.12 * wave);
 
-        // Signal-orange tint flashes lightly on ~6% of patches only while sweeping across.
+        // Cobalt-blue tint flashes lightly on ~6% of patches only while sweeping across.
         const a = (0.28 + d.ink * 0.68) * d.fade * patchFade;
         if (d.accent && wave > 0.18) {
           const mix = clamp((wave - 0.18) * 1.15);
-          const r = Math.round(lerp(20, 217, mix));
-          const g = Math.round(lerp(20, 79, mix));
-          const b = Math.round(lerp(19, 38, mix));
+          const r = Math.round(lerp(29, 0, mix));
+          const g = Math.round(lerp(29, 102, mix));
+          const b = Math.round(lerp(31, 204, mix));
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})`;
         } else {
-          ctx.fillStyle = `rgba(20, 20, 19, ${a.toFixed(2)})`;
+          ctx.fillStyle = `rgba(29, 29, 31, ${a.toFixed(2)})`;
         }
         ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
       }
@@ -250,6 +250,15 @@
     measure();
     readScroll();
   }).observe(aboutEl);
+
+  // Re-sync opacity/boxes when language toggle re-renders Hero or About DOM nodes.
+  const rerenderObserver = new MutationObserver(() => {
+    if (!live) return;
+    measure();
+    readScroll();
+  });
+  rerenderObserver.observe(heroEl, { childList: true });
+  rerenderObserver.observe(aboutEl, { childList: true });
 
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", () => {

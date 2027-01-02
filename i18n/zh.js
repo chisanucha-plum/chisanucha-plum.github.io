@@ -5,6 +5,7 @@
   "ui.langLabel": "语言",
   "ui.sectionAbout": "关于",
   "ui.sectionPublication": "学术发表",
+  "ui.sectionOpenSource": "开源项目",
   "ui.sectionExperience": "工作与实习经历",
   "ui.sectionEducation": "教育背景",
   "ui.sectionActivities": "校园与教学活动",
@@ -14,6 +15,7 @@
   "ui.sectionCertifications": "专业认证",
   "ui.sectionWriting": "文章",
   "ui.sectionContact": "联系方式",
+  "ui.githubRepo": "GitHub 仓库",
   "ui.toggleNameHint": "点击切换英文 / 泰文姓名",
   "ui.emailLabel": "邮箱",
   "ui.phoneLabel": "电话",
@@ -27,49 +29,43 @@
   "ui.nextSlide": "下一张",
   "ui.slideControls": "图片切换",
 
-  "hero.summary": "1 篇 IEEE 论文 · 3 段经历 · 2 项认证",
+  "hero.summary": "软件工程师，曼谷：1 篇 IEEE 论文，3 段经历，3 个开源项目",
   "about.bio":
-    "我是 Chisanucha Plumejai ([[arm]])，[[kmutt]] 计算机工程专业在读，[[ieee]] 作者。最近在 [[pluop]] 担任自由职业 AI 开发者，负责纯 CPU 泰语语音智能体、POS 视觉原型与 SEO/GEO 审查工具。此前曾在 [[crc]] 旗下 [[ofm]] 交付面向 B2B 与 B2C 零售场景的生产级 AI，涵盖全渠道 LLM 智能体、RAG 商品检索与 SQL 智能体，并通过单元测试与 Dev/SIT/UAT/Prod CI/CD 流程上线。更早之前在 [[rv]] 开发 Raspberry Pi OCR 应用并参与 SMT/AOI 与 UAV 维护。",
+    "我是 Chisanucha Plumejai ([[arm]])，[[kmutt]] 计算机工程专业在读，[[ieee]] 论文作者。最近在 [[pluop]] 担任自由职业开发者，开发自动化 SEO/AEO/GEO 审查工具 SeoPlu 与基于 SAM2 和 YOLO-seg 的零售 POS 收银核验原型。此前曾在 [[crc]] 旗下 [[ofm]] 交付生产级全渠道 AI 智能体（NeXCRM）及企业级 RAG / SQL 商品检索助手（NeXCHAT）。更早之前在 [[rv]] 开发 Raspberry Pi 4 发票 OCR 应用 RVCheck，并参与 SMT/AOI 焊点光学检测。工作之余维护 Siamdocs、CallSiam 与 GradeX 等开源 AI 工具。",
   "about.strandsTitle": "主要实践方向",
   "about.strand.vision": "计算机视觉",
   "about.strand.retail": "零售 LLM 智能体",
-  "about.strand.voice": "语音与审查 AI",
-  "about.strand.edge": "边缘 OCR 与硬件",
+  "about.strand.voice": "审查与语音 AI",
+  "about.strand.edge": "边缘 OCR 与工具",
 
-  "exp.pluop.roddi":
-    "开发 OBD-II 故障码诊断应用，通过 Bluetooth Classic 连接 ELM327 读取器，并对 9,533+ 条 DTC 代码进行风险分级。",
-  "exp.pluop.pos":
-    "基于 SAM2 和 YOLO-seg 构建实物与 POS 销售记录比对原型（准确率约 ~90%），应对不同 SKU 外形差异大的挑战，减少收银台人工核对。",
-  "exp.pluop.callsiam":
-    "构建本地纯 CPU 泰语催缴语音智能体（无 GPU、无 API key、约 2.2 GB RAM），支持 FastAPI WebSocket、CLI 与 Docker 模式。集成 Silero v4 VAD、Paxa PoopeyASR 50M INT8（短音频 32–40 ms）与 RAM 缓存语音，脚本确认回复实现 0 ms LLM/TTS；脱离脚本时回退至 llama.cpp 运行的 Typhoon 2 1B Q4_K_M（cache_prompt）及 MakHam / Paradee 1.1 ONNX TTS + FastThaiG2P（Paradee 4t 下 LLM 到首段音频中位延迟 623 ms），包含 33 项单元测试。",
   "exp.pluop.seoplu":
-    "开发技术审查工具，执行 80+ 项 SEO、AEO 与 GEO 检测，生成泰英双语 PDF 报告，提供 REST API、MCP server 及 IPv4/IPv6 SSRF 防护，在 15+ 客户站点将人工审查时间从 3 小时缩短至 <5 分钟。",
+    "设计并部署自动化网页采集与 SEO/AEO/GEO 技术审查平台，执行 80+ 项检测并输出泰英双语 PDF 报告，配备 REST API、MCP server 与 IPv4/IPv6 SSRF 防护，在 15+ 客户站点将人工审查时间从 3 小时缩短至 3 分钟以内。",
+  "exp.pluop.pos":
+    "结合 SAM2 与 YOLO-seg 构建零售 POS 收银核验原型（面对不同外形 SKU 准确率约 ~90%），比对收银台实物与销售记录以减少人工复核。",
+  "exp.pluop.seoplu.pdf": "打开示例 PDF 报告",
+  "exp.pluop.seoplu.flow": "Client、SeoPlu 与外部服务流程",
+  "exp.pluop.seoplu.ui": "6 大维度审计评分仪表盘",
   "exp.pluop.pos.video": "测试条件：65 cm · 720p · 15–25 FPS",
   "exp.pluop.pos.video2": "ROI 区域商品分割与计数追踪",
   "exp.pluop.pos.flow": "摄像头识别与 POS 扫码数量比对校验",
   "exp.pluop.pos.roi": "收银台 ROI 区域与商品分割掩码",
   "exp.pluop.pos.nms": "NMS 边界框过滤与分割掩码融合",
-  "exp.pluop.seoplu.pdf": "打开示例 PDF 报告",
-  "exp.pluop.seoplu.flow": "Client、SeoPlu 与外部服务流程",
-  "exp.pluop.seoplu.ui": "6 大维度审计评分仪表盘",
-  "exp.pluop.callsiam.repo": "GitHub 仓库",
-  "exp.pluop.callsiam.arch": "纯 CPU 泰语语音管道（~2.2 GB RAM，0 ms notice）与 llama.cpp 回退",
 
-  "exp.ofm.delivery":
-    "交付生产级功能，配备单元测试、SonarQube 质量门禁，并覆盖 Dev、SIT、UAT 与 Prod 的 CI/CD 流水线。",
   "exp.ofm.nexcrm":
-    "参与构建 ofm.co.th 全渠道客户平台，由 AI 智能体处理 LINE、Facebook、e-Procurement 与 LiveChat 对话，让电销团队专注于成交。",
+    "参与开发 ofm.co.th 全渠道对话平台，将 AI 智能体接入 LINE、Facebook、e-Procurement 与 LiveChat，提升电销并发接待能力并自动处理常规咨询。",
   "exp.ofm.nexchat":
-    "参与构建客服产品问答 AI 助手，涵盖文档接入、分块、回复护栏、用于语义与混合商品检索的 MCP server、SQL 智能体以及 ETL/ELT 数据管道，上线于 1,000+ SKU 试点商品库，检索耗时 <3 秒。",
+    "构建内部 RAG 商品问答助手，涵盖文档接入、分块、回复护栏、用于类目与混合检索的 MCP server、SQL 智能体及 ETL 流水线，上线于 1,000+ SKU 试点商品库，检索延迟 <3 秒。",
+  "exp.ofm.delivery":
+    "交付生产级功能，配备单元测试并覆盖 Dev、SIT、UAT 与 Prod 的 CI/CD 流水线。",
   "exp.ofm.nexcrm.queue": "Agent Skill 与队列架构",
   "exp.ofm.nexcrm.handoff": "客户 / AI / 人工客服转接流程",
   "exp.ofm.nexchat.arch": "Dify RAG、FastAPI MCP、n8n 与 OFM 商品 API",
   "exp.ofm.nexchat.sql": "WrenAI SQL 智能体与 FastAPI MCP Server",
 
-  "exp.rv.hw":
-    "监控 SMT 贴片产线并执行 AOI 检测，检查元器件引脚连接与 PCB 焊点；同时维护无人机（UAV），检修电机与线束。",
   "exp.rv.ocr":
-    "在 Raspberry Pi 4 上基于 Python、OpenCV、PyTesseract、BERT 与 NER 构建 Web 应用，提取发票信息用于财务记账，人工录入时间减少 60%。",
+    "基于 Raspberry Pi 4 与 Python、OpenCV、PyTesseract、BERT、NER 构建发票 OCR 网页应用 RVCheck，自动提取财务发票字段并导出结构化表格，提升提取准确率并将人工录入时间减少 60%。",
+  "exp.rv.hw":
+    "监控 SMT 贴片产线并操作自动光学检测（AOI）设备检查 PCB 引脚连接与焊点质量，同时参与 Sky Scout 与 Pathum 无人机电机及线束检修。",
   "exp.rv.uav": "Sky Scout 与 Pathum 无人机机库",
   "exp.rv.smt": "SMT 表面贴装 PCB 装配线",
   "exp.rv.aoi": "Mirtec MV-3L 焊点光学检测",
@@ -80,19 +76,34 @@
   "exp.rv.ocr.5": "发票原图与财务字段对照审核",
   "exp.rv.ocr.6": "结构化 Excel 导出",
 
+  "os.siamdocs.sub": "由 OvisOCR3 0.85B 压缩至 0.65B 的泰语手写 OCR VLM",
+  "os.siamdocs.desc":
+    "在 12,194 条泰语手写行（iApp）上微调 OvisOCR3 0.85B，随后在无需重训的情况下将词表从 248K 裁剪至 45K，压缩至 0.65B 参数（-24.4%）。验证集 CER 从基础模型的 96.75% 降至 8.07%，完全匹配率达 44%，零 CJK 泄漏，单张 L4 GPU 单行耗时 795 ms；另提供 16 层 0.48B 轻量化版本（555 ms，1.26 GB VRAM）。",
+  "os.siamdocs.arch": "置信度路由 ONNX 辅助识别 + 压缩版 SiamDoc VLM 混合管道",
+  "os.siamdocs.tradeoff": "iApp 验证集 CER 与中位延迟对比",
+
+  "os.callsiam.sub": "纯 CPU 运行的轻量级泰语外呼催缴语音智能体",
+  "os.callsiam.desc":
+    "基于本地 VAD（待机仅占 0.9% CPU）、ASR（2–3 秒短音频 32–40 ms，字符准确率 86.6%）与 24 kHz 神经 TTS（泰语清晰度 97.3%）完成两步外呼流程。对方确认身份后直接播放 RAM 缓存语音播报欠费，耗时 15 ms（较初版快 94 倍）；遇到脚本外问题时由本地 1B 4-bit 语言模型流式作答，首段音频中位延迟 308 ms。全程纯 CPU 运行，无需 GPU 或 API key（运行时约占 1.81 GB RAM，磁盘 897 MB），支持 FastAPI WebSocket、CLI、Docker 及 49 项单元测试。",
+  "os.callsiam.eff": "内存与首段音频延迟对比：1.81 GB RAM（-21%），脚本内 15 ms，脚本外 308 ms",
+  "os.callsiam.lat": "CPU 各阶段耗时：VAD 0.2 ms，缓存回复 15 ms，ASR 36 ms，TTS 234 ms，脚本外 308 ms",
+  "os.callsiam.acc": "语音识别与合成准确率：泰语 TTS 97.3%，英语 TTS 96.9%，混合 TTS 88.1%，泰英 ASR 86.6%",
+
+  "os.gradex.sub": "AI 辅助批改 Chrome 扩展（MV3）",
+  "os.gradex.desc":
+    "开发 Chrome MV3 扩展，通过 Gemini、Ollama 或 MCP 自动批改 Google Classroom 作业（.ipynb、PDF、图片），结合精简提示词与 ID 别名降低 token 消耗与延迟，并保护学生隐私。",
+  "os.gradex.video": "自动批改演示（已模糊处理学生姓名）",
+
   "edu.degree":
     "工业教育与技术学士（电气工程，计算机工程方向）",
 
   "act.smo": "与学生会团队协作统筹校园活动与日常运营。",
   "act.robotics":
     "为 11 个高中班级（每班约 40 人，总计约 440 人）教授两个学期的机器人、AI 及 Python 与 C 语言基础课程。",
-  "act.gradex":
-    "开发 Chrome 扩展（MV3）自动批改 Google Classroom 作业（.ipynb、PDF、图片），集成 Gemini、Ollama 与 MCP，通过精简提示词与 ID 别名降低 token 与延迟并保障数据安全。",
   "act.classroom.photo": "使用 Google Colab 讲授 Python 基础",
-  "act.gradex.video": "自动批改演示（已模糊处理学生姓名）",
 
   "pub.dataset":
-    "构建包含 15,000+ 帧的 CCTV 数据集用于头盔佩戴与超载检测，使用 Grounding DINO 与 MobileSAM 自动标注，并按时段（session-based）划分以防止数据泄漏；达到 90.85% mAP@50、94.98% precision 与 167.9 FPS（通过 TensorRT 与 OpenVINO INT8 量化较 FP16 提速 1.59×）。",
+    "主导计算机视觉论文研究，构建包含 15,000+ 帧的 CCTV 数据集并按时段（session-split）划分以防数据泄漏，结合 Grounding DINO 与 MobileSAM 自动标注；通过 TensorRT 与 OpenVINO 将 YOLO26 和 OpenCV 管道量化至 INT8，达到 90.85% mAP@50、94.98% precision 与 167.9 FPS（较 FP16 提速 1.59×）。",
   "pub.group.conference": "会议现场 (4)",
   "pub.group.benchmarks": "基准测试与表格 (4)",
   "pub.group.figures": "论文图表 (5)",

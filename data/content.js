@@ -23,11 +23,11 @@ window.PORTFOLIO_DATA = {
   aboutHighlights: [
     {
       labelKey: "about.strand.vision",
-      title: "YOLO26 Helmet Detection",
+      title: "YOLO26 & Siamdocs",
       href: "#publication-section",
       logo: "assets/logos/ieee.svg",
       logoClass: "bio-logo-label bio-logo-label--large",
-      org: "ICARCV’26",
+      org: "ICARCV’26 · Open Source",
     },
     {
       labelKey: "about.strand.retail",
@@ -39,19 +39,19 @@ window.PORTFOLIO_DATA = {
     },
     {
       labelKey: "about.strand.voice",
-      title: "CallSiam & SeoPlu",
+      title: "SeoPlu & CallSiam",
       href: "#experience-section",
       logo: "assets/logos/pluop.png",
       logoClass: "bio-logo-label",
-      org: "Pluop",
+      org: "Pluop · Open Source",
     },
     {
       labelKey: "about.strand.edge",
-      title: "RVCheck & Roddi",
+      title: "RVCheck & GradeX",
       href: "#experience-section",
       logo: "assets/logos/rvconnex.png",
       logoClass: "bio-logo-label",
-      org: "RV Connex · Pluop",
+      org: "RV Connex · Open Source",
     },
   ],
 
@@ -60,20 +60,9 @@ window.PORTFOLIO_DATA = {
       org: "Pluop",
       url: "https://www.pluop.com/",
       logos: [{ src: "assets/logos/pluop.png", alt: "Pluop logo", url: "https://www.pluop.com/" }],
-      role: "AI Developer Freelance",
+      role: "Freelance Developer",
       period: "OCT 2025 – NOV 2026",
       items: [
-        { label: "Roddi", textKey: "exp.pluop.roddi" },
-        { label: "POS PoC", textKey: "exp.pluop.pos", stack: "SAM2" },
-        {
-          label: "CallSiam",
-          textKey: "exp.pluop.callsiam",
-          stack: "Python · FastAPI · Silero\u00a0v4 · Paxa\u00a0PoopeyASR\u00a050M\u00a0INT8 · Typhoon\u00a02\u00a01B\u00a0Q4_K_M · MakHam\u00a0/\u00a0Paradee\u00a01.1\u00a0+\u00a0FastThaiG2P · Docker",
-          link: {
-            href: "https://github.com/chisanucha-plum/callsiam",
-            labelKey: "exp.pluop.callsiam.repo",
-          },
-        },
         {
           label: "SeoPlu",
           textKey: "exp.pluop.seoplu",
@@ -82,10 +71,28 @@ window.PORTFOLIO_DATA = {
             labelKey: "exp.pluop.seoplu.pdf",
           },
         },
+        { label: "Retail POS Checkout PoC", textKey: "exp.pluop.pos" },
       ],
       media: [
         {
-          for: "POS PoC",
+          for: "SeoPlu",
+          id: "seoplu",
+          slides: [
+            {
+              title: "SeoPlu · System Flow",
+              src: "assets/media/pluop/seoplu-flow.png",
+              captionKey: "exp.pluop.seoplu.flow",
+            },
+            {
+              title: "SeoPlu · Dashboard",
+              src: "assets/media/pluop/seoplu-ui.png",
+              cover: true,
+              captionKey: "exp.pluop.seoplu.ui",
+            },
+          ],
+        },
+        {
+          for: "Retail POS Checkout PoC",
           id: "pos-poc",
           slides: [
             {
@@ -119,44 +126,21 @@ window.PORTFOLIO_DATA = {
             },
           ],
         },
-        {
-          for: "SeoPlu",
-          id: "seoplu",
-          slides: [
-            {
-              title: "SeoPlu · System Flow",
-              src: "assets/media/pluop/seoplu-flow.png",
-              captionKey: "exp.pluop.seoplu.flow",
-            },
-            {
-              title: "SeoPlu · Dashboard",
-              src: "assets/media/pluop/seoplu-ui.png",
-              cover: true,
-              captionKey: "exp.pluop.seoplu.ui",
-            },
-          ],
-        },
-        {
-          for: "CallSiam",
-          title: "CallSiam · Architecture",
-          src: "assets/media/pluop/callsiam-arch.png",
-          captionKey: "exp.pluop.callsiam.arch",
-        },
       ],
     },
     {
-      org: "OfficeMate Central Retail",
+      org: "OfficeMate, Central Retail",
       url: "https://www.ofm.co.th/",
       logos: [
         { src: "assets/logos/officemate.png", alt: "OfficeMate logo", url: "https://www.ofm.co.th/" },
         { src: "assets/logos/central-retail.svg", alt: "Central Retail logo", url: "https://www.centralretail.com/" },
       ],
-      role: "AI Software Developer Trainee",
+      role: "AI Developer Trainee",
       period: "APR 2025 – SEP 2025",
       items: [
-        { label: "Delivery", textKey: "exp.ofm.delivery" },
         { label: "NeXCRM", textKey: "exp.ofm.nexcrm" },
         { label: "NeXCHAT", textKey: "exp.ofm.nexchat" },
+        { label: "Delivery", textKey: "exp.ofm.delivery" },
       ],
       media: [
         {
@@ -200,24 +184,30 @@ window.PORTFOLIO_DATA = {
       role: "Robotics & Intelligent Systems Trainee",
       period: "JUN 2024 – AUG 2024",
       items: [
-        { label: "SMT/AOI & UAV", textKey: "exp.rv.hw" },
-        {
-          label: "OCR Web App",
-          textKey: "exp.rv.ocr",
-          stack: "Raspberry Pi 4 · Python · OpenCV · PyTesseract · BERT · NER",
-        },
+        { label: "RVCheck", textKey: "exp.rv.ocr" },
+        { label: "SMT / AOI & UAV", textKey: "exp.rv.hw" },
       ],
       media: [
         {
-          for: "SMT/AOI & UAV",
+          for: "RVCheck",
+          id: "ocr-pi",
+          slides: [
+            { title: "RVCheck · Overview", src: "assets/media/rvconnex/ocr-1.jpg", captionKey: "exp.rv.ocr.1" },
+            { title: "Mobile App · Controls", src: "assets/media/rvconnex/ocr-2.jpg", captionKey: "exp.rv.ocr.2" },
+            { title: "Mobile App · Results", src: "assets/media/rvconnex/ocr-3.jpg", captionKey: "exp.rv.ocr.3" },
+            { title: "Web App · Upload Queue", src: "assets/media/rvconnex/ocr-4.jpg", captionKey: "exp.rv.ocr.4" },
+            { title: "Web App · Tax Invoice Review", src: "assets/media/rvconnex/ocr-5.jpg", captionKey: "exp.rv.ocr.5" },
+            { title: "Web App · Excel Export", src: "assets/media/rvconnex/ocr-6.jpg", captionKey: "exp.rv.ocr.6" },
+          ],
+        },
+        {
+          for: "SMT / AOI & UAV",
           id: "rv-hw",
           slides: [
             {
-              cover: true,
-              pos: "center 72%",
-              title: "UAV Maintenance",
-              src: "assets/media/rvconnex/rv-uav.jpg",
-              captionKey: "exp.rv.uav",
+              title: "AOI Inspection",
+              src: "assets/media/rvconnex/rv-aoi.jpg",
+              captionKey: "exp.rv.aoi",
             },
             {
               title: "SMT Line",
@@ -225,22 +215,12 @@ window.PORTFOLIO_DATA = {
               captionKey: "exp.rv.smt",
             },
             {
-              title: "AOI Inspection",
-              src: "assets/media/rvconnex/rv-aoi.jpg",
-              captionKey: "exp.rv.aoi",
+              cover: true,
+              pos: "center 72%",
+              title: "UAV Maintenance",
+              src: "assets/media/rvconnex/rv-uav.jpg",
+              captionKey: "exp.rv.uav",
             },
-          ],
-        },
-        {
-          for: "OCR Web App",
-          id: "ocr-pi",
-          slides: [
-            { title: "OCR App · Overview", src: "assets/media/rvconnex/ocr-1.jpg", captionKey: "exp.rv.ocr.1" },
-            { title: "Mobile App · Controls", src: "assets/media/rvconnex/ocr-2.jpg", captionKey: "exp.rv.ocr.2" },
-            { title: "Mobile App · Results", src: "assets/media/rvconnex/ocr-3.jpg", captionKey: "exp.rv.ocr.3" },
-            { title: "Web App · Upload Queue", src: "assets/media/rvconnex/ocr-4.jpg", captionKey: "exp.rv.ocr.4" },
-            { title: "Web App · Tax Invoice Review", src: "assets/media/rvconnex/ocr-5.jpg", captionKey: "exp.rv.ocr.5" },
-            { title: "Web App · Excel Export", src: "assets/media/rvconnex/ocr-6.jpg", captionKey: "exp.rv.ocr.6" },
           ],
         },
       ],
@@ -253,11 +233,10 @@ window.PORTFOLIO_DATA = {
     logoAlt: "KMUTT logo",
     degreeKey: "edu.degree",
     period: "AUG 2022 – FEB 2027",
-    gpax: "3.48",
+    gpax: "3.50",
   },
 
   activities: [
-    { name: "SMO Student Organization", detailKey: "act.smo" },
     {
       name: "Robotics & AI Classroom 2026",
       detailKey: "act.robotics",
@@ -268,23 +247,8 @@ window.PORTFOLIO_DATA = {
         pos: "center 44%",
         captionKey: "act.classroom.photo",
       },
-      project: {
-        label: "GradeX",
-        textKey: "act.gradex",
-        stack: "TypeScript · React 19 · Vite · Gemini API · Ollama · MCP",
-        media: {
-          id: "gradex-demo",
-          slides: [
-            {
-              title: "GradeX · Classroom Demo",
-              src: "assets/media/gradex/gradex-demo.mp4",
-              video: true,
-              captionKey: "act.gradex.video",
-            },
-          ],
-        },
-      },
     },
+    { name: "SMO Student Organization", detailKey: "act.smo" },
   ],
 
   publication: {
@@ -304,6 +268,7 @@ window.PORTFOLIO_DATA = {
       "Wuttiporn Suamuang",
     ],
     datasetKey: "pub.dataset",
+    repo: "https://github.com/chisanucha-plum/Helmet-Wearing-Detection-in-Educational-Institutions",
     mediaGroups: [
       {
         id: "conference",
@@ -396,37 +361,113 @@ window.PORTFOLIO_DATA = {
     ],
   },
 
+  openSource: [
+    {
+      label: "Siamdocs",
+      subtitleKey: "os.siamdocs.sub",
+      textKey: "os.siamdocs.desc",
+      link: {
+        href: "https://github.com/chisanucha-plum/siamdocs",
+        labelKey: "ui.githubRepo",
+      },
+      media: {
+        id: "siamdocs",
+        slides: [
+          {
+            title: "Siamdocs · Hybrid OCR Architecture",
+            src: "assets/media/research/siamdocs-arch.png",
+            captionKey: "os.siamdocs.arch",
+          },
+          {
+            title: "Siamdocs · Accuracy vs Speed",
+            src: "assets/media/research/siamdocs-tradeoff.png",
+            captionKey: "os.siamdocs.tradeoff",
+          },
+        ],
+      },
+    },
+    {
+      label: "CallSiam",
+      subtitleKey: "os.callsiam.sub",
+      textKey: "os.callsiam.desc",
+      link: {
+        href: "https://github.com/chisanucha-plum/callsiam",
+        labelKey: "ui.githubRepo",
+      },
+      media: {
+        id: "callsiam-bench",
+        slides: [
+          {
+            title: "CallSiam · Efficiency Frontier",
+            src: "assets/media/research/callsiam-efficiency.png",
+            captionKey: "os.callsiam.eff",
+          },
+          {
+            title: "CallSiam · CPU Latency",
+            src: "assets/media/research/callsiam-latency.png",
+            captionKey: "os.callsiam.lat",
+          },
+          {
+            title: "CallSiam · Speech Accuracy",
+            src: "assets/media/research/callsiam-accuracy.png",
+            captionKey: "os.callsiam.acc",
+          },
+        ],
+      },
+    },
+    {
+      label: "GradeX",
+      subtitleKey: "os.gradex.sub",
+      textKey: "os.gradex.desc",
+      link: {
+        href: "https://github.com/chisanucha-plum/GradeX",
+        labelKey: "ui.githubRepo",
+      },
+      media: {
+        id: "gradex-demo",
+        slides: [
+          {
+            title: "GradeX · Classroom Demo",
+            src: "assets/media/gradex/gradex-demo.mp4",
+            video: true,
+            captionKey: "os.gradex.video",
+          },
+        ],
+      },
+    },
+  ],
+
   skills: [
     {
-      label: "Computer Vision",
-      text: "OpenCV, YOLO / Ultralytics (pose, detect, segment), Grounding DINO, MobileSAM / SAM, ONNX, TensorRT, OpenVINO, ByteTrack, PaddleOCR, PyTesseract",
+      label: "AI & Vision",
+      text: "PyTorch, Computer Vision, OpenCV, YOLO / Ultralytics, Grounding DINO, MobileSAM / SAM2, ONNX, TensorRT, OpenVINO, Model Quantization, llama.cpp, PaddleOCR, PyTesseract, BERT, NER",
     },
     {
-      label: "Machine Learning",
-      text: "PyTorch, Scikit-learn, Pandas, NumPy, BERT, NER, Gymnasium, Model Quantization, Data Modelling",
+      label: "LLM & Agents",
+      text: "MCP, Agent Skills, RAG (Semantic & Hybrid Search), SQL Agents, LangChain, LangGraph, Dify, Gemini API, Ollama, Local Voice Agents (VAD / ASR / TTS)",
     },
     {
-      label: "LLM & AI Apps",
-      text: "LangChain, LangGraph, Dify, Gemini API Live / Interactions, Ollama, RAG, MCP, Node.js, Voice Agents, Prompt Engineering",
-    },
-    {
-      label: "Programming",
-      text: "Python, C / C++, Go, SQL, JavaScript / TypeScript, Dart, Java, Odoo",
+      label: "Languages & Data",
+      text: "Python, C / C++, C#, SQL, JavaScript, TypeScript, Dart, Java, Data Processing & Cleansing, Pandas, NumPy, Redis",
     },
     {
       label: "Backend & DevOps",
-      text: "FastAPI, PostgreSQL, Supabase, Docker, Kubernetes, MLflow, AWS S3, Monitoring & Alerting, Cloudflare Tunnel, GitLab / GitHub",
+      text: "FastAPI, PostgreSQL, Supabase, Docker, Kubernetes, MLflow, AWS S3, Cloudflare, GitLab / GitHub, CI/CD",
     },
     {
-      label: "Frontend & Desktop",
-      text: "React 19, Vite, Chrome Extensions MV3, HTML/CSS, Tailwind CSS, Flutter",
+      label: "Frontend & Tools",
+      text: "React 19, Vite, Chrome Extensions MV3, HTML / CSS, Tailwind CSS, Flutter",
     },
     {
       label: "Robotics & Hardware",
-      text: "Raspberry Pi 4, Edge AI Deployment, OBD-II / ELM327, Sensors & Embedded",
+      text: "Jetson Nano, Raspberry Pi 4, Node-RED, MQTT, SMT / AOI Inspection, Edge AI Deployment, Embedded Sensors",
     },
     {
-      label: "Languages",
+      label: "Teaching & Strategy",
+      text: "High School AI & Robotics Teaching, Business Strategy",
+    },
+    {
+      label: "Spoken Languages",
       textKey: "skills.languages",
     },
   ],

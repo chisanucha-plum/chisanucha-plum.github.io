@@ -609,46 +609,99 @@
 
   function renderPublication() {
     const pub = data.publication;
-    byId("publication-section").replaceChildren(
-      el("div", { className: "band-grid" }, [
-        el("div", { className: "band-rail" }, [
-          el("div", { className: "band-year", text: extractYears(pub.date) }),
-          el("h2", { id: "heading-publication", className: "rail-label", text: t("ui.sectionPublication") }),
+    const pubRepoNode =
+      pub.repo &&
+      el("div", { className: "pub-actions" }, [
+        el(
+          "a",
+          {
+            className: "exp-action-link",
+            href: pub.repo,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          },
+          [el("span", { text: t("ui.githubRepo") }), makeExternalIcon()]
+        ),
+      ]);
+
+    const openSourceItems = (data.openSource || []).map((item) =>
+      el("li", { className: "exp-item exp-item--media" }, [
+        el("div", { className: "exp-item-text" }, [
+          el("h3", { className: "card-title", text: item.label }),
+          item.subtitleKey && el("p", { className: "card-sub", text: t(item.subtitleKey) }),
+          el("p", { className: "card-desc", text: t(item.textKey) }),
+          item.link &&
+            el("div", { className: "exp-actions" }, [
+              el(
+                "a",
+                {
+                  className: "exp-action-link",
+                  href: item.link.href,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                },
+                [el("span", { text: t(item.link.labelKey) }), makeExternalIcon()]
+              ),
+            ]),
+        ]),
+        item.media && el("div", { className: "exp-item-media" }, makeMediaNode(item.media)),
+      ])
+    );
+
+    const blocks = [
+      el("div", { className: "pub-band-head" }, [
+        el("h2", { id: "heading-publication", className: "section-display", text: t("ui.sectionPublication") }),
+        el("div", { className: "pub-band-meta" }, [
           el("span", { className: "rail-meta", text: pub.date }),
           el(
             "div",
-            { className: "rail-logos" },
+            { className: "pub-band-logos" },
             pub.logos.map((lg) =>
               makeLogo(lg.src, lg.alt, lg.dark ? "logo-bare logo-bare--dark" : "logo-bare logo-bare--pub")
             )
           ),
         ]),
-        el("div", { className: "band-body" }, [
-          el("div", { className: "pub-content" }, [
-            el("div", { className: "pub-head" }, [
-              el("p", { className: "pub-venue" }, [
-                el("span", { className: "pub-role", text: `${t("ui.firstAuthorLabel")} · ` }),
-                `${pub.venue}, ${pub.location}`,
-              ]),
-              el("h3", { className: "pub-title", text: pub.title }),
-              pub.authors &&
-                el(
-                  "p",
-                  { className: "pub-authors" },
-                  pub.authors.flatMap((name, i) => {
-                    const node = name === data.meta.name ? el("strong", { text: name }) : name;
-                    return i > 0 ? [", ", node] : [node];
-                  })
-                ),
+      ]),
+      el("div", { className: "pub-content" }, [
+        el("div", { className: "pub-overview" }, [
+          el("div", { className: "pub-head" }, [
+            el("p", { className: "pub-venue" }, [
+              el("span", { className: "pub-role", text: `${t("ui.firstAuthorLabel")} · ` }),
+              `${pub.venue}, ${pub.location}`,
             ]),
+            el("h3", { className: "pub-title", text: pub.title }),
+            pub.authors &&
+              el(
+                "p",
+                { className: "pub-authors" },
+                pub.authors.flatMap((name, i) => {
+                  const node = name === data.meta.name ? el("strong", { text: name }) : name;
+                  return i > 0 ? [", ", node] : [node];
+                })
+              ),
+          ]),
+          el("div", { className: "pub-summary" }, [
             el("p", { className: "pub-dataset" }, [
               el("strong", { text: `${t("ui.datasetLabel")}: ` }),
               t(pub.datasetKey),
             ]),
-            makePubGrid(pub.mediaGroups),
+            pubRepoNode,
           ]),
         ]),
+        makePubGrid(pub.mediaGroups),
       ]),
+    ];
+
+    if (openSourceItems.length > 0) {
+      blocks.push(
+        el("div", { className: "band-sub" }, [
+          el("h2", { className: "section-display", text: t("ui.sectionOpenSource") }),
+          el("ul", { className: "os-list" }, openSourceItems),
+        ])
+      );
+    }
+
+    blocks.push(
       el("div", { className: "band-sub band-grid" }, [
         el("div", { className: "band-rail" }, [
           el("h2", { className: "rail-label", text: t("ui.sectionCertifications") }),
@@ -674,6 +727,8 @@
         ),
       ])
     );
+
+    byId("publication-section").replaceChildren(...blocks);
   }
 
   function makeMediaNode(media) {
@@ -701,31 +756,38 @@
 
       const bullets = entries.map((entry) => {
         const matched = allMedia.filter((m) => m.for === entry.label);
-        const textNode = el("div", { className: "exp-item-text" }, [
-          el("strong", { className: "bullet-label", text: `${entry.label}: ` }),
-          t(entry.textKey),
-          entry.stack && el("span", { className: "bullet-stack", text: entry.stack }),
+        const actionsNode =
           entry.link &&
-            el("div", { className: "exp-actions" }, [
-              el(
-                "a",
-                {
-                  className: "exp-action-link",
-                  href: entry.link.href,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                },
-                [el("span", { text: t(entry.link.labelKey) }), makeExternalIcon()]
-              ),
-            ]),
-        ]);
+          el("div", { className: "exp-actions" }, [
+            el(
+              "a",
+              {
+                className: "exp-action-link",
+                href: entry.link.href,
+                target: "_blank",
+                rel: "noopener noreferrer",
+              },
+              [el("span", { text: t(entry.link.labelKey) }), makeExternalIcon()]
+            ),
+          ]);
 
         if (matched.length > 0) {
+          const textNode = el("div", { className: "exp-item-text" }, [
+            el("h4", { className: "card-title", text: entry.label }),
+            el("p", { className: "card-desc", text: t(entry.textKey) }),
+            actionsNode,
+          ]);
           return el("li", { className: "exp-item exp-item--media" }, [
             textNode,
             el("div", { className: "exp-item-media" }, matched.map(makeMediaNode)),
           ]);
         }
+
+        const textNode = el("div", { className: "exp-item-text" }, [
+          el("strong", { className: "bullet-label", text: `${entry.label}: ` }),
+          t(entry.textKey),
+          actionsNode,
+        ]);
         return el("li", { className: "exp-item" }, [textNode]);
       });
 
@@ -793,24 +855,13 @@
           "div",
           { className: "activity-list band-body" },
           data.activities.map((a) => {
-            if (a.project) {
-              const p = a.project;
-              return el("div", { className: "activity-item activity-item--project" }, [
-                el("div", { className: a.media ? "exp-item--media" : undefined }, [
-                  el("div", {}, [
-                    el("span", { className: "activity-name", text: a.name }),
-                    el("p", { className: "activity-detail", text: t(a.detailKey) }),
-                  ]),
-                  a.media && el("div", { className: "exp-item-media" }, makeMediaNode(a.media)),
+            if (a.media) {
+              return el("div", { className: "exp-item--media" }, [
+                el("div", { className: "exp-item-text" }, [
+                  el("h3", { className: "card-title", text: a.name }),
+                  el("p", { className: "card-desc", text: t(a.detailKey) }),
                 ]),
-                el("div", { className: p.media ? "exp-item--media activity-project-row" : "activity-project-row" }, [
-                  el("div", { className: "exp-item-text activity-detail" }, [
-                    el("strong", { className: "bullet-label", text: `${p.label}: ` }),
-                    t(p.textKey),
-                    p.stack && el("span", { className: "bullet-stack", text: p.stack }),
-                  ]),
-                  p.media && el("div", { className: "exp-item-media" }, makeMediaNode(p.media)),
-                ]),
+                el("div", { className: "exp-item-media" }, makeMediaNode(a.media)),
               ]);
             }
             return el("div", { className: "surface-card activity-item" }, [

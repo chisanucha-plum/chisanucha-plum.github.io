@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light;
+
+  /* Hallmark shared scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+
+  --container: 1440px;
+  --wide: 1280px;
+  --gutter: max(20px, 4vw);
+  --gap-columns: clamp(var(--space-lg), 3.5vw, var(--space-xl));
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Custom Saksorn-inspired palette (alabaster, soft mist, charcoal ink, cobalt blue) */
+  --color-paper: oklch(98.6% 0.005 250);
+  --color-paper-2: oklch(95.6% 0.006 250);
+  --color-paper-3: oklch(92.2% 0.008 250);
+  --color-surface-tint: oklch(99.3% 0.005 250);
+  --color-ink: oklch(22% 0.008 255);
+  --color-ink-2: oklch(34% 0.008 255);
+  --color-muted: oklch(52% 0.008 255);
+  --color-rule: oklch(86% 0.008 250);
+  --color-rule-2: oklch(76% 0.01 250);
+  --color-accent: oklch(51% 0.19 252);
+  --color-accent-hover: oklch(46% 0.19 252);
+  --color-accent-ink: oklch(98.6% 0.005 250);
+  --color-focus: oklch(54% 0.19 252);
+
+  /* Typography (3 weights: 400, 500, 600) */
+  --font-display: "Albert Sans", "Anuphan", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Albert Sans", "Anuphan", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Concentric radii */
+  --radius-card: 24px;
+  --radius-well: 16px;
+  --radius-sm: 8px;
+  --radius-pill: 99px;
+  --radius-nav: 99px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.038em;
+  --display-weight: 600;
+
+  /* Project semantic aliases */
+  --bg: var(--color-paper);
+  --surface: var(--color-surface-tint);
+  --surface-card: var(--color-paper-2);
+  --surface-subtle: var(--color-paper-3);
+  --surface-video: oklch(18% 0.008 255);
+  --surface-code: oklch(18% 0.01 255);
+  --ink-code: oklch(95% 0.006 250);
+  --text: var(--color-ink);
+  --muted: var(--color-muted);
+  --border: var(--color-rule);
+  --border-strong: var(--color-rule-2);
+  --accent: var(--color-accent);
+  --accent-text: var(--color-accent);
+  --accent-soft: color-mix(in oklab, var(--color-accent) 12%, transparent);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-outlier);
+  --dur-fast: var(--dur-micro);
+
+  /* Spacing aliases */
+  --space-2: var(--space-xs);
+  --space-3: var(--space-sm);
+  --space-4: var(--space-md);
+  --space-5: var(--space-lg);
+  --space-6: var(--space-xl);
+  --space-7: var(--space-2xl);
+  --space-8: var(--space-3xl);
+
+  /* Liquid Glass navbar & elevated surface tokens (kept in :root per Gate 48) */
+  --glass-rim:
+    inset 0 1px 0 oklch(99.5% 0.004 250 / 0.92),
+    inset 0 -1px 1px oklch(99.5% 0.004 250 / 0.34),
+    inset 0 0 0 0.5px oklch(99.5% 0.004 250 / 0.85),
+    0 0 0 0.5px oklch(22% 0.008 255 / 0.09);
+  --glass-bg: oklch(99% 0.004 250 / 0.68);
+  --glass-bg-solid: oklch(98.6% 0.005 250 / 0.96);
+  --glass-shadow:
+    var(--glass-rim),
+    0 10px 32px oklch(22% 0.008 255 / 0.09),
+    0 2px 6px oklch(22% 0.008 255 / 0.04);
+
+  --mark-img-bg: var(--color-paper-2);
+  --mark-img-ring: 0 0 0 0.5px oklch(22% 0.008 255 / 0.12);
+
+  --lens-bg: oklch(22% 0.008 255 / 0.075);
+  --lens-shadow:
+    inset 0 0.5px 0 oklch(99.5% 0.004 250 / 0.78),
+    inset 0 0 0 0.5px oklch(22% 0.008 255 / 0.05);
+  --lens-scrub-bg: oklch(99.5% 0.004 250 / 0.82);
+  --lens-scrub-shadow:
+    var(--glass-rim),
+    0 6px 18px oklch(22% 0.008 255 / 0.12);
+  --lens-mobile-bg: color-mix(in oklab, var(--color-accent) 11%, var(--color-surface-tint));
+  --lens-mobile-shadow:
+    inset 0 1px 0 oklch(99.5% 0.004 250 / 0.9),
+    0 0 0 0.5px color-mix(in oklab, var(--color-accent) 22%, transparent),
+    0 3px 10px oklch(22% 0.008 255 / 0.07);
+
+  --nav-link-ink: oklch(22% 0.008 255 / 0.76);
+  --lang-hover-bg: oklch(22% 0.008 255 / 0.06);
+  --flag-ring: 1px solid oklch(22% 0.008 255 / 0.14);
+  --lang-menu-bg: oklch(99.3% 0.005 250 / 0.98);
+  --lang-menu-shadow:
+    0 0 0 0.5px oklch(22% 0.008 255 / 0.1),
+    0 16px 40px oklch(22% 0.008 255 / 0.12);
+
+  --search-focus-shadow:
+    0 0 0 1px var(--color-rule-2),
+    0 12px 32px oklch(22% 0.008 255 / 0.08);
+  --kbd-shadow:
+    0 0 0 1px var(--color-rule),
+    0 1px 2px oklch(22% 0.008 255 / 0.05);
+  --scrim-modal: oklch(22% 0.008 255 / 0.44);
+  --modal-shadow:
+    0 24px 64px oklch(22% 0.008 255 / 0.22),
+    0 4px 16px oklch(22% 0.008 255 / 0.1);
+}
