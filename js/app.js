@@ -97,25 +97,6 @@
     return svg;
   }
 
-  function makeExternalIcon() {
-    const svg = svgEl("svg", {
-      width: 12,
-      height: 12,
-      viewBox: "0 0 16 16",
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": 1.6,
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-      "aria-hidden": "true",
-    });
-    svg.append(
-      svgEl("path", { d: "M6 3.5h6.5V10" }),
-      svgEl("path", { d: "M12.5 3.5L4 12" })
-    );
-    return svg;
-  }
-
   function makeChevronDown() {
     const svg = svgEl("svg", {
       class: "lang-chevron",
@@ -619,8 +600,8 @@
             href: pub.repo,
             target: "_blank",
             rel: "noopener noreferrer",
-          },
-          [el("span", { text: t("ui.githubRepo") }), makeExternalIcon()]
+            text: t("ui.githubRepo"),
+          }
         ),
       ]);
 
@@ -639,8 +620,8 @@
                   href: item.link.href,
                   target: "_blank",
                   rel: "noopener noreferrer",
-                },
-                [el("span", { text: t(item.link.labelKey) }), makeExternalIcon()]
+                  text: t(item.link.labelKey),
+                }
               ),
             ]),
         ]),
@@ -716,7 +697,7 @@
                   href: c.url,
                   target: "_blank",
                   rel: "noopener noreferrer",
-                  text: `${c.name} ↗`,
+                  text: c.name,
                 })
               : el("span", { text: c.name });
             return el("li", { className: "cert-item surface-card" }, [
@@ -747,7 +728,7 @@
       });
 
       const orgNode = item.url
-        ? el("a", { className: "org-link", href: item.url, target: "_blank", rel: "noopener noreferrer", text: `${item.org} ↗` })
+        ? el("a", { className: "org-link", href: item.url, target: "_blank", rel: "noopener noreferrer", text: item.org })
         : item.org;
 
       const entries = item.items || [];
@@ -766,8 +747,8 @@
                 href: entry.link.href,
                 target: "_blank",
                 rel: "noopener noreferrer",
-              },
-              [el("span", { text: t(entry.link.labelKey) }), makeExternalIcon()]
+                text: t(entry.link.labelKey),
+              }
             ),
           ]);
 
@@ -827,8 +808,7 @@
           el("h2", { id: "heading-skills", className: "band-heading", text: t("ui.sectionSkills") }),
           el(
             "a",
-            { className: "exp-action-link skills-log-link", href: "skills.html" },
-            [el("span", { text: t("ui.agentSkillsLink") }), makeExternalIcon()]
+            { className: "exp-action-link skills-log-link", href: "skills.html", text: t("ui.agentSkillsLink") }
           ),
         ]),
         el(
